@@ -1,0 +1,6 @@
+VERIFIED vgk8-baseline assets=7 references=8
+IDENTITY vgk8-baseline f01b976e0280328632879c630370830c66ea1f5d77fece3b2fb6df6289457c5c denoiser=0d3e6348bcbcb656427a36210f1fa74cba1140e985688a8d6dcee1d503b401d9
+VERIFIED vgk8-dropout20 assets=7 references=0
+IDENTITY vgk8-dropout20 b4673a3e5d3d732b02ee75d1b1561a913d702b896ac04f201edff1032c0a0578 denoiser=266429a7c6d5fe9a7f44eac571ec7a184cce1751ff0b78afaffe0ba2b0d8e123
+VERIFIED_VAE members=8 declared_files=26
+FILE_COUNT=51 TOTAL_BYTES=244625385

@@ -1,0 +1,7 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:640: successor_engine_ptr->prepare_thread != std::this_thread::get_id()
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:642: warm_ms < 100
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:643: !successor_engine_ptr->prepare_finished.load(std::memory_order_acquire)
+runner tests: 3 failure(s)
+hold cadence: PASS control_steps=25 manager_ticks=2
+tracking acknowledgement: PASS reference_step=1.0
+blocking warm: PASS warm_ms=1000 owner_fresh=6 successor_runs=0

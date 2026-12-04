@@ -1,0 +1,2 @@
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:583: Produce exceeded the 100 ms bound (bounded guard timed out)
+diffusion runner tests: 1 failure(s)

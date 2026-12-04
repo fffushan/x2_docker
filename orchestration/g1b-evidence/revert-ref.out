@@ -1,0 +1,5 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:685: reference_after_produce == 1.0
+runner tests: 1 failure(s)
+hold cadence: PASS control_steps=25 manager_ticks=2
+tracking acknowledgement: PASS reference_step=0.0
+blocking warm: PASS warm_ms=0 owner_fresh=6 successor_runs=0

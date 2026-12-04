@@ -1,0 +1,12 @@
+[
+  {
+    "tid": 151149,
+    "comm": "bash",
+    "wchan": "do_wait",
+    "signals": [
+      "SigBlk:\t0000000000010000",
+      "SigIgn:\t0000000001001004",
+      "SigCgt:\t0000000042816efb"
+    ]
+  }
+]

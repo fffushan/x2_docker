@@ -1,0 +1,9 @@
+{
+  "description": "Controller-log engage-to-handover windows for 20261007T062252Z_12-teacher. Times are seconds from the first bag message, not physical actuator onset/completion.",
+  "episodes": {
+    "inc009_first": {"start": 2.701925671, "end": 8.926887828, "member": 9, "rid": "r35"},
+    "inc010_first": {"start": 24.388760864, "end": 30.706886621, "member": 10, "rid": "r36"},
+    "inc010_repeat": {"start": 115.360962302, "end": 121.731615334, "member": 10, "rid": "r36"},
+    "inc011": {"start": 193.516437779, "end": 200.132101425, "member": 11, "rid": "r37"}
+  }
+}

@@ -1,0 +1,9 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:1997: harness.runtime.lifecycle() == DiffusionLifecycle::LOADING
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:1998: harness.runtime.history_size() == 0 (got 8, expected 0)
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:2006: zero_fill.runtime.BeginBootstrap(&error)
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion planner worker: the sealed denoiser descriptor argument --denoiser-fd is required
+diffusion planner worker: unsupported worker argument: --denoiser
+diffusion planner worker: denoiser asset descriptor is not a sealed immutable asset
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion runtime tests: 3 failure(s)

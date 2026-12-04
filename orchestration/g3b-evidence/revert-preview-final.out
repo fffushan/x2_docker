@@ -1,0 +1,9 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:1979: status invalid_input != DiffusionStatus::ACTION
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:1981: harness.runtime.pending_execution_id() != x2::d5::kNoExecutionId
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc:1992: harness.runtime.Acknowledge(receipt, &error)
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion planner worker: the sealed denoiser descriptor argument --denoiser-fd is required
+diffusion planner worker: unsupported worker argument: --denoiser
+diffusion planner worker: denoiser asset descriptor is not a sealed immutable asset
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion runtime tests: 3 failure(s)

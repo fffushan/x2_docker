@@ -1,0 +1,183 @@
+catalog resolution and config refusal
+  [pass] simulation config with sim.diffusion parses
+  [pass] sim.diffusion block is recognized
+  [pass] 20 expected body names are declared explicitly
+  [pass] robot config parses
+  [pass] diffusion_tracking is refused by a robot/default configuration
+  [pass] refusal names the simulation-only state-provider requirement (got: diffusion_tracking policy 'd5-integr-001' is simulation-only and requires an explicit sim.diffusion state-provider block)
+  [pass] simulation configuration resolves the D5 bundle ()
+  [pass] resolved family is diffusion_tracking
+  [pass] bundle directory is <store>/<name>
+  [pass] family name is stable
+  [pass] name collision with a same-named .onnx is rejected
+  [pass] collision error is explicit
+  [pass] a plain legacy asset directory is not treated as a diffusion bundle
+  [pass] catalog store listing is available without a simulator
+real closure through the loader
+  [pass] closure loads from the real bundle ()
+  [pass] closure is hash-verified
+  [pass] descriptor declares the D5 family
+  [pass] descriptor is simulation-only
+  [pass] frozen 1001-level schedule is present
+  [pass] source statistics are float64 and complete
+  [pass] bootstrap encoder input width matches the frozen 68
+  [pass] decoder conditioning width matches the frozen 99
+  [pass] loader simulation config parses
+  [pass] named resolution succeeds ()
+  [pass] a descriptor whose assets are absent is refused
+  [pass] the real closure loads through LoadResolvedPolicy ()
+  [pass] loaded policy carries a verified closure
+  [pass] command readiness passes for the D5 joint contract
+  [pass] no command-readiness reason is reported
+  [pass] robot config parses
+  [pass] robot configuration reports a command-readiness refusal for the D5 lane
+  [pass] a prepared D5 launch is simulation-only: --hardware must refuse it before ROS init
+  [pass] a prepared launch without a D5 bundle is not simulation-only
+  [pass] a prepared VAE launch is not refused as the simulation-only D5 family
+  [pass] a null prepared launch is not simulation-only
+real-model offline path (bootstrap -> warmup -> activate -> step)
+  [pass] lane configures from the real closure ()
+  [pass] lane refuses to start without a live simulator snapshot ()
+  [pass] lane preloads encoder, decoder and planner worker at startup ()
+  [pass] startup preload created exactly the D5 encoder and decoder sessions
+  [pass] lane starts the preloaded planner worker ()
+  [pass] starting the D5 owner loads no model after startup preload
+  worker start + denoiser session: 0.275 s
+  [pass] bootstrap begins with the measured anchor ()
+  [pass] reference still commands before pair 0
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 0 ()
+  [pass] matching commit records pair 0 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 1
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 1 ()
+  [pass] matching commit records pair 1 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 2
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 2 ()
+  [pass] matching commit records pair 2 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 3
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 3 ()
+  [pass] matching commit records pair 3 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 4
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 4 ()
+  [pass] matching commit records pair 4 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 5
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 5 ()
+  [pass] matching commit records pair 5 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 6
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 6 ()
+  [pass] matching commit records pair 6 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] reference still commands before pair 7
+  [pass] producing a command records nothing
+  [pass] command path converts bootstrap action 7 ()
+  [pass] matching commit records pair 7 ()
+  [pass] exactly one pair is recorded per committed command
+  [pass] eight committed pairs are recorded
+  [pass] bootstrap history is complete
+  [pass] the reference command path closes at the frozen eight-pair prefix
+  [pass] the discarded warmup is due once the prefix is complete
+  [pass] draining an empty mailbox applies nothing
+  [pass] history is unchanged by an empty drain
+  [pass] discarded warmup succeeds ()
+  warmup: 3 decoder calls + 1 planner request = 0.264 s (report 0.264 s)
+  [pass] the lane reports READY after warmup
+  [pass] READY is not ACTIVE until the explicit activation
+  [pass] READY publishes no reference command
+  [pass] explicit activation succeeds ()
+  [pass] lane is ACTIVE only after the explicit activation
+  planner round trip: 0.333 s; loop stopped at 0.333 s after 25 steps
+  [pass] the owner dispatches an action after activation
+  [pass] the dispatched action is finite
+  time to first dispatched action: 0.333 s (control-shell action watchdog: 0.100 s)
+  [pass] command path converts the owner action ()
+  dispatched action: execution=1 generation=3 trial=1 sample=55 tick=35
+  [pass] the owner thread applied the command receipt ()
+  [pass] a duplicate receipt is not applied ()
+  [pass] the duplicate is counted as an unmatched receipt
+  [pass] no receipt was refused during the run
+  [pass] the receipt mailbox never overflowed
+  [pass] the lane releases the planner worker ()
+focused lifecycle probes (SYNTHETIC: deterministic fixture worker)
+  [pass] the synthetic probe copy carries the fixture asset and keeps the verified closure separate
+  [pass] adoption configures the lane ()
+  [pass] adoption retains the closure without starting the planner worker
+  [pass] adoption never reads the live snapshot channel
+  [pass] an explicit Start still requires a live snapshot ()
+  [pass] explicit prepare starts the fresh lane ()
+  [pass] explicit bootstrap begins ()
+  [pass] reference command is produced ()
+  [pass] producing a command records no pair
+  [pass] a rejected receipt applies nothing ()
+  [pass] a rejected receipt records no history pair
+  [pass] a rejected receipt is not an accepted receipt
+  [pass] the rejected receipt is counted
+  [pass] a rejected receipt does not advance the reference
+  [pass] a receipt for an already-decided command is not applied twice ()
+  [pass] a decided command cannot commit a second pair
+  [pass] a second reference command is produced ()
+  [pass] a matching commit records the pair ()
+  [pass] exactly one pair is recorded per accepted commit
+  [pass] exactly one accepted receipt is applied
+  [pass] a stale unchanged-identity sample emits no command
+  [pass] stale unchanged-identity samples are NOT a reset
+  [pass] an invalidated packet emits no command
+  [pass] an invalidated packet is detected as a reset
+  [pass] the reset reason names the invalidation (simulator reset: snapshot is invalidated)
+  [pass] a fresh valid packet does not un-suppress a reset lane (no stale dispatch)
+  [pass] an owner step on a reset lane reports RESET, never a commanded action
+  [pass] a reset lane never dispatches an execution id
+  [pass] a reset lane never becomes ACTIVE: no substitute policy output
+  [pass] the reset lane closes and reaps the exact worker ()
+  [pass] the lane is terminal after the reset cleanup (no automatic restart)
+  [pass] a reset lane cannot re-bootstrap itself without an explicit prepare
+  [pass] trial-identity probe lane prepares ()
+  [pass] a changed trial id emits no command
+  [pass] a changed trial id is a reset even with the optional guard disabled
+  [pass] the changed-trial lane reaps its worker ()
+  [pass] model-identity probe lane prepares ()
+  [pass] a changed model id emits no command
+  [pass] a changed model id is a reset even with the optional guard disabled
+  [pass] the changed-model lane reaps its worker ()
+  [pass] first explicit prepare starts a lane
+  [pass] first bootstrap begins
+  [pass] an explicit switch-away closes the lane ()
+  [pass] the switched-away lane is terminal
+  [pass] a later explicit prepare reconfigures against the retained closure
+  [pass] the later explicit prepare starts a FRESH lane ()
+  [pass] the fresh lane bootstraps again ()
+  [pass] the re-prepared lane commands the reference again
+  [pass] the re-prepared lane reaps its worker ()
+real closure through DiffusionRunner and MakeDiffusionRunnerBackend
+  [pass] runner test retains the verified real closure
+  [pass] runner fixture retains the real closure and uses the FXD1 sibling-worker seam
+  [pass] production runner lane configures from the real closure ()
+  [pass] production runner lane preloads before runner construction ()
+  [pass] runner Warm accepts asynchronous production preparation ()
+  [pass] runner Warm returns within the manager admission bound
+  [pass] runner preparation completes through bootstrap and discarded warmup
+  [pass] production lane bootstrap has eight zero-filled rows
+  [pass] production lane is READY after the discarded warmup
+  [pass] runner IsReady reports an accepted planner action with horizon
+  [pass] runner remains healthy after production preparation ()
+  [pass] production backend activates the lane after ownership begins
+  [pass] runner Produce returns the real planner action prepared by the lane
+  [pass] the real runner candidate has a finite 31-joint action
+  [pass] the real runner candidate contains the command-pipeline joints
+  [pass] the real runner candidate receipt reaches the production lane ()
+  [pass] the production lane completes the candidate receipt
+  [pass] runner release closes the production lane ()
+  [pass] runner release reports the planner worker closed
+  [pass] runner release reports the planner worker reaped
+diffusion integration tests: all passed (0 failures)

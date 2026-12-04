@@ -1,0 +1,98 @@
+{
+  "adapter_contract": "velocity",
+  "aimdk_msgs_count": 84,
+  "aimdk_msgs_dir": "/home/agiuser/projects/x2_references/aimdk-aarch64-artifacts/src/aimdk_msgs/interface/robot",
+  "aimdk_msgs_sha256": "da26af26537a28210f0c9f0fe8e3dbcbab6453268eb2568a0505df8d2a07bfd8",
+  "base_image": "ubuntu:22.04",
+  "base_image_digest": "sha256:1cc7bb38a74c0e126716646e47c0b3c5c139547d386d5ff7a64cf3ea316ca523",
+  "build_facts": {
+    "cmake": "cmake version 3.22.1",
+    "colcon": "",
+    "dpkg_arch": "arm64",
+    "gcc": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.14) 2.35",
+    "onnxruntime": "/opt/onnxruntime-1.23.2/lib/libonnxruntime.so",
+    "ubuntu": "Ubuntu 22.04.5 LTS",
+    "uname": "aarch64"
+  },
+  "config_path": "/home/agiuser/projects/x2_docker/dist-aarch64/x2-policy-d5-hardware-observe-20261012-1543/config/hardware/x2_standing.yaml",
+  "config_sha256": "1a65eeaca4a3c19b6eb770aa85c875aaf76c89143de2931253f763918bb1cf67",
+  "created_at_utc": "2026-10-12T07:47:06Z",
+  "git_branch": "main",
+  "git_changed_paths": [
+    "M x2_controller/x2_rl_deploy_controller/CMakeLists.txt",
+    " M x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h",
+    " M x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/safety_supervisor.h",
+    " M x2_controller/x2_rl_deploy_controller/src/evidence_log.cc",
+    " M x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc",
+    " M x2_controller/x2_rl_deploy_controller/src/safety_supervisor.cc",
+    " M x2_controller/x2_rl_deploy_controller/tests/safety_time_tests.cc",
+    "?? docs/operator/",
+    "?? docs/plan/PLAN-sensor-watchdog-repair-20261012.md",
+    "?? orchestration/SENSOR-WATCHDOG-ACCEPTANCE-20261012.md",
+    "?? orchestration/sensor-watchdog-validation-20261012/",
+    "?? x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/receive_diagnostics.h",
+    "?? x2_controller/x2_rl_deploy_controller/src/receive_diagnostics.cc",
+    "?? x2_controller/x2_rl_deploy_controller/tests/evidence_event_tests.cc",
+    "?? x2_controller/x2_rl_deploy_controller/tests/receive_diagnostics_tests.cc",
+    "?? x2_controller/x2_rl_deploy_controller/tests/runtime_wiring_tests.cc"
+  ],
+  "git_clean": false,
+  "git_commit": "140d78762feee7ddaf1a61203efe91ecdb1f18d6",
+  "git_diff_sha256": "8c0040bc06e11f9c62156e115f30734242a1f407834c386a54fa6a09d93d9a7e",
+  "hardware_ready": true,
+  "image_name": "x2-cross-aarch64",
+  "image_tag": "x2-cross-aarch64:latest",
+  "included_policies": [
+    {
+      "name": "standing",
+      "path": "config/rl_model/x2_velocity_recovery-n25.onnx",
+      "role": "legacy-standing",
+      "sha256": "caf17c38f23ad180829a230a9a3259f14eedd3860dd90a046b8be92d3d047681"
+    },
+    {
+      "name": "legacy-tracking",
+      "path": "config/rl_model/x2_qianghuo_dr.onnx",
+      "role": "legacy-tracking",
+      "sha256": "85ab5477b6417fc28bbcdc2ad4266b0bb1d8c52bc81f7ad2f838c0652cb6f923"
+    },
+    {
+      "name": "tennis-d5-cpu",
+      "path": "config/rl_model/tennis-d5-cpu/descriptor.json",
+      "role": "named",
+      "sha256": "b14bf86ec5c63843820e9adefb95c7b14036a3cb6400a1a02886b20f0942b1fd"
+    }
+  ],
+  "model_check": {
+    "action_dim": 31,
+    "anchor_body_name": "",
+    "body_count": null,
+    "inputs": {
+      "obs": [
+        1,
+        102
+      ]
+    },
+    "obs_dim": 102,
+    "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command",
+    "outputs": {
+      "actions": [
+        1,
+        31
+      ]
+    },
+    "run_path": "local"
+  },
+  "onnxruntime_sha256": "7c63c73560ed76b1fac6cff8204ffe34fe180e70d6582b5332ec094810241e5c",
+  "onnxruntime_version": "1.23.2",
+  "policy_path": "/home/agiuser/projects/x2_docker/x2_controller/x2_rl_deploy_controller/config/rl_model/x2_velocity_recovery-n25.onnx",
+  "policy_sha256": "caf17c38f23ad180829a230a9a3259f14eedd3860dd90a046b8be92d3d047681",
+  "release_id": "d5-hardware-observe-20261012-1543",
+  "repo_dir": "/home/agiuser/projects/x2_docker",
+  "ros_distro": "humble",
+  "simulator_only_paths": [],
+  "smoke_only": false,
+  "target_arch": "arm64",
+  "target_os": "ubuntu",
+  "target_os_version": "22.04"
+}

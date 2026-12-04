@@ -1,0 +1,11 @@
+samples 4493 over 89.69 s -> rate 50.08 Hz
+publish interval: p50 19.99 ms, p99 30.04 ms
+standing speed: mean 0.0210, p50 0.0135, p95 0.0876, max 0.1908 m/s
+velocity step per 20 ms: p50 0.000133, p99 0.01237, max 0.13181 m/s
+position jitter (std): x 44.6 mm, y 46.0 mm; span x 0.246 m, y 0.237 m
+reported sigma: x p50 0.0450, y p50 0.0428, vx p50 0.0177, vy p50 0.0177 m/s
+diagnostics: initialised True, ready False, published 4592
+counts: {"escapes": 0, "imu": 45726, "imu_skipped_dt": 0, "lever_imu": 45718, "rejected": 0, "updates": 91, "uwb": 92, "uwb_late": 0, "uwb_stale": 0}
+psi -8.063 deg +- 5.137 deg, bias [0.00018, -6e-05], sigma_v [0.01564, 0.01563], nis_mean_20 1.673
+final state (x, y, vx, vy): [5.4837, 6.1571, 0.0042, 0.0061], yaw_uwb -8.058 deg
+diagnostics received: 89

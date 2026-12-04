@@ -1,0 +1,3 @@
+[controller] starting x2_rl_deploy_controller --config x2_sim_harness.yaml
+receive debug: logs/hardware_runs/receive-debug-4242-123456789.log (1 Hz plus bounded stall transitions; 16 MiB/3600 snapshots maximum)
+receive debug stopped: 16 MiB byte limit

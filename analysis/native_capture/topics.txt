@@ -1,0 +1,76 @@
+# X2 native capture — core topics (Stage A of the hardware controller plan).
+#
+# Format: <topic> <type> <expected_rate_hz|->
+#
+#   * Every listed type must be decodable from the AimDK prebuilt message package;
+#     `ros2 bag record` cannot subscribe to a topic whose typesupport is unavailable.
+#     That is why `/aima/sm/system_state` (aimdk_msgs/msg/SmSystemState) is absent even
+#     though the firmware publishes it: the prebuilt snapshot predates that type.
+#     `x2_capture.sh` polls the GetSystemState service instead and republishes it as
+#     `/x2_capture/system_state` below.
+#   * The rate column is an expectation used by `check` and reported by the analyzer.
+#     It is never enforced; this tooling reports facts rather than gating.
+#
+# UWB sources on this robot, measured 2026-10-21 14:15 (+08) with nothing of ours running:
+#   /aima/hal/sensor/uwb/pose      50 Hz nominal. Measured 48.1, 48.3, 48.5 Hz on three windows;
+#                                  1 publisher, 1 subscriber. This is the estimator's position
+#                                  input (root_state_kf_node.py --uwb-topic default) and it used
+#                                  to run at 1 Hz, which is why the rate column here read 1.
+#   /aima/hal/sensor/uwb/pose_raw  nav_msgs/msg/Odometry, 0 publishers when measured. Not listed.
+#   /aima/hal/sensor/uwb/pose_tmp  nav_msgs/msg/Odometry, 0 publishers when measured. Not listed.
+#   /aima/hal/sensor/uwb/status    aimdk_msgs/msg/UwbStatus, 1 publisher, and NOT recordable here:
+#                                  the AimDK prebuilt snapshot carries 163 message types and none
+#                                  of them is Uwb*, so `ros2 bag record` has no typesupport. Same
+#                                  limitation as SmSystemState above. Do not add it without making
+#                                  the type usable: `check` would report it and the bag would omit it.
+#   /aima/hal/sensor/uwb/channel   aimdk_msgs/msg/UwbChannel, 1 publisher, same limitation.
+# The estimator's own four topics are already below: torso and chest IMU (its acceleration and
+# lever-arm attitude inputs), the UWB pose above, and its 50 Hz odometry plus 1 Hz diagnostics.
+#
+# Joint commands: published by native MC while the robot is in Ready, and by our
+# controller once it owns the HAL topics in Develop_MC.
+/aima/hal/joint/leg/command         aimdk_msgs/msg/JointCommandArray   500
+/aima/hal/joint/waist/command       aimdk_msgs/msg/JointCommandArray   500
+/aima/hal/joint/arm/command         aimdk_msgs/msg/JointCommandArray   500
+/aima/hal/joint/head/command        aimdk_msgs/msg/JointCommandArray   500
+
+# Joint states: published by hal_ethercat.
+/aima/hal/joint/leg/state           aimdk_msgs/msg/JointStateArray     1000
+/aima/hal/joint/waist/state         aimdk_msgs/msg/JointStateArray     1000
+/aima/hal/joint/arm/state           aimdk_msgs/msg/JointStateArray     1000
+/aima/hal/joint/head/state          aimdk_msgs/msg/JointStateArray     1000
+
+# IMUs: torso is the pelvis IMU (base_ang_vel + projected_gravity source), chest is
+# recorded for comparison.
+/aima/hal/imu/torso/state           sensor_msgs/msg/Imu                500
+/aima/hal/imu/chest/state           sensor_msgs/msg/Imu                500
+
+# Native motion-controller state (decodable subset).
+/aima/mc/common/state               aimdk_msgs/msg/McCommonState       -
+
+# Root pose for the D5 diffusion state input.  Measured on the robot at 2026-10-11 (+08):
+# publisher /soc1_hal_uwb2875, `nav_msgs/msg/Odometry`, header.frame_id `world_uwb`,
+# child_frame_id `torso_link`, rate ~1.0 Hz (0.86-1.13 s intervals, std 0.083 s over 11
+# messages), and `twist` is all zero even while the robot moves.  The diffusion state needs
+# root position and velocity at 50 Hz, so the velocity must be estimated outside this topic;
+# the 1 Hz pose is the position anchor, not a control-rate signal.  Recorded because a
+# velocity estimate cannot be qualified without the raw pose it consumes.
+/aima/hal/sensor/uwb/pose           nav_msgs/msg/Odometry              50
+
+# D5 root-state estimator output.  Recorded BY DEFAULT, not behind --with-optional: examining the
+# policy needs the exact measured root state the controller consumed, not a reconstruction.
+#   /x2_root_state/odometry     50 Hz planar EKF output over the 1 Hz UWB pose and the pelvis IMU.
+#   /x2_root_state/diagnostics   1 Hz JSON: readiness, covariance, counts and the queue policy.
+# Both topics exist only while root_state_kf_node.py runs; the launcher starts it whenever the
+# selected config declares hardware.root_state.  When the node is not running, `check` reports the
+# topics as not currently published.  That is information, not a gate: this tooling never blocks a
+# capture, and `start` proceeds.
+# The estimator publishes RELIABLE.  The recorder's default subscription matched it in the
+# 2026-10-12 (+08) capture (3334 odometry messages) while also matching the best-effort HAL topics.
+# A subscriber also keeps the estimator publishing: it stops after 10 s without a consumer.
+/x2_root_state/odometry             nav_msgs/msg/Odometry              50
+/x2_root_state/diagnostics          std_msgs/msg/String                 1
+
+# Capture-side channels: operator markers and the polled system mode.
+/x2_capture/event                   std_msgs/msg/String                -
+/x2_capture/system_state            std_msgs/msg/String                2

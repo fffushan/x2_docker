@@ -1,0 +1,33 @@
+{
+  "ball_state": "/tmp/x2_ball_state.bin",
+
+  "mocap_replay": "scatter",
+  "mocap_replay_fixture": "replay_data/fixture.npz",
+  "mocap_replay_delay_ms": 0.0,
+  "mocap_replay_catch_up_ms": 250.0,
+  "mocap_noise_mm": [0.0, 0.0, 0.0],
+  "mocap_topic": "/x2/sim/mocap/frames",
+  "mocap_robot_body": "x2_pelvis",
+  "mocap_ball_body": "x2_ball",
+
+  "fixed_ball": "none",
+
+  "rate_hz": 15.0,
+  "latency_ms": [0.0, 0.0],
+  "stall_prob": 0.0,
+  "stall_ms": [0.0, 0.0],
+  "capture_hz": 200.0,
+
+  "noise_mm": [0.0, 0.0, 0.0],
+  "motion_noise_gain": 0.0,
+  "motion_noise_cap_mm": 150.0,
+  "motion_depth_noise_gain": 0.0,
+  "motion_depth_noise_cap_mm": 150.0,
+  "seed": 0,
+
+  "topic": "/x2/tennis/ball_camera",
+  "frame_id": "ken_stereo_left_rectified_optical",
+  "truth_topic": "/x2/tennis/ball_plate_truth",
+  "debug_truth": false,
+  "cpu_log_period_s": 5.0
+}

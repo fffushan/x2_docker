@@ -1,0 +1,157 @@
+{
+ "left_hip_pitch_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "left_hip_roll_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "left_hip_yaw_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "left_knee_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "left_ankle_pitch_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "left_ankle_roll_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_hip_pitch_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_hip_roll_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_hip_yaw_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_knee_joint": {
+  "armature": 0.04326,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_ankle_pitch_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "right_ankle_roll_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.3,
+  "damping": 0.0
+ },
+ "waist_yaw_joint": {
+  "armature": 0.010178,
+  "frictionloss": 0.15,
+  "damping": 0.0
+ },
+ "waist_pitch_joint": {
+  "armature": 0.012237,
+  "frictionloss": 0.15,
+  "damping": 0.0
+ },
+ "waist_roll_joint": {
+  "armature": 0.012237,
+  "frictionloss": 0.15,
+  "damping": 0.0
+ },
+ "left_shoulder_pitch_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.12,
+  "damping": 0.0
+ },
+ "left_shoulder_roll_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.12,
+  "damping": 0.0
+ },
+ "left_shoulder_yaw_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "left_elbow_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "left_wrist_yaw_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "left_wrist_pitch_joint": {
+  "armature": 0.000809,
+  "frictionloss": 0.04,
+  "damping": 0.0
+ },
+ "left_wrist_roll_joint": {
+  "armature": 0.000809,
+  "frictionloss": 0.04,
+  "damping": 0.0
+ },
+ "right_shoulder_pitch_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.12,
+  "damping": 0.0
+ },
+ "right_shoulder_roll_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.12,
+  "damping": 0.0
+ },
+ "right_shoulder_yaw_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "right_elbow_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "right_wrist_yaw_joint": {
+  "armature": 0.004951,
+  "frictionloss": 0.08,
+  "damping": 0.0
+ },
+ "right_wrist_pitch_joint": {
+  "armature": 0.000809,
+  "frictionloss": 0.04,
+  "damping": 0.0
+ },
+ "right_wrist_roll_joint": {
+  "armature": 0.000809,
+  "frictionloss": 0.04,
+  "damping": 0.0
+ },
+ "head_yaw_joint": {
+  "armature": 0.000387,
+  "frictionloss": 0.02,
+  "damping": 0.0
+ },
+ "head_pitch_joint": {
+  "armature": 0.000202,
+  "frictionloss": 0.01,
+  "damping": 0.0
+ }
+}

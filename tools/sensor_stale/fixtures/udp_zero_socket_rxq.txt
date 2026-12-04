@@ -1,0 +1,3 @@
+1792295200.000 mono=1.000 utc8=2026-10-18T11:46:40.000+08:00 START interval_ms=10 heartbeat_ms=2000 scope=controller_sockets ns_scope=netns rxq_unit=socket_memory_bytes sample_records=one_per_mapped_socket_per_pass max_records=400000 max_bytes=100663296 cap_horizon_s=180 cap_records_per_pass=13 pid_rule=exe_contains_x2_rl_deploy_controller_and_cmdline_has_--config thread_note=proc_has_no_socket_to_thread_map
+1792295201.000 mono=2.000 utc8=2026-10-18T11:46:41.000+08:00 RXQ total=0 max=0 unit=socket_memory_bytes scope=controller_sockets sockets=0 max_inode=- max_lport=-
+1792295202.000 mono=3.000 utc8=2026-10-18T11:46:42.000+08:00 STOP reason=signal_15 pid=4242 records=3 bytes=500 truncated=0

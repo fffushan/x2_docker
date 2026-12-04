@@ -1,0 +1,8 @@
+TIME_PLUS08= 2026-10-12T19:40:40.949497+08:00
+ACTIVE= []
+TARGET vgk-8t-8192-cov-nc exists= False
+TARGET vgk-8t-8192-cov-nc.yaml exists= False
+TARGET vgk8-baseline exists= False
+TARGET vgk8-dropout20 exists= False
+CONTROLLER_SHA256= 1c8ec0d0e885a1ac3a42d46672b361bf6583c502d117b94533a8ad5a7e3798cd
+ROOT_STATE_CONFIG= True

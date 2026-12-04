@@ -1,0 +1,51 @@
+{
+  "validation": "PASS standing_to_guided_to_standing",
+  "nominal_guided_trials": 1,
+  "selected_reference": "vgk007",
+  "reference_frames": 312,
+  "picker_token": "r33",
+  "selection_epoch": 1791712973.856,
+  "endpoint_event_epoch": 1791712980.306,
+  "ownership_transfers": [
+    {
+      "machine_epoch": "1791712971.944332558",
+      "utc_plus_8": "2026-10-11T18:02:51.944333+08:00",
+      "owner": "standing",
+      "generation": 3
+    },
+    {
+      "machine_epoch": "1791712974.024190001",
+      "utc_plus_8": "2026-10-11T18:02:54.024190+08:00",
+      "owner": "diffusion",
+      "generation": 4
+    },
+    {
+      "machine_epoch": "1791712980.325089033",
+      "utc_plus_8": "2026-10-11T18:03:00.325089+08:00",
+      "owner": "standing",
+      "generation": 5
+    }
+  ],
+  "guided_ownership_seconds": 6.300899028778076,
+  "selection_to_guided_ownership_seconds": 0.16819000244140625,
+  "selection_to_return_to_standing_seconds": 6.469089031219482,
+  "evidence_rows": 262,
+  "first_inference_seq": 174,
+  "last_inference_seq": 465,
+  "accepted_command_span_rate_hz": 46.426403381629015,
+  "rate_scope": "inference_seq span / sampled t_mono span; not CSV row rate or per-action interval measurement",
+  "max_sampled_action_age_ms": 98.166,
+  "max_sampled_tilt_degrees": 20.58929934397258,
+  "safety_latches": [
+    {
+      "t": 1791712980.526,
+      "event": "latch",
+      "detail": "operator_stop: keyboard '0'"
+    }
+  ],
+  "stop_reason": "guided_endpoint_standing",
+  "fall_guard_triggered": false,
+  "container_cleanup": "confirmed",
+  "quality": "not assessed; one short rehearsal",
+  "far_target_removal_scope": "Numerical/runtime tests and real worker one-target probe; live logs do not identify each target mask"
+}

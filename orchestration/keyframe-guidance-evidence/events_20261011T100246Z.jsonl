@@ -1,0 +1,21 @@
+{"t": 1791712968.372, "event": "diffusion_startup_preloaded", "detail": "encoder, decoder and planner worker ready"}
+{"t": 1791712968.372, "event": "startup", "detail": "command_mode"}
+{"t": 1791712968.376, "event": "mode", "detail": "DAMPING"}
+{"t": 1791712968.553, "event": "request", "detail": "joint_default"}
+{"t": 1791712968.554, "event": "mode", "detail": "JOINT_DEFAULT_TRANSITION"}
+{"t": 1791712970.375, "event": "system_state", "detail": "unreachable"}
+{"t": 1791712971.555, "event": "joint_default_complete", "detail": "manager-owned JOINT_DEFAULT trajectory complete"}
+{"t": 1791712971.556, "event": "mode", "detail": "JOINT_DEFAULT_HOLD"}
+{"t": 1791712971.929, "event": "request", "detail": "standing_policy"}
+{"t": 1791712971.930, "event": "mode", "detail": "RL_BLEND"}
+{"t": 1791712971.944, "event": "harness_release", "detail": "ctrl_file=/tmp/x2_hook_ctrl"}
+{"t": 1791712971.946, "event": "mode", "detail": "RL_ACTIVE"}
+{"t": 1791712973.843, "event": "guidance_menu_open", "detail": "policy=guided-vgk8-dropout50 references=8 request=a+8"}
+{"t": 1791712973.856, "event": "guidance_menu_select", "detail": "id=r33 member_id=vgk007 frames=312"}
+{"t": 1791712973.863, "event": "request", "detail": "diffusion_guided_bootstrap guided-vgk8-dropout50"}
+{"t": 1791712973.864, "event": "mode", "detail": "RL_BLEND"}
+{"t": 1791712973.866, "event": "mode", "detail": "RL_ACTIVE"}
+{"t": 1791712980.306, "event": "guidance_endpoint_handover", "detail": "diffusion->standing; the accepted guided plan remains the only fallback until standing owns the command path"}
+{"t": 1791712980.306, "event": "mode", "detail": "RL_BLEND"}
+{"t": 1791712980.308, "event": "mode", "detail": "RL_ACTIVE"}
+{"t": 1791712980.526, "event": "latch", "detail": "operator_stop: keyboard '0'"}

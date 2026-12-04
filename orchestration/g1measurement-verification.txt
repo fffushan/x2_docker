@@ -1,0 +1,27 @@
+=== parent independent re-run of the preload measurement (2026-10-09 +08) ===
+build: g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -I include -I /usr/include/eigen3 -I ../../../shim/include \
+         -I <ORT>/include tests/diffusion_preload_measurement.cc <7 sources> -lonnxruntime -lyaml-cpp -lpthread
+note: the report's printed command omits -I /usr/include/eigen3, and its -Wl,-rpath path is missing the
+      T212748 component; both were corrected here. The build then succeeds with 0 warnings.
+
+parent re-run (repetition 2-3 raw, then the summary):
+  bundle_read_validate   342.051/345.723/347.730 ms   rss_delta 114684/114688/114688 KiB
+  encoder_session_create  19.595/ 19.845/ 20.388 ms   rss_delta  36856/ 36860/ 36860 KiB
+  decoder_session_create   7.756/  7.949/ 11.987 ms   rss_delta   8256/  8256/ 16448 KiB
+  encoder_first_call       0.548/  0.548/  0.568 ms   rss_delta    132/   132/   132 KiB
+  decoder_first_call       0.355/  0.358/  0.384 ms   rss_delta      0/     0/     0 KiB
+  planner_start          231.364/232.486/238.744 ms   rss_delta  78900/ 78900/ 78900 KiB
+  first_valid_plan       265.930/278.569/279.370 ms   rss_delta     24/    24/    24 KiB
+  contention              p50 0.005-0.038 ms, p95 0.105-0.157 ms, max 0.113-0.352 ms
+
+Second parent run reproduced the same shape (bundle 330-335 ms, planner_start 219-221 ms,
+first plan 258-266 ms, contention max 0.19-0.22 ms). Agreement with the author's numbers is
+within about 10 percent, so the measurement is sound.
+
+Explanation for the 78.9 MiB parent growth at worker start, from the code:
+  src/diffusion_runtime.cc:844 CreateSealedAssetDescriptor()
+  src/diffusion_runtime.cc:848 ::memfd_create("x2-d5-denoiser", MFD_CLOEXEC | MFD_ALLOW_SEALING)
+  src/diffusion_runtime.cc:856-858 ::write(memfd, bytes.data() + written, ...)
+The parent writes the 80.7 MB verified denoiser bytes into a sealed memfd before the fork, so it
+holds a second resident copy of the largest file. This is a hypothesis supported by the code path
+and the matching size, not a separately measured attribution.

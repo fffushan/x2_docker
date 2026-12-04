@@ -1,0 +1,23 @@
+aaaae0a30000-aaaae0b79000 r-xp 00000000 00:18 46541250                   /usr/bin/bash
+aaaae0b88000-aaaae0b8d000 r--p 00148000 00:18 46541250                   /usr/bin/bash
+aaaae0b8d000-aaaae0b96000 rw-p 0014d000 00:18 46541250                   /usr/bin/bash
+aaaae0b96000-aaaae0ba1000 rw-p 00000000 00:00 0 
+aaaaebd33000-aaaaebdb7000 rw-p 00000000 00:00 0                          [heap]
+ffff99077000-ffff993b0000 r--p 00000000 00:18 162583354                  /usr/lib/locale/locale-archive
+ffff993b0000-ffff9953e000 r-xp 00000000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff9953e000-ffff9954d000 ---p 0018e000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff9954d000-ffff99551000 r--p 0018d000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff99551000-ffff99553000 rw-p 00191000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff99553000-ffff9955f000 rw-p 00000000 00:00 0 
+ffff99560000-ffff9958c000 r-xp 00000000 00:18 133866048                  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
+ffff9958c000-ffff9959b000 ---p 0002c000 00:18 133866048                  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
+ffff9959b000-ffff9959f000 r--p 0002b000 00:18 133866048                  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
+ffff9959f000-ffff995a0000 rw-p 0002f000 00:18 133866048                  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
+ffff995cf000-ffff995fa000 r-xp 00000000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff995fb000-ffff99602000 r--s 00000000 00:18 63231736                   /usr/lib/aarch64-linux-gnu/gconv/gconv-modules.cache
+ffff99602000-ffff99606000 rw-p 00000000 00:00 0 
+ffff99606000-ffff99608000 r--p 00000000 00:00 0                          [vvar]
+ffff99608000-ffff99609000 r-xp 00000000 00:00 0                          [vdso]
+ffff99609000-ffff9960b000 r--p 0002a000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff9960b000-ffff9960d000 rw-p 0002c000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffffd4b7c000-ffffd4b9d000 rw-p 00000000 00:00 0                          [stack]

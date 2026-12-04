@@ -1,0 +1,29 @@
+QoS-aware topic census, robot agi@172.21.204.234, 2026-10-11 21:44 (+08), PASSIVE_DEFAULT.
+Command: python3 /tmp/probe_topics.py    (three QoS profiles per topic, 15 s window, AIMDK prebuilt sourced)
+
+[WARN] New publisher discovered on topic '/aima/mc/locomotion/velocity', offering incompatible QoS.
+       Last incompatible policy: RELIABILITY / DURABILITY
+[WARN] New publisher discovered on topic '/aima/hal/joint/leg/state', offering incompatible QoS.
+       Last incompatible policy: RELIABILITY
+[WARN] New publisher discovered on topic '/aima/hal/imu/torso/state', offering incompatible QoS.
+       Last incompatible policy: RELIABILITY
+
+/aima/mc/body_pose
+    TYPE UNAVAILABLE: AttributeError: module 'aimdk_msgs.msg' has no attribute 'McBodyPose'
+/aima/mc/leg_odometry
+    TYPE UNAVAILABLE: KeyError: '/aima/mc/leg_odometry'      (topic absent from the graph)
+
+=== 15 s window ===
+/aima/hal/sensor/uwb/pose          reliable+volatile            25 msgs
+/aima/mc/locomotion/velocity       all three profiles            0 msgs
+/slam/localization/odometry        all three profiles            0 msgs
+/slam/mapping/odometry             all three profiles            0 msgs
+/relocalization_pose               all three profiles            0 msgs
+/uwb_fusion/pose                   all three profiles            0 msgs
+/aima/hal/joint/leg/state          best_effort+transient_local 7494 msgs -> 499.60 Hz
+                                   best_effort+volatile        7494 msgs -> 499.60 Hz
+                                   reliable+volatile              0 msgs
+/aima/mc/common/state              all three profiles            0 msgs
+/aima/hal/imu/torso/state          best_effort+transient_local 7485 msgs -> 499.00 Hz
+                                   best_effort+volatile        7487 msgs -> 499.13 Hz
+                                   reliable+volatile              0 msgs

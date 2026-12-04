@@ -1,0 +1,25 @@
+Test project /tmp/g3b-build/x2_rl_deploy_controller
+      Start  1: policy_manager_tests
+ 1/10 Test  #1: policy_manager_tests .............   Passed    0.00 sec
+      Start  3: safety_time_tests
+ 2/10 Test  #3: safety_time_tests ................   Passed    0.00 sec
+      Start  4: command_path_tests
+ 3/10 Test  #4: command_path_tests ...............   Passed    0.00 sec
+      Start  5: runner_tests
+ 4/10 Test  #5: runner_tests .....................   Passed    2.39 sec
+      Start  6: diffusion_runner_tests
+ 5/10 Test  #6: diffusion_runner_tests ...........   Passed    0.88 sec
+      Start  9: vae_core_tests
+ 6/10 Test  #9: vae_core_tests ...................   Passed    0.01 sec
+      Start 10: vae_runtime_tests
+ 7/10 Test #10: vae_runtime_tests ................   Passed    0.08 sec
+      Start 11: ort_provider_config_tests
+ 8/10 Test #11: ort_provider_config_tests ........   Passed    0.01 sec
+      Start 12: ort_session_options_tests
+ 9/10 Test #12: ort_session_options_tests ........   Passed    0.04 sec
+      Start 14: diffusion_runtime_tests
+10/10 Test #14: diffusion_runtime_tests ..........   Passed    1.01 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   4.42 sec

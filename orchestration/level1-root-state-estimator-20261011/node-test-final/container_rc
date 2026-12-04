@@ -1,0 +1,1 @@
+$RC $(kill -0 $NODE_PID 2>/dev/null && echo node-alive || echo node-gone)

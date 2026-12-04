@@ -1,0 +1,86 @@
+=== IMU noise, bias, gravity removal, integration drift and yaw cross-check ===
+Bag: /home/agiuser/data/20261011T133324Z_uwb-record (103.084 s, torso IMU 500.00 Hz)
+
+torso IMU 51477 samples at 500.00 Hz; UWB 112 samples
+
+=== 1. stationary segment, t < 13 s (6501 samples) ===
+  accel x: mean   +0.0775 std   0.0070 min     +0.05 max     +0.10 m/s^2
+  accel y: mean   -0.1167 std   0.0068 min     -0.14 max     -0.09 m/s^2
+  accel z: mean   +9.8071 std   0.0080 min     +9.77 max     +9.84 m/s^2
+  |mean accel| = 9.8081 m/s^2 vs g = 9.8066
+  gyro  x: bias  -0.000024 rad/s std  0.001979 rad/s
+  gyro  y: bias  +0.000005 rad/s std  0.001997 rad/s
+  gyro  z: bias  -0.000014 rad/s std  0.002156 rad/s
+  gyro bias norm 0.00164 deg/s
+  mean attitude from the message quaternion: roll -0.68 pitch -0.45 yaw -32.24 deg
+  gravity direction predicted by the attitude: [-0.0775  0.1168 -9.8056]
+  measured mean specific force               : [ 0.0775 -0.1167  9.8071]
+  angle between them: 180.000 deg
+  -> a residual of 19.6147 m/s^2 would remain after gravity removal
+
+=== 2. yaw from the gyro alone, against the UWB yaw ===
+  yaw error (gyro - UWB, offset removed): last -1.28 deg, RMS 45.87 deg, max |.| 114.73 deg
+  UWB yaw total travel: +1.8 deg; gyro total: +0.5 deg
+  window   0.0- 13.0 s: UWB yaw changed    +2.72 deg, gyro changed    -0.00 deg
+  window  14.0- 31.5 s: UWB yaw changed   -10.51 deg, gyro changed    +0.04 deg
+  window  39.5- 52.3 s: UWB yaw changed   -35.28 deg, gyro changed    +0.41 deg
+
+=== 3. position from double-integrating the IMU acceleration ===
+  estimated accel bias (from the stationary segment, an oracle): [-2.00e-05  4.00e-05  1.44e-03] m/s^2, |.| 0.00144
+  window   0.0- 13.0 s ( 13.0 s)
+    IMU double integration, horizontal displacement: [-0.001 -0.005] m  |d|=0.005 m
+    UWB horizontal displacement                    : [0.044 0.029] m  |d|=0.053 m
+    end velocity from the IMU: [ 0.  0. -0.] m/s |v|=0.000
+    peak |a - bias| in the window: 0.0 m/s^2; peak |a| raw: 9.8 m/s^2
+  window  14.0- 31.5 s ( 17.5 s)
+    IMU double integration, horizontal displacement: [-0.146  1.161] m  |d|=1.170 m
+    UWB horizontal displacement                    : [-1.05  -0.403] m  |d|=1.124 m
+    end velocity from the IMU: [ 0.114 -0.178 -0.63 ] m/s |v|=0.665
+    peak |a - bias| in the window: 28.1 m/s^2; peak |a| raw: 38.3 m/s^2
+  window  39.5- 52.3 s ( 12.8 s)
+    IMU double integration, horizontal displacement: [0.575 0.656] m  |d|=0.872 m
+    UWB horizontal displacement                    : [-0.747 -1.24 ] m  |d|=1.448 m
+    end velocity from the IMU: [ 0.277  0.072 -0.051] m/s |v|=0.291
+    peak |a - bias| in the window: 19.5 m/s^2; peak |a| raw: 23.1 m/s^2
+
+=== 4. bias sensitivity (pure integration, no correction) ===
+  bias 0.005 m/s^2 -> velocity error  0.005 m/s after 1 s,  0.025 after 5 s; position error  0.0025 m after 1 s,  0.062 m after 5 s,    0.25 m after 10 s
+  bias 0.010 m/s^2 -> velocity error  0.010 m/s after 1 s,  0.050 after 5 s; position error  0.0050 m after 1 s,  0.125 m after 5 s,    0.50 m after 10 s
+  bias 0.020 m/s^2 -> velocity error  0.020 m/s after 1 s,  0.100 after 5 s; position error  0.0100 m after 1 s,  0.250 m after 5 s,    1.00 m after 10 s
+  bias 0.050 m/s^2 -> velocity error  0.050 m/s after 1 s,  0.250 after 5 s; position error  0.0250 m after 1 s,  0.625 m after 5 s,    2.50 m after 10 s
+  bias 0.100 m/s^2 -> velocity error  0.100 m/s after 1 s,  0.500 after 5 s; position error  0.0500 m after 1 s,  1.250 m after 5 s,    5.00 m after 10 s
+
+  D5 root linear velocity state std for comparison: 0.303, 0.018, 0.119 m/s
+
+=== message attitude vs gyro, and impact content ===
+=== message quaternion resolution ===
+  qx: 26955 distinct values, smallest nonzero step 1.000e-09
+  qy: 25798 distinct values, smallest nonzero step 1.000e-09
+  qz: 24161 distinct values, smallest nonzero step 7.000e-09
+  qw: 21037 distinct values, smallest nonzero step 5.900e-08
+
+=== low-passed (10 Hz) comparison ===
+  x: corr -0.356 RMS diff 0.3896 rad/s
+  y: corr -0.422 RMS diff 0.3836 rad/s
+  z: corr -0.696 RMS diff 1.4943 rad/s
+  gyro |w| max 7.44, quat-implied |w| max 67.56 rad/s
+
+=== accelerometer low-pass (impact content) ===
+  raw |a|: p50 9.80 p99 15.48 max 39.07 m/s^2
+  LP   5.0 Hz: max   26.84 m/s^2  std-at-rest 0.3529
+  LP  10.0 Hz: max   29.97 m/s^2  std-at-rest 0.2497
+  LP  20.0 Hz: max   32.30 m/s^2  std-at-rest 0.1767
+  LP  50.0 Hz: max   38.00 m/s^2  std-at-rest 0.1120
+
+=== quaternion yaw (low-passed) vs gyro-integrated yaw ===
+  over the capture: quaternion yaw net +17.65 deg, gyro net +27.31 deg
+  window   0.0- 13.0 s: quaternion yaw change    +0.00 deg, gyro    -0.00 deg
+  window  14.0- 31.5 s: quaternion yaw change    +2.46 deg, gyro    +1.22 deg
+  window  39.5- 52.3 s: quaternion yaw change   +11.40 deg, gyro   +24.91 deg
+
+=== IMU stream integrity in the bag ===
+  51477 samples, 500.00 Hz
+  dt: min 0.038 p50 2.001 p99 2.199 max 12.292 ms
+  duplicate timestamps: 0; gaps > 10 ms: 2; largest 12.3 ms
+  at rest: per-axis std [0.00704 0.00681 0.00796] m/s^2 (MAD*1.4826 [0.00712 0.00681 0.00765])
+  at rest |a|: p50 9.8082 max 9.8377 m/s^2

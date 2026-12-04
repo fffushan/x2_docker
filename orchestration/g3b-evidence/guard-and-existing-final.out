@@ -1,0 +1,14 @@
+$ /tmp/g3b-manager-tests
+policy manager tests: all passed
+$ /tmp/g3b-safety-time-tests
+[safety] LATCH: action_stale (no fresh valid action for 101 ms (limit 100 ms))
+[safety] LATCH: action_stale (no fresh valid action for 101 ms (limit 100 ms))
+safety_time_tests: assertions=15 failures=0
+$ /tmp/g3b-ort-provider-tests
+ORT provider config tests: all passed
+$ LD_LIBRARY_PATH=... /tmp/g3b-ort-session-tests ...
+ORT session-options factory tests: all passed
+$ grep -c ...
+4
+$ git diff --check
+$ git diff --cached --quiet

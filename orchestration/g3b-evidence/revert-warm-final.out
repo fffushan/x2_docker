@@ -1,0 +1,2 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:378: warm_ms < 100
+diffusion runner tests: 1 failure(s)

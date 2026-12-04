@@ -1,0 +1,881 @@
+diff --git a/cross-aarch64/templates/launch.hardware.sh b/cross-aarch64/templates/launch.hardware.sh
+index 61d6038..cab7420 100755
+--- a/cross-aarch64/templates/launch.hardware.sh
++++ b/cross-aarch64/templates/launch.hardware.sh
+@@ -19,6 +19,11 @@ ROOT_STATE_ESTIMATOR="$BUNDLE_DIR/bin/estimator/root_state_kf_node.py"
+ LOGDIR="$BUNDLE_DIR/logs"
+ est_pid=""
+ controller_pid=""
++stop_requested=0
++stop_status=0
++cleanup_failed=0
++terminal_fd_open=0
++terminal_settings=""
+ 
+ usage() {
+   cat >&2 <<EOF
+@@ -37,10 +42,17 @@ Environment:
+   X2_SKIP_ROOT_STATE_ESTIMATOR  =1 launches without the root-state estimator even when the
+                                 config declares hardware.root_state
+   X2_SKIP_MODE_CHECK            =1 skips the Develop_MC gate (unverified launch, --hardware)
++  X2_ALLOW_NO_TERMINAL          =1 lets --hardware start without a usable /dev/tty.  The
++                                controller then latches terminal_lost at once and no
++                                keyboard command is accepted.  Unverified launch.
+ 
+ --observe-only and --hardware start the root-state estimator as a child when the config
+ declares hardware.root_state, wait up to 15 s for its output topic, and stop it on
+ interrupt.  --check-config and --list-policies start no estimator.
++
++--hardware needs a usable controlling terminal.  The controller's keyboard is the operator
++stop authority, so it latches terminal_lost when its stdin reaches EOF.  Run --hardware from
++an interactive terminal, from tmux or screen, or over `ssh -t`.
+ EOF
+ }
+ die() { echo "launch.sh: $*" >&2; exit 2; }
+@@ -179,16 +191,58 @@ start_root_state_estimator() {
+   echo "launch.sh: continuing: the controller refuses a root state it cannot validate." >&2
+ }
+ 
++stop_controller() {
++  [ -n "$controller_pid" ] || return 0
++  local pid="$controller_pid"
++  if kill -0 "$pid" 2>/dev/null; then
++    kill -CONT "$pid" 2>/dev/null || true
++    # Terminal Ctrl+C may already have started ROS shutdown. Do not immediately
++    # send a second signal after ROS restores the child's original dispositions.
++    if [ "$stop_requested" -eq 0 ]; then kill -TERM "$pid" 2>/dev/null || true; fi
++    local deadline=$((SECONDS + 5))
++    while kill -0 "$pid" 2>/dev/null && [ "$SECONDS" -lt "$deadline" ]; do sleep 0.1; done
++    if kill -0 "$pid" 2>/dev/null; then
++      echo "launch.sh: controller $pid did not stop within 5 s; sending SIGTERM (cleanup failed)" >&2
++      cleanup_failed=1
++      kill -TERM "$pid" 2>/dev/null || true
++      deadline=$((SECONDS + 2))
++      while kill -0 "$pid" 2>/dev/null && [ "$SECONDS" -lt "$deadline" ]; do sleep 0.1; done
++      if kill -0 "$pid" 2>/dev/null; then
++        echo "launch.sh: controller $pid still alive; sending SIGKILL" >&2
++        kill -KILL "$pid" 2>/dev/null || true
++        deadline=$((SECONDS + 2))
++        while kill -0 "$pid" 2>/dev/null && [ "$SECONDS" -lt "$deadline" ]; do sleep 0.1; done
++      fi
++    fi
++  fi
++  if kill -0 "$pid" 2>/dev/null; then
++    echo "launch.sh: controller $pid is still alive; termination unconfirmed" >&2
++    cleanup_failed=1
++    return 1
++  fi
++  wait "$pid" 2>/dev/null || true
++  controller_pid=""
++}
++
+ stop_estimator() {
+   [ -n "$est_pid" ] || return 0
+-  kill -INT "$est_pid" 2>/dev/null || true
++  kill -CONT "$est_pid" 2>/dev/null || true
++  kill -TERM "$est_pid" 2>/dev/null || true
+   for _ in 1 2 3 4 5 6; do
+     kill -0 "$est_pid" 2>/dev/null || break
+     sleep 0.5
+   done
+   if kill -0 "$est_pid" 2>/dev/null; then
+     echo "launch.sh: root-state estimator did not stop within 3 s; sending SIGKILL" >&2
++    cleanup_failed=1
+     kill -KILL "$est_pid" 2>/dev/null || true
++    local deadline=$((SECONDS + 2))
++    while kill -0 "$est_pid" 2>/dev/null && [ "$SECONDS" -lt "$deadline" ]; do sleep 0.1; done
++  fi
++  if kill -0 "$est_pid" 2>/dev/null; then
++    echo "launch.sh: estimator $est_pid is still alive; termination unconfirmed" >&2
++    cleanup_failed=1
++    return 1
+   fi
+   wait "$est_pid" 2>/dev/null || true
+   est_pid=""
+@@ -196,46 +250,121 @@ stop_estimator() {
+ }
+ 
+ on_signal() {
+-  # The terminal's Ctrl+C reaches the whole foreground process group, so the controller is
+-  # already being stopped by its own handler. A signal sent to this shell alone
+-  # (kill -INT <launcher pid>) does not reach the controller, so forward it: this launcher
+-  # must never leave the controller running.
+-  stop_estimator
+-  if [ -n "$controller_pid" ]; then kill -INT "$controller_pid" 2>/dev/null || true; fi
++  # Trapped signals interrupt bash's wait; they do not prove that the child exited.
++  # Record the request once. Cleanup waits for terminal-delivered shutdown before
++  # signalling the child again, then confirms termination and reaps both children.
++  [ "$stop_requested" -eq 0 ] || return 0
++  stop_requested=1
++  stop_status="$1"
++}
++
++on_exit() {
++  local status=$?
++  trap - EXIT
++  trap '' INT TERM HUP
++  stop_controller || cleanup_failed=1
++  stop_estimator || cleanup_failed=1
++  # The child is gone before this backstop changes its terminal. Restore the exact
++  # saved settings, not stty sane, and retain the descriptor across terminal hangup.
++  if [ "$terminal_fd_open" -eq 1 ]; then
++    if [ -z "$controller_pid" ]; then
++      if ! stty "$terminal_settings" <&9; then
++        echo "launch.sh: failed to restore the operator terminal" >&2
++        cleanup_failed=1
++      fi
++    fi
++    exec 9<&-
++  fi
++  if [ "$cleanup_failed" -ne 0 ]; then status=1
++  elif [ "$stop_requested" -ne 0 ]; then status="$stop_status"; fi
++  exit "$status"
+ }
+ 
++# The controller's keyboard is the operator's stop authority, and the controller latches
++# `terminal_lost` on stdin EOF.  Earlier releases `exec`'d the controller, so the terminal was
++# inherited.  The launcher must now stay alive as the parent of the estimator child, and a
++# background command in a NON-interactive shell is given /dev/null as stdin (POSIX).  Without
++# the redirection below the controller latches at once and no keyboard command is ever read.
++#
++# Do NOT use `set -m` instead: with job control on, the background controller lands in its own
++# process group, and its first terminal read stops it with SIGTTIN.
++CONTROLLER_STDIN=""
++if { : </dev/tty; } 2>/dev/null; then CONTROLLER_STDIN=/dev/tty; fi
++
+ # The launcher stays alive as the parent of BOTH children (no exec): it owns the estimator's
+-# lifetime and reports the controller's status.
++# lifetime and reports the controller's status.  The controller is attached to the controlling
++# terminal explicitly, so its keyboard survives the backgrounding above.
+ run_controller() {
+-  "$BIN" "$@" &
++  [ "$stop_requested" -eq 0 ] || return "$stop_status"
++  if [ -n "$CONTROLLER_STDIN" ]; then
++    exec 9</dev/tty
++    terminal_settings="$(stty -g <&9)" || { exec 9<&-; return 1; }
++    terminal_fd_open=1
++    "$BIN" "$@" <"$CONTROLLER_STDIN" 9<&- &
++  else
++    "$BIN" "$@" </dev/null &
++  fi
+   controller_pid=$!
++  if [ "$stop_requested" -ne 0 ]; then
++    stop_controller || cleanup_failed=1
++    return "$stop_status"
++  fi
+   local status=0
+-  wait "$controller_pid" || status=$?
+-  controller_pid=""
+-  stop_estimator
++  while :; do
++    status=0
++    wait "$controller_pid" || status=$?
++    if ! kill -0 "$controller_pid" 2>/dev/null; then
++      controller_pid=""
++      break
++    fi
++    if [ "$stop_requested" -ne 0 ]; then
++      stop_controller || cleanup_failed=1
++      status="$stop_status"
++      break
++    fi
++    # An interrupted wait without a stop request must keep owning the live child.
++  done
+   return "$status"
+ }
+ 
+-trap on_signal INT TERM
+-# Any exit path stops the estimator, so an interrupted or failed launch leaves no orphan.
+-trap stop_estimator EXIT
++trap 'on_signal 130' INT
++trap 'on_signal 143' TERM
++trap 'on_signal 129' HUP
++trap on_exit EXIT
+ 
+ case "$MODE" in
+   list-policies) exec "$BIN" --list-policies --policy-dir "$POLICY_DIR" ;;
+   check-config) exec "$BIN" --check-config "$CONFIG" "${selection_args[@]}" ;;
+   observe-only)
+     start_root_state_estimator
++    [ "$stop_requested" -eq 0 ] || exit "$stop_status"
+     status=0
+     run_controller --observe-only "$CONFIG" "${selection_args[@]}" || status=$?
+     exit "$status"
+     ;;
+   hardware)
++    # Refuse before any robot service query or migration.  A controller without a terminal
++    # cannot be commanded and latches immediately, so this is a launch fault, not a warning.
++    if [ -z "$CONTROLLER_STDIN" ]; then
++      if [ "${X2_ALLOW_NO_TERMINAL:-0}" != "1" ]; then
++        cat >&2 <<'NO_TTY'
++launch.sh: refusing --hardware: no usable /dev/tty.
++launch.sh: the controller's keyboard is the operator stop authority, and the controller
++launch.sh: latches terminal_lost when its stdin reaches EOF.  Run --hardware inside
++launch.sh: tmux or screen, or over an interactive `ssh -t` session.
++launch.sh: set X2_ALLOW_NO_TERMINAL=1 to launch anyway (unverified, no keyboard).
++NO_TTY
++        exit 2
++      fi
++      echo "launch.sh: WARNING: no usable /dev/tty (X2_ALLOW_NO_TERMINAL=1); the controller will latch terminal_lost" >&2
++    fi
+     # This is deliberately before every robot service query/migration. It validates the
+     # actual selected bytes and command gate but does not claim the policy is safe to run.
+     "$BIN" --check-config "$CONFIG" --require-command-ready "${selection_args[@]}"
+     if [ "${X2_SKIP_MODE_CHECK:-0}" != "1" ]; then require_develop_mc || exit 1
+     else echo "launch.sh: WARNING: skipping Develop_MC gate (X2_SKIP_MODE_CHECK=1)" >&2; fi
+     start_root_state_estimator
++    [ "$stop_requested" -eq 0 ] || exit "$stop_status"
+     status=0
+     run_controller --hardware "$CONFIG" "${selection_args[@]}" || status=$?
+     exit "$status"
+diff --git a/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h b/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h
+index 53da8a2..461487d 100644
+--- a/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h
++++ b/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h
+@@ -30,6 +30,7 @@
+ #include "x2_rl_deploy_controller/native_profile.h"
+ #include "x2_rl_deploy_controller/policy_adapter.h"
+ #include "x2_rl_deploy_controller/policy_loader.h"
++#include "x2_rl_deploy_controller/receive_diagnostics.h"
+ #include "x2_rl_deploy_controller/runtime_policy_logic.h"
+ #include "x2_rl_deploy_controller/safety_supervisor.h"
+ #include "x2_rl_deploy_controller/tracking_adapter.h"
+@@ -86,7 +87,7 @@ class HardwareRuntime : public rclcpp::Node
+                   const std::string &policy_dir = "", PreparedLaunch *prepared = nullptr);
+   ~HardwareRuntime() override;
+ 
+-  // Called by main() after spin ends: flushes evidence.
++  // Called from normal program flow: stop/join runtime threads, then flush evidence.
+   void Shutdown();
+ 
+   /// Ask the control loop to stop (signal-handler safe: sets one atomic flag).
+@@ -246,7 +247,10 @@ class HardwareRuntime : public rclcpp::Node
+   JointCommandPipeline::Params BuildPipelineParams(const std::vector<std::string> &joint_order);
+ 
+   // --- callbacks (executor thread) ---------------------------------------------------
+-  void JointStateCallback(const std::string &group, const aimdk_msgs::msg::JointStateArray::SharedPtr msg);
++  // `topic` is the fixed receive-diagnostics topic of this group; the subscription that
++  // creates the callback carries it, so no callback looks a group name up.
++  void JointStateCallback(const std::string &group, x2_rl_deploy_controller::ReceiveTopic topic,
++                          const aimdk_msgs::msg::JointStateArray::SharedPtr msg);
+   void TorsoImuCallback(const sensor_msgs::msg::Imu::SharedPtr msg);
+   void ChestImuCallback(const sensor_msgs::msg::Imu::SharedPtr msg);
+   void JoyCallback(const sensor_msgs::msg::Joy::SharedPtr msg);
+@@ -285,8 +289,30 @@ class HardwareRuntime : public rclcpp::Node
+   void PublishDamping();
+   void EnterLatchedDamping(const std::string &reason, const std::string &detail);
+ 
++  /// Cheap, immutable receive-path snapshot for the latch record: copies the fixed topic array
++  /// under the helper lock and samples BOTH clocks here, at the capture instant - the
++  /// monotonic receive clock and the header (source) clock.  It formats nothing, writes
++  /// nothing and allocates no log line, so it is safe to call before the damping dispatch.
++  /// `now_mono_us` in the result is the sampled instant every derived age is measured against.
++  x2_rl_deploy_controller::ReceiveSnapshot CaptureReceiveDiagnostics();
++
++  /// Format and write one receive-path diagnostics line from a captured snapshot.  This is the
++  /// only place that formats or writes; capture and emission are deliberately separate.  The
++  /// line prints the sampled clock, the source clock, the delay between sampling and this
++  /// emission (`emit_lag_us`), and one record per topic: counts, in-flight callbacks, entry age
++  /// and time, completion time, receipt age, callback gap, sensor-lock wait, callback duration,
++  /// header-stamp delta, header-stamp state and header age.  The control loop calls it at 1 Hz,
++  /// so command, observe-only and latched modes all report, and exactly once for the latch
++  /// record, after the first damping dispatch.  Every call records the line as one evidence
++  /// event, and no call writes the periodic line to the console: one ~1.4 kB line per second
++  /// made an interactive console unusable.  Only the latch record also prints, as one warning.
++  /// Never called per message and never from a callback.
++  void EmitReceiveDiagnostics(const x2_rl_deploy_controller::ReceiveSnapshot &snapshot, bool at_latch);
++
+   // --- input (keyboard thread) -------------------------------------------------------
+   void KeyboardLoop();
++  void StopThreads();
++  void RestoreTerminal();
+   void HandleKey(char key);
+   void HandleMenuKey(char key);
+   void PrintHelp();
+@@ -704,6 +730,13 @@ class HardwareRuntime : public rclcpp::Node
+   SensorBoard                sensor_copy_;               // written under mutex by callbacks
+   std::atomic<long long>     last_joy_us_{0};
+ 
++  // Receive-path diagnostics of the HAL sensor callbacks.  Written only by the ROS executor
++  // thread (the callbacks); read only by the control loop.  Evidence only: it never feeds the
++  // watchdog decision and never changes a sensor value.
++  x2_rl_deploy_controller::ReceiveDiagnostics receive_diag_;
++  long long last_receive_diag_us_{0};             // control loop: last 1 Hz diagnostic line
++  bool      receive_diag_latch_logged_{false};    // control loop: latch record captured once
++
+   // Inference results (worker -> control loop).
+   struct InferenceResult
+   {
+@@ -847,7 +880,11 @@ class HardwareRuntime : public rclcpp::Node
+   std::map<std::string, double> last_target_position_;
+   // Evidence cadence throttle (one sample per inference interval in command mode).
+   long long                     last_evidence_us_{0};
+-  std::vector<std::pair<std::string, long long>> last_stale_noncritical_groups_;
++  // Last control-loop stale-set transition, by GROUP NAME only.  The comparison must not use
++  // the ages: StaleNonCriticalGroups returns a growing age_ms for an unchanged stale set, so an
++  // age comparison writes one evidence event per control cycle.  Names are the set identity;
++  // the ages are reported in the event detail at each transition.
++  std::vector<std::string> last_stale_noncritical_groups_;
+   std::map<std::string, double> last_published_position_;
+   std::map<std::string, double> last_published_stiffness_;
+   std::map<std::string, double> last_published_damping_;
+@@ -879,9 +916,9 @@ class HardwareRuntime : public rclcpp::Node
+   std::thread inference_thread_;
+   std::thread keyboard_thread_;
+   std::atomic<bool> running_{true};
+-  // Shutdown is reachable from the signal handler and from main's return path; it must run
+-  // once, because a second evidence Finalize would truncate the files the first one wrote.
++  // Finalization runs once, after all runtime threads have stopped.
+   std::atomic<bool> shutdown_done_{false};
++  std::mutex        termios_mutex_;
+   bool              termios_saved_{false};
+   struct termios    orig_termios_{};
+ 
+diff --git a/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc b/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc
+index cce1f4b..e84f576 100644
+--- a/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc
++++ b/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc
+@@ -25,6 +25,16 @@
+ #include <sstream>
+ #include <thread>
+ 
++// The receive diagnostics live in their own namespace; this translation unit names them
++// directly.  These using-declarations are file-local.
++using x2_rl_deploy_controller::CallbackTicket;
++using x2_rl_deploy_controller::ReceiveSnapshot;
++using x2_rl_deploy_controller::ReceiveTopic;
++using x2_rl_deploy_controller::ReceiveTopicName;
++using x2_rl_deploy_controller::SourceStampState;
++using x2_rl_deploy_controller::TopicDiagnostics;
++using x2_rl_deploy_controller::kReceiveTopicCount;
++
+ namespace
+ {
+ // Group subscription/publish order. The X2 publishes four group arrays.
+@@ -32,6 +42,23 @@ constexpr const char *kGroups[] = {"arm", "head", "leg", "waist"};
+ 
+ constexpr int kMetadataJointCount = 31;
+ 
++// One receive-diagnostics line per second.  Bounded by construction: a 1 Hz timer, never a
++// per-message or per-callback log.
++constexpr long long kReceiveDiagPeriodUs = 1000000;
++
++/// Printable name of a header-stamp state for the receive-diagnostics line.
++const char *SourceStampStateName(SourceStampState state)
++{
++  switch (state) {
++    case SourceStampState::kNoSample: return "no-sample";
++    case SourceStampState::kMissing:  return "missing";
++    case SourceStampState::kOk:       return "ok";
++    case SourceStampState::kFuture:   return "future";
++    case SourceStampState::kUnknown:  return "unknown";
++  }
++  return "invalid";
++}
++
+ /// Unit gravity projected into a frame given the body->world quaternion. The torso IMU
+ /// reports base_link orientation; the policy was trained with projected gravity from the
+ /// same convention (validated on hardware to 0.05 deg mean against the accelerometer).
+@@ -537,6 +564,19 @@ void HardwareRuntime::ConstructRuntime()
+   thresholds.tilt_sustain_ms    = cfg_.safety.tilt_sustain_ms;
+   safety_.SetThresholds(thresholds);
+ 
++  // Pre-register every sensor group the subscriptions will mark, BEFORE the subscription and
++  // control threads start.  A registered group starts unarmed with no timestamp, exactly like
++  // a source that has never been seen, so registration can never arm a group or time one out.
++  // `group_order_` is the same list CreateSubscriptions iterates, and the requirement-scoped
++  // chest IMU stays unarmed until ChestImuCallback actually marks it, so a robot that never
++  // publishes a topic is not latched by it.
++  {
++    std::vector<std::string> sensor_groups = group_order_;
++    sensor_groups.emplace_back("torso_imu");
++    sensor_groups.emplace_back("chest_imu");
++    safety_.RegisterSensors(sensor_groups);
++  }
++
+   prev_action_ = Eigen::VectorXf::Zero(kMetadataJointCount);
+   obs_snapshot_ = Eigen::VectorXf::Zero(VelocityObsSize(kMetadataJointCount));
+ 
+@@ -834,22 +874,44 @@ void HardwareRuntime::ConstructRuntime()
+     inference_thread_ = std::thread(&HardwareRuntime::InferenceLoop, this);
+     keyboard_thread_  = std::thread(&HardwareRuntime::KeyboardLoop, this);
+   } catch (...) {
+-    running_ = false;
+-    if (control_thread_.joinable()) control_thread_.join();
+-    if (inference_thread_.joinable()) inference_thread_.join();
+-    if (keyboard_thread_.joinable()) keyboard_thread_.join();
++    StopThreads();
+     throw;
+   }
+ 
+   PrintHelp();
+ }
+ 
+-HardwareRuntime::~HardwareRuntime()
++void HardwareRuntime::RestoreTerminal()
++{
++  std::lock_guard<std::mutex> lock(termios_mutex_);
++  if (!termios_saved_) return;
++  int result;
++  do {
++    result = tcsetattr(STDIN_FILENO, TCSANOW, &orig_termios_);
++  } while (result < 0 && errno == EINTR);
++  if (result == 0) {
++    termios_saved_ = false;
++  } else {
++    const int error = errno;
++    std::fprintf(stderr, "terminal restore failed: %s (errno %d)\n", std::strerror(error), error);
++  }
++}
++
++void HardwareRuntime::StopThreads()
+ {
+-  running_ = false;
++  RequestStop();
++  // Restore before any potentially blocking join. Keyboard setup/restore uses the
++  // same mutex and cannot put the terminal back into noncanonical mode after stop.
++  RestoreTerminal();
+   if (control_thread_.joinable()) control_thread_.join();
+   if (inference_thread_.joinable()) inference_thread_.join();
+   if (keyboard_thread_.joinable()) keyboard_thread_.join();
++  RestoreTerminal();  // retry a failed restore after the keyboard has stopped
++}
++
++HardwareRuntime::~HardwareRuntime()
++{
++  StopThreads();
+   // Destroy manager-owned runners before the retained D5 lane. The production D5 backend
+   // borrows this lane so its exact-cleanup callback remains valid during runner destruction.
+   policy_manager_.reset();
+@@ -862,15 +924,12 @@ HardwareRuntime::~HardwareRuntime()
+       std::fprintf(stderr, "D5 planner worker cleanup unconfirmed: %s\n", cleanup_error.c_str());
+     }
+   }
+-  if (termios_saved_) {
+-    tcsetattr(STDIN_FILENO, TCSANOW, &orig_termios_);
+-    termios_saved_ = false;
+-  }
+ }
+ 
+ void HardwareRuntime::Shutdown()
+ {
+   if (shutdown_done_.exchange(true)) return;
++  StopThreads();
+   // Exact planner-worker cleanup before the evidence is finalized: the D5 lane suppresses
+   // dispatch and then terminates/reaps its own child.  A failed cleanup is reported, never
+   // fabricated as success.
+@@ -2051,11 +2110,19 @@ std::string HardwareRuntime::QueryAndRecordSystemState()
+ 
+ void HardwareRuntime::CreateSubscriptions(const rclcpp::QoS &qos)
+ {
+-  for (const auto &group : group_order_) {
++  // The fixed group order is exactly the joint receive-topic order of the diagnostics helper
++  // (kJointArm, kJointHead, kJointLeg, kJointWaist), so each subscription carries its own
++  // diagnostic topic out of the one list both orders come from.  There is no group-name lookup
++  // and no unknown-group case; the wiring test pins the two orders together.
++  for (size_t g = 0; g < group_order_.size(); ++g) {
++    const std::string &group = group_order_[g];
+     const std::string topic = "/aima/hal/joint/" + group + "/state";
++    const ReceiveTopic diag_topic = static_cast<ReceiveTopic>(g);
+     joint_subs_.push_back(create_subscription<aimdk_msgs::msg::JointStateArray>(
+         topic, qos,
+-        [this, group](const aimdk_msgs::msg::JointStateArray::SharedPtr msg) { JointStateCallback(group, msg); }));
++        [this, group, diag_topic](const aimdk_msgs::msg::JointStateArray::SharedPtr msg) {
++          JointStateCallback(group, diag_topic, msg);
++        }));
+   }
+   imu_sub_ = create_subscription<sensor_msgs::msg::Imu>(
+       "/aima/hal/imu/torso/state", qos,
+@@ -2084,28 +2151,39 @@ void HardwareRuntime::CreatePublishers(const rclcpp::QoS &qos)
+   }
+ }
+ 
+-void HardwareRuntime::JointStateCallback(const std::string &group, const aimdk_msgs::msg::JointStateArray::SharedPtr msg)
++void HardwareRuntime::JointStateCallback(const std::string &group, ReceiveTopic topic,
++                                         const aimdk_msgs::msg::JointStateArray::SharedPtr msg)
+ {
+   const long long now_us = NowUs();
++  // Receive-path evidence, in the helper's required order: entry BEFORE the sensor lock, the
++  // lock wait immediately after it, and the commit only after the sample is written and the
++  // watchdog is marked.  Entry alone never marks safety freshness and never touches the sample.
++  const CallbackTicket ticket = receive_diag_.OnCallbackEntry(topic, now_us);
+   std::lock_guard<std::mutex> lock(sensor_mutex_);
++  receive_diag_.OnLockAcquired(ticket, NowUs());
++  const bool      stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  const long long stamp_us    = UsOfStamp(msg->header.stamp.sec, msg->header.stamp.nanosec);
+   for (const auto &joint : msg->joints) {
+     JointSample sample;
+     sample.position  = joint.position;
+     sample.velocity  = joint.velocity;
+     sample.effort    = joint.effort;
+     sample.error_code = joint.error_code;
+-    sample.source_stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
+-    sample.stamp_us  = UsOfStamp(msg->header.stamp.sec, msg->header.stamp.nanosec);
++    sample.source_stamp_valid = stamp_valid;
++    sample.stamp_us  = stamp_us;
+     sample.receive_mono_us = now_us;
+     sensor_copy_.joints[joint.name] = sample;
+   }
+   safety_.MarkSensor(group, now_us / 1000LL);
++  receive_diag_.OnUpdateCommitted(ticket, stamp_valid, stamp_us, NowUs());
+ }
+ 
+ void HardwareRuntime::TorsoImuCallback(const sensor_msgs::msg::Imu::SharedPtr msg)
+ {
+   const long long now_us = NowUs();
++  const CallbackTicket ticket = receive_diag_.OnCallbackEntry(ReceiveTopic::kTorsoImu, now_us);
+   std::lock_guard<std::mutex> lock(sensor_mutex_);
++  receive_diag_.OnLockAcquired(ticket, NowUs());
+   sensor_copy_.quat[0] = msg->orientation.w;
+   sensor_copy_.quat[1] = msg->orientation.x;
+   sensor_copy_.quat[2] = msg->orientation.y;
+@@ -2117,16 +2195,20 @@ void HardwareRuntime::TorsoImuCallback(const sensor_msgs::msg::Imu::SharedPtr ms
+   sensor_copy_.accel[1] = msg->linear_acceleration.y;
+   sensor_copy_.accel[2] = msg->linear_acceleration.z;
+   sensor_copy_.has_imu = true;
+-  sensor_copy_.imu_source_stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  const bool stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  sensor_copy_.imu_source_stamp_valid = stamp_valid;
+   sensor_copy_.imu_stamp_us = UsOfStamp(msg->header.stamp.sec, msg->header.stamp.nanosec);
+   sensor_copy_.imu_receive_mono_us = now_us;
+   safety_.MarkSensor("torso_imu", now_us / 1000LL);
++  receive_diag_.OnUpdateCommitted(ticket, stamp_valid, sensor_copy_.imu_stamp_us, NowUs());
+ }
+ 
+ void HardwareRuntime::ChestImuCallback(const sensor_msgs::msg::Imu::SharedPtr msg)
+ {
+   const long long now_us = NowUs();
++  const CallbackTicket ticket = receive_diag_.OnCallbackEntry(ReceiveTopic::kChestImu, now_us);
+   std::lock_guard<std::mutex> lock(sensor_mutex_);
++  receive_diag_.OnLockAcquired(ticket, NowUs());
+   sensor_copy_.chest_quat[0] = msg->orientation.w;
+   sensor_copy_.chest_quat[1] = msg->orientation.x;
+   sensor_copy_.chest_quat[2] = msg->orientation.y;
+@@ -2135,19 +2217,28 @@ void HardwareRuntime::ChestImuCallback(const sensor_msgs::msg::Imu::SharedPtr ms
+   sensor_copy_.chest_ang_vel[1] = msg->angular_velocity.y;
+   sensor_copy_.chest_ang_vel[2] = msg->angular_velocity.z;
+   sensor_copy_.has_chest_imu = true;
+-  sensor_copy_.chest_imu_source_stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  const bool stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  sensor_copy_.chest_imu_source_stamp_valid = stamp_valid;
+   sensor_copy_.chest_imu_stamp_us = UsOfStamp(msg->header.stamp.sec, msg->header.stamp.nanosec);
+   sensor_copy_.chest_imu_receive_mono_us = now_us;
+   // Requirement-scoped: only watch this topic when a loaded policy actually reads it, so a
+-  // robot that publishes it intermittently does not latch while the mode is unused.
++  // robot that publishes it intermittently does not latch while the mode is unused.  Its
++  // receive-path evidence is recorded either way.
+   if (requires_torso_imu_) safety_.MarkSensor("chest_imu", now_us / 1000LL);
++  receive_diag_.OnUpdateCommitted(ticket, stamp_valid, sensor_copy_.chest_imu_stamp_us, NowUs());
+ }
+ 
+ void HardwareRuntime::JoyCallback(const sensor_msgs::msg::Joy::SharedPtr msg)
+ {
+-  (void)msg;
+-  last_joy_us_ = NowUs();
+-  safety_.MarkJoy(NowUs() / 1000LL);
++  const long long now_us = NowUs();
++  // /joy takes no sensor mutex, so there is no lock wait to record.  The commit is recorded
++  // after the watchdog mark, so "completed" means the same sample /joy freshness already saw.
++  const CallbackTicket ticket = receive_diag_.OnCallbackEntry(ReceiveTopic::kJoy, now_us);
++  last_joy_us_ = now_us;
++  safety_.MarkJoy(now_us / 1000LL);
++  const bool stamp_valid = !(msg->header.stamp.sec == 0 && msg->header.stamp.nanosec == 0);
++  receive_diag_.OnUpdateCommitted(ticket, stamp_valid,
++                                  UsOfStamp(msg->header.stamp.sec, msg->header.stamp.nanosec), NowUs());
+ }
+ 
+ bool HardwareRuntime::MapMetadataToGroups(std::string *error)
+@@ -3177,6 +3268,65 @@ void HardwareRuntime::PublishGroupCommands(const std::map<std::string, double> &
+   have_published_ = true;
+ }
+ 
++ReceiveSnapshot HardwareRuntime::CaptureReceiveDiagnostics()
++{
++  // Freshest real capture clock: both clocks are sampled HERE, at the capture instant.  The
++  // monotonic value is never replaced by a clock read at some other point of the loop, and a
++  // sensor message stamp is never used as a clock.  The source clock is the same this->now()
++  // the measured-state assembly compares message stamps against.
++  const long long now_mono_us   = NowUs();
++  const long long source_now_us = this->now().nanoseconds() / 1000LL;
++  return receive_diag_.Capture(now_mono_us, source_now_us);
++}
++
++void HardwareRuntime::EmitReceiveDiagnostics(const ReceiveSnapshot &snapshot, bool at_latch)
++{
++  // The snapshot already carries the exact sampled instant (now_mono_us).  emit_lag_us states
++  // how much later this line is written, so a reader can place the sampled instant even for a
++  // latch record that is emitted after the damping dispatch.  This is the only formatting and
++  // the only write on the receive-diagnostics path.
++  //
++  // Destination: the run evidence file.  The periodic record is NOT written to the console.
++  // One ~1.4 kB line per second made the interactive console unusable, and the operator reads
++  // the run from evidence anyway.  The latch record stays on the console as a warning because
++  // it is a one-off safety event, not a periodic one.
++  const long long emit_lag_us = NowUs() - snapshot.now_mono_us;
++  std::string line = "now_us=" + std::to_string(snapshot.now_mono_us) +
++                     " src_us=" + std::to_string(snapshot.source_now_us) +
++                     " emit_lag_us=" + std::to_string(emit_lag_us);
++  for (size_t i = 0; i < kReceiveTopicCount; ++i) {
++    const TopicDiagnostics &topic = snapshot.topics[i];
++    line += " | ";
++    line += ReceiveTopicName(static_cast<ReceiveTopic>(i));
++    line += "[cb=" + std::to_string(topic.callback_count) +
++            " done=" + std::to_string(topic.completion_count) +
++            " in_flight=" + std::to_string(topic.in_flight) +
++            " entry_us=" + std::to_string(topic.entry_age_us) +
++            " entry_at=" + std::to_string(topic.last_entry_mono_us) +
++            " done_at=" + std::to_string(topic.last_completion_mono_us) +
++            " recv_us=" + std::to_string(topic.receipt_age_us) +
++            " gap_us=" + std::to_string(topic.last_callback_gap_us) + "/" +
++                std::to_string(topic.max_callback_gap_us) +
++            " lock_us=" + std::to_string(topic.last_lock_wait_us) + "/" +
++                std::to_string(topic.max_lock_wait_us) +
++            " dur_us=" + std::to_string(topic.last_callback_duration_us) + "/" +
++                std::to_string(topic.max_callback_duration_us) +
++            " sdelta_us=" + std::to_string(topic.source_stamp_delta_us) +
++            " stamp=" + SourceStampStateName(topic.stamp_state) +
++            " age_us=" + std::to_string(topic.source_stamp_age_us) + "]";
++  }
++  if (at_latch) {
++    // Durable copy of the same line, once per process, next to the latch event.  This one also
++    // reaches the console: it fires once, and it marks a safety latch.
++    evidence_.Event("receive_diagnostics", line);
++    RCLCPP_WARN(this->get_logger(), "receive diagnostics at latch: %s", line.c_str());
++    return;
++  }
++  // Periodic 1 Hz record: evidence file only.  Same event kind as the latch record, so a reader
++  // can read both from events_<run>.jsonl in order.
++  evidence_.Event("receive_diagnostics", line);
++}
++
+ void HardwareRuntime::ControlLoop()
+ {
+   const auto period = std::chrono::duration<double>(1.0 / static_cast<double>(cfg_.command.publish_hz));
+@@ -3190,9 +3340,34 @@ void HardwareRuntime::ControlLoop()
+     const double    dt_s    = std::chrono::duration<double>(period).count();
+     ++control_cycles_;
+ 
++    // Receive-path diagnostics.  Capture and emission are separate: CaptureReceiveDiagnostics
++    // copies the fixed array and samples both clocks at that instant, while
++    // EmitReceiveDiagnostics formats and writes.  The latch record is captured in this loop at
++    // its own point and emitted only after the first damping dispatch.
++    bool            latch_snapshot_pending = false;
++    ReceiveSnapshot latch_snapshot;
++
++    // Bounded 1 Hz evidence, in every mode and before every `continue` in this loop.
++    if (now_us - last_receive_diag_us_ >= kReceiveDiagPeriodUs) {
++      last_receive_diag_us_ = now_us;
++      EmitReceiveDiagnostics(CaptureReceiveDiagnostics(), /*at_latch=*/false);
++    }
++    // Fallback latch capture for a latch raised OUTSIDE this loop (the inference or keyboard
++    // thread): sample the receive path here and emit it after the damping dispatch below.  The
++    // snapshot's own now_mono_us names the sampled instant; the emission is later, and
++    // emit_lag_us states by how much.  A sensor latch raised inside this loop is captured at
++    // its own point, so this fallback does not run for it.
++    if (safety_.latched() && !receive_diag_latch_logged_) {
++      receive_diag_latch_logged_ = true;
++      latch_snapshot = CaptureReceiveDiagnostics();
++      latch_snapshot_pending = true;
++    }
++
+     // Loop-gap watchdog: a single scheduling gap above the threshold latches.
+     if (!safety_.CheckLoopGap(now_ms)) {
+       PublishDamping();
++      // The stop is already dispatched; only now may the latch record be written.
++      if (latch_snapshot_pending) EmitReceiveDiagnostics(latch_snapshot, /*at_latch=*/true);
+       continue;
+     }
+ 
+@@ -3204,7 +3379,17 @@ void HardwareRuntime::ControlLoop()
+ 
+     // Watchdogs.
+     const bool command_mode = (mode_ != Mode::OBSERVE_ONLY);
++    const bool latched_before_sensors = safety_.latched();
+     safety_.CheckSensors(now_ms, command_mode);
++    // A sensor latch raised by the call above is captured HERE, in the same iteration and before
++    // the tilt read below takes sensor_mutex_, so the record shows the receive path at the latch
++    // instant rather than after a later commit.  The capture is cheap: nothing is formatted or
++    // written until the deferred emission after the damping dispatch.
++    if (!latched_before_sensors && safety_.latched() && !receive_diag_latch_logged_) {
++      receive_diag_latch_logged_ = true;
++      latch_snapshot = CaptureReceiveDiagnostics();
++      latch_snapshot_pending = true;
++    }
+     safety_.CheckJoy(now_ms, control_input_ == "ps5" && command_mode);
+     // Pelvis tilt (fall) watchdog. Source: /aima/hal/imu/torso/state — despite its
+     // name this is the PELVIS-mount IMU on both hardware and sim (the sim's pelvis
+@@ -3229,20 +3414,29 @@ void HardwareRuntime::ControlLoop()
+       const bool rl_active = (mode_ == Mode::RL_BLEND || mode_ == Mode::RL_ACTIVE);
+       safety_.CheckTilt(now_ms, rl_active);
+     }
+-    // Non-critical (upper-body) staleness is report-only: emit an evidence event when
+-    // the stale set changes, so the operator knows the arm is dark but the watchdog
+-    // has not latched (and will not drop the robot).
++    // Non-critical (upper-body) staleness is report-only: emit an evidence event when the stale
++    // SET changes, so the operator knows the arm is dark but the watchdog has not latched (and
++    // will not drop the robot).  The comparison uses group NAMES only: StaleNonCriticalGroups
++    // returns a growing age for an unchanged stale set, so comparing the ages would write one
++    // event per control cycle.  The measured ages still appear in the event detail, at each
++    // transition.  The transition back to an empty set is reported too, otherwise the last
++    // stale report would stay the newest word in the evidence after the upper body recovered.
+     {
+       const auto stale_noncritical = safety_.StaleNonCriticalGroups(now_ms);
+-      if (stale_noncritical != last_stale_noncritical_groups_) {
+-        last_stale_noncritical_groups_ = stale_noncritical;
+-        if (!stale_noncritical.empty()) {
+-          std::string detail;
+-          for (size_t i = 0; i < stale_noncritical.size(); ++i) {
+-            detail += (i ? ", " : "") + stale_noncritical[i].first + " silent for " +
+-                      std::to_string(stale_noncritical[i].second) + " ms";
++      std::vector<std::string> stale_names;
++      stale_names.reserve(stale_noncritical.size());
++      for (const auto &entry : stale_noncritical) stale_names.push_back(entry.first);
++      if (stale_names != last_stale_noncritical_groups_) {
++        last_stale_noncritical_groups_ = stale_names;
++        if (stale_names.empty()) {
++          evidence_.Event("sensor_stale_clear", "no non-critical group is stale");
++        } else {
++          std::string stale_detail;
++          for (const auto &[group, age_ms] : stale_noncritical) {
++            if (!stale_detail.empty()) stale_detail += ", ";
++            stale_detail += group + " silent for " + std::to_string(age_ms) + " ms";
+           }
+-          evidence_.Event("sensor_stale_report", detail + " (non-critical: no latch)");
++          evidence_.Event("sensor_stale_report", stale_detail + " (non-critical: no latch)");
+         }
+       }
+     }
+@@ -3259,6 +3453,8 @@ void HardwareRuntime::ControlLoop()
+       InvalidateVaeRequests();
+       InvalidateDiffusionCommands();
+       PublishDamping();
++      // Only now, after the first damping dispatch, is the latch receive-path record written.
++      if (latch_snapshot_pending) EmitReceiveDiagnostics(latch_snapshot, /*at_latch=*/true);
+       continue;
+     }
+ 
+@@ -5306,12 +5502,25 @@ void HardwareRuntime::HandleKey(char key)
+ 
+ void HardwareRuntime::KeyboardLoop()
+ {
+-  if (isatty(STDIN_FILENO) && tcgetattr(STDIN_FILENO, &orig_termios_) == 0) {
+-    struct termios raw = orig_termios_;
+-    raw.c_lflag &= ~static_cast<tcflag_t>(ICANON | ECHO);
+-    raw.c_cc[VMIN]  = 1;
+-    raw.c_cc[VTIME] = 0;
+-    if (tcsetattr(STDIN_FILENO, TCSANOW, &raw) == 0) termios_saved_ = true;
++  // Another terminal reader (the returned shell) can consume input after select.
++  // Nonblocking reads also prevent early terminal restoration from trapping read
++  // in canonical mode during shutdown. Restore the original descriptor flags below.
++  const int stdin_flags = fcntl(STDIN_FILENO, F_GETFL);
++  if (stdin_flags < 0 || fcntl(STDIN_FILENO, F_SETFL, stdin_flags | O_NONBLOCK) < 0) {
++    const int error = errno;
++    std::fprintf(stderr, "keyboard nonblocking setup failed: %s (errno %d)\n", std::strerror(error), error);
++    if (!observe_only_) EnterLatchedDamping("terminal_lost", "keyboard nonblocking setup failed");
++    return;
++  }
++  {
++    std::lock_guard<std::mutex> lock(termios_mutex_);
++    if (running_ && isatty(STDIN_FILENO) && tcgetattr(STDIN_FILENO, &orig_termios_) == 0) {
++      struct termios raw = orig_termios_;
++      raw.c_lflag &= ~static_cast<tcflag_t>(ICANON | ECHO);
++      raw.c_cc[VMIN]  = 1;
++      raw.c_cc[VTIME] = 0;
++      if (tcsetattr(STDIN_FILENO, TCSANOW, &raw) == 0) termios_saved_ = true;
++    }
+   }
+   PrintHelp();
+   while (running_ && rclcpp::ok()) {
+@@ -5322,10 +5531,14 @@ void HardwareRuntime::KeyboardLoop()
+     tv.tv_sec  = 0;
+     tv.tv_usec = 200000;
+     const int rc = select(STDIN_FILENO + 1, &fds, nullptr, nullptr, &tv);
+-    if (rc < 0) break;
++    if (rc < 0) {
++      if (errno == EINTR) continue;
++      break;
++    }
+     if (rc > 0 && FD_ISSET(STDIN_FILENO, &fds)) {
+       char ch = 0;
+       const ssize_t n = read(STDIN_FILENO, &ch, 1);
++      if (n < 0 && (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK)) continue;
+       if (n <= 0) {
+         // Terminal EOF/hangup latches (design section 9.2).
+         if (!observe_only_) EnterLatchedDamping("terminal_lost", "stdin EOF");
+@@ -5334,8 +5547,9 @@ void HardwareRuntime::KeyboardLoop()
+       HandleKey(ch);
+     }
+   }
+-  if (termios_saved_) {
+-    tcsetattr(STDIN_FILENO, TCSANOW, &orig_termios_);
+-    termios_saved_ = false;
++  RestoreTerminal();
++  if (fcntl(STDIN_FILENO, F_SETFL, stdin_flags) < 0) {
++    const int error = errno;
++    std::fprintf(stderr, "keyboard descriptor restore failed: %s (errno %d)\n", std::strerror(error), error);
+   }
+ }
+diff --git a/x2_controller/x2_rl_deploy_controller/src/main.cc b/x2_controller/x2_rl_deploy_controller/src/main.cc
+index 171678b..f82160a 100644
+--- a/x2_controller/x2_rl_deploy_controller/src/main.cc
++++ b/x2_controller/x2_rl_deploy_controller/src/main.cc
+@@ -1,8 +1,6 @@
+ #include <rclcpp/rclcpp.hpp>
+ 
+-#include <atomic>
+ #include <cstdio>
+-#include <csignal>
+ #include <memory>
+ #include <string>
+ #include <vector>
+@@ -16,9 +14,6 @@
+ #include "x2_rl_deploy_controller/policy_loader.h"
+ #include "x2_rl_deploy_controller/runtime_policy_logic.h"
+ 
+-std::atomic<bool> g_running(true);
+-std::atomic<bool> g_emergency_stop(false);
+-
+ namespace
+ {
+ void PrintUsage()
+@@ -174,8 +169,6 @@ int RunConfigCheck(const ControllerCliOptions &options)
+   return options.require_command_ready && !command_ready ? 3 : 0;
+ }
+ 
+-HardwareRuntime *g_hw_runtime = nullptr;
+-void HardwareSignalHandler(int) { g_running = false; if (g_hw_runtime) g_hw_runtime->RequestStop(); rclcpp::shutdown(); }
+ }  // namespace
+ 
+ int main(int argc, char *argv[])
+@@ -217,21 +210,26 @@ int main(int argc, char *argv[])
+     return 1;
+   }
+   // Original argv is handed unchanged to rclcpp, including the ROS block parsed above.
++  // Keep ROS's SIGINT/SIGTERM handlers. They defer shutdown to a normal thread;
++  // calling rclcpp::shutdown() from our own asynchronous handler deadlocks uninstall.
+   rclcpp::init(argc, argv);
++  std::shared_ptr<HardwareRuntime> node;
+   try {
+-    auto node = std::make_shared<HardwareRuntime>("x2_hardware_runtime", options.config,
++    node = std::make_shared<HardwareRuntime>("x2_hardware_runtime", options.config,
+       options.mode == ControllerCliOptions::Mode::OBSERVE, options.control_input, options.tracking_policy,
+       options.policy_dir, &prepared);
+-    g_hw_runtime = node.get();
+-    signal(SIGINT, HardwareSignalHandler);
+-    signal(SIGTERM, HardwareSignalHandler);
+     node->QueryAndRecordSystemState();
+     rclcpp::spin(node);
+     node->Shutdown();
++    node.reset();
+     rclcpp::shutdown();
+     return 0;
+   } catch (const std::exception &e) {
+-    RCLCPP_ERROR(rclcpp::get_logger("main"), "startup refused: %s", e.what());
++    RCLCPP_ERROR(rclcpp::get_logger("main"), "controller failed: %s", e.what());
++    if (node) {
++      node->Shutdown();
++      node.reset();
++    }
+     rclcpp::shutdown();
+     return 1;
+   }

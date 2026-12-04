@@ -1,0 +1,26 @@
+{
+  "time": "2026-10-11T19:13:47.679635+08:00",
+  "stamp": "20261011T191347+0800",
+  "policy_name": "guided-vgk8-dropout50",
+  "policy_directory": "/home/agiuser/projects/x2_docker/x2_controller/x2_rl_deploy_controller/config/rl_model/guided-vgk8-dropout50",
+  "descriptor_sha256": "4498c94c64592eff1a31f1b40730bf2f418772f9b5b83ac8803aba82b899b371",
+  "guidance_references": 8,
+  "controller_sha256": "3d7b0d0e075497a32e7b565089035df256f0bee4da95c54aa4e0a0665f0c8be7",
+  "worker_sha256": "68961ad657268bf13f6d641aa4cc3d9760559277a722d973940c27ddf4bc1c73",
+  "host_install_mirror": [
+    {
+      "path": "/home/agiuser/gpu-runtime/x2-install/x2_rl_deploy_controller/lib/x2_rl_deploy_controller/x2_rl_deploy_controller",
+      "backup": "/home/agiuser/gpu-runtime/x2-install/x2_rl_deploy_controller/lib/x2_rl_deploy_controller/x2_rl_deploy_controller.pre-keyframe-20261011T191347+0800",
+      "previous_sha256": "f2759dee16a4afec530ab69f74235d9e9af09bd3453579979fe695b6d4d1358c",
+      "installed_sha256": "3d7b0d0e075497a32e7b565089035df256f0bee4da95c54aa4e0a0665f0c8be7"
+    },
+    {
+      "path": "/home/agiuser/gpu-runtime/x2-install/x2_rl_deploy_controller/lib/x2_rl_deploy_controller/x2_diffusion_planner_worker",
+      "backup": "/home/agiuser/gpu-runtime/x2-install/x2_rl_deploy_controller/lib/x2_rl_deploy_controller/x2_diffusion_planner_worker.pre-keyframe-20261011T191347+0800",
+      "previous_sha256": "2b96791b61c98c9e50a478bae9ef3b35a2ef0b8c1ff7128d2628f547623e0f0c",
+      "installed_sha256": "68961ad657268bf13f6d641aa4cc3d9760559277a722d973940c27ddf4bc1c73"
+    }
+  ],
+  "container_backup_suffix": ".pre-keyframe-20261011T191347+0800",
+  "launcher_check": "PASS; publisher-free"
+}

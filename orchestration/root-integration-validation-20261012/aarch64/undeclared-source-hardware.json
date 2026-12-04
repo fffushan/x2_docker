@@ -1,0 +1,1 @@
+{"ok":false,"error":"diffusion_tracking policy 'tennis-d5-cpu': diffusion_tracking requires an explicit measured-state declaration: hardware.root_state for a hardware launch, or a sim.diffusion snapshot for a simulation launch"}

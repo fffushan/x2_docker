@@ -1,0 +1,2636 @@
+Test project /tmp/g3b-build/x2_rl_deploy_controller
+      Start  1: policy_manager_tests
+ 1/22 Test  #1: policy_manager_tests .............   Passed    0.00 sec
+      Start  2: hardware_logic_tests
+ 2/22 Test  #2: hardware_logic_tests .............   Passed    0.02 sec
+      Start  3: safety_time_tests
+ 3/22 Test  #3: safety_time_tests ................   Passed    0.00 sec
+      Start  4: command_path_tests
+ 4/22 Test  #4: command_path_tests ...............   Passed    0.00 sec
+      Start  5: runner_tests
+ 5/22 Test  #5: runner_tests .....................   Passed    2.39 sec
+      Start  6: diffusion_runner_tests
+ 6/22 Test  #6: diffusion_runner_tests ...........***Failed    0.88 sec
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:671: transferred.ownership_transferred
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:672: manager.owner() == "d5"
+diffusion runner tests: 2 failure(s)
+
+      Start  7: inference_trace_tests
+ 7/22 Test  #7: inference_trace_tests ............   Passed    0.01 sec
+      Start  8: loader_contract_tests
+ 8/22 Test  #8: loader_contract_tests ............***Failed    0.07 sec
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/loader_contract_tests.cc:27: LoadStandingPolicy(config.config, env, &standing, &error)
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/loader_contract_tests.cc:29: LoadedPolicyObservationWidth(standing) == 102
+FAIL /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/loader_contract_tests.cc:31: standing.session != nullptr
+
+      Start  9: vae_core_tests
+ 9/22 Test  #9: vae_core_tests ...................   Passed    0.01 sec
+      Start 10: vae_runtime_tests
+10/22 Test #10: vae_runtime_tests ................   Passed    0.08 sec
+      Start 11: ort_provider_config_tests
+11/22 Test #11: ort_provider_config_tests ........   Passed    0.01 sec
+      Start 12: ort_session_options_tests
+12/22 Test #12: ort_session_options_tests ........   Passed    0.04 sec
+      Start 13: diffusion_numerics_tests
+13/22 Test #13: diffusion_numerics_tests .........   Passed    0.01 sec
+      Start 14: diffusion_runtime_tests
+14/22 Test #14: diffusion_runtime_tests ..........   Passed    1.01 sec
+      Start 15: diffusion_sim_provider_tests
+15/22 Test #15: diffusion_sim_provider_tests .....   Passed    0.01 sec
+      Start 16: diffusion_preload_measurement
+16/22 Test #16: diffusion_preload_measurement ....***Failed    0.00 sec
+measurement blocked: bundle directory is not available: "/home/agiuser/projects/x2_docker/x2_controller/x2_rl_deploy_controller/config/rl_model/tennis-d5-cpu"
+
+      Start 17: cppcheck
+17/22 Test #17: cppcheck .........................   Passed    0.10 sec
+      Start 18: flake8
+18/22 Test #18: flake8 ...........................***Failed    0.23 sec
+-- run_test.py: invoking following command in '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller':
+ - /opt/ros/humble/bin/ament_flake8 --xunit-file /tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/flake8.xunit.xml
+                                      joint_pos_override=modified_jp)
+                                      ^
+                                        use_torso_anchor=True,
+                                        ^
+                                        raw_pelvis_imu=raw_pelvis, waist_ypr=waist)
+                                        ^
+                                               delete=False)
+                                               ^
+                                    robot_pelvis, ref_pelvis_anchor)
+                                    ^
+                               oracle_obs_fn=pelvis_oracle)
+                               ^
+                                    rotated_pelvis, ref_pelvis_anchor)
+                                    ^
+                               pelvis_scales, oracle_obs_fn=reentry_oracle,
+                               ^
+                               weights_model="pelvis164")
+                               ^
+    main()          ^
+                    "joint_pos", "joint_vel", "actions"], [1, 1, 1, 1, 1, 1, 1]),
+                    ^
+    m = helper.make_model(g, producer_name="x2_parity_actor", opset_imports=[helper.make_operatorsetid("", 14)])
+                                                                                                   ^
+        p = m.metadata_props.add(); p.key = k; p.value = v
+                                  ^
+        p = m.metadata_props.add(); p.key = k; p.value = v
+                                             ^
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); args = ap.parse_args()
+                                  ^
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); args = ap.parse_args()
+                                                          ^
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+                        ^
+        build_actor(out / f"{name}.onnx", out / f"{name}.weights.txt", names, scales, contract_name=name)
+                                                                                                   ^
+def meta(names, scales, anchor_name=None, body_names='torso_link', imu=None):
+^
+      'joint_names': ','.join(f'j{i}' for i in range(N)), 'default_joint_pos': ','.join('0' for _ in range(N)),
+                                                                                                   ^
+      'joint_stiffness': ','.join('1' for _ in range(N)), 'joint_damping': ','.join('1' for _ in range(N)),
+                                                                                                   ^
+    if anchor_name is not None: pairs['anchor_body_name'] = anchor_name
+                              ^
+      name, site, body = imu
+      ^
+      def column(value, term):
+      ^
+      def column(value, term):
+      ^
+      pairs['observation_terms_sensor_name'] = ','.join(column(name, t) for t in names)
+      ^
+      pairs['observation_terms_sensor_site'] = ','.join(column(site, t) for t in names)
+      ^
+      pairs['observation_terms_sensor_body'] = ','.join(column(body, t) for t in names)
+      ^
+def constant(name, values, dims, dtype=TensorProto.FLOAT):
+^
+def tracking(path, names, scales, wrong=None, nonfinite=False, anchor_name='torso_link',
+^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                         ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                           ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                               ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                 ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                       ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                         ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                   ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                        ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                          ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                                      ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                                        ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                                                    ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                                                      ^
+    width = 2*N + sum({'motion_lookahead':0,'projected_gravity':3,'motion_anchor_ori_b':6,'base_ang_vel':3,'joint_pos':N,'joint_vel':N,'actions':N}[x] for x in names if x != 'command')
+                                                                                                                                                ^
+    ins=[helper.make_tensor_value_info('obs', TensorProto.FLOAT if wrong!='input_dtype' else TensorProto.DOUBLE, [1, width]), helper.make_tensor_value_info('time_step', TensorProto.FLOAT, [1,1])]
+       ^
+    ins=[helper.make_tensor_value_info('obs', TensorProto.FLOAT if wrong!='input_dtype' else TensorProto.DOUBLE, [1, width]), helper.make_tensor_value_info('time_step', TensorProto.FLOAT, [1,1])]
+                                                                        ^
+    ins=[helper.make_tensor_value_info('obs', TensorProto.FLOAT if wrong!='input_dtype' else TensorProto.DOUBLE, [1, width]), helper.make_tensor_value_info('time_step', TensorProto.FLOAT, [1,1])]
+                                                                                                   ^
+    ins=[helper.make_tensor_value_info('obs', TensorProto.FLOAT if wrong!='input_dtype' else TensorProto.DOUBLE, [1, width]), helper.make_tensor_value_info('time_step', TensorProto.FLOAT, [1,1])]
+                                                                                                                                                                                              ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+          ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+              ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                 ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                    ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                       ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                          ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                             ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                           ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                              ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                 ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                            ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                               ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                                  ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                                             ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                                                ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                                                   ^
+    shapes=[(1,N),(1,N),(1,N),(1,body_count,3),(1,body_count,4),(1,body_count,3),(1,body_count,3)]
+                                                                                              ^
+    outs=[]; nodes=[]
+        ^
+    outs=[]; nodes=[]
+           ^
+    outs=[]; nodes=[]
+                  ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                           ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                       ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                   ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                              ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                                               ^
+    output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                                                   ^
+    for i,(name,shape) in enumerate(zip(output_names,shapes)):
+         ^
+    for i,(name,shape) in enumerate(zip(output_names,shapes)):
+               ^
+    for i,(name,shape) in enumerate(zip(output_names,shapes)):
+                                                    ^
+      dtype=TensorProto.DOUBLE if wrong=='output_dtype' and i==0 else TensorProto.FLOAT
+      ^
+      dtype=TensorProto.DOUBLE if wrong=='output_dtype' and i==0 else TensorProto.FLOAT
+           ^
+      dtype=TensorProto.DOUBLE if wrong=='output_dtype' and i==0 else TensorProto.FLOAT
+                                       ^
+      dtype=TensorProto.DOUBLE if wrong=='output_dtype' and i==0 else TensorProto.FLOAT
+                                                             ^
+      actual=list(shape)
+      ^
+      actual=list(shape)
+            ^
+      if wrong=='rank' and i==0: actual=[N]
+      ^
+      if wrong=='rank' and i==0: actual=[N]
+              ^
+      if wrong=='rank' and i==0: actual=[N]
+                            ^
+      if wrong=='rank' and i==0: actual=[N]
+                               ^
+
+./tests/check_tracking_numeric_parity.py:383:39: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:411:41: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:412:41: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:655:48: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:732:37: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:736:32: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:745:37: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:748:32: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:749:32: E127 continuation line over-indented for visual indent
+
+./tests/check_tracking_numeric_parity.py:772:11: W292 no newline at end of file
+
+./tests/generate_parity_actor_fixtures.py:39:21: E127 continuation line over-indented for visual indent
+
+./tests/generate_parity_actor_fixtures.py:139:100: E501 line too long (112 > 99 characters)
+
+./tests/generate_parity_actor_fixtures.py:142:35: E702 multiple statements on one line (semicolon)
+
+./tests/generate_parity_actor_fixtures.py:142:46: E702 multiple statements on one line (semicolon)
+
+./tests/generate_parity_actor_fixtures.py:147:35: E702 multiple statements on one line (semicolon)
+
+./tests/generate_parity_actor_fixtures.py:147:59: E702 multiple statements on one line (semicolon)
+
+./tests/generate_parity_actor_fixtures.py:148:25: E702 multiple statements on one line (semicolon)
+
+./tests/generate_parity_actor_fixtures.py:150:100: E501 line too long (105 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:11:1: E302 expected 2 blank lines, found 1
+
+./tests/generate_policy_loader_fixtures.py:13:100: E501 line too long (111 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:14:100: E501 line too long (107 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:21:31: E701 multiple statements on one line (colon)
+
+./tests/generate_policy_loader_fixtures.py:26:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:27:7: E306 expected 1 blank line before a nested definition, found 0
+
+./tests/generate_policy_loader_fixtures.py:27:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:29:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:30:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:31:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:34:1: E302 expected 2 blank lines, found 1
+
+./tests/generate_policy_loader_fixtures.py:38:1: E302 expected 2 blank lines, found 1
+
+./tests/generate_policy_loader_fixtures.py:40:42: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:64: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:66: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:88: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:90: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:100: E501 line too long (184 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:40:105: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:107: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:119: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:121: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:133: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:40:135: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:40:145: E231 missing whitespace after ':'
+
+./tests/generate_policy_loader_fixtures.py:43:8: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:43:73: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:43:100: E501 line too long (195 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:43:191: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:11: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:48:15: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:18: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:21: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:24: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:27: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:30: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:33: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:47: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:61: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:64: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:67: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:78: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:81: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:84: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:48:95: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:49:9: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:49:12: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:49:19: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:50:17: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:50:28: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:40: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:52: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:65: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:79: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:96: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:50:100: E501 line too long (113 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:51:10: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:51:16: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:51:53: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:52:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:52:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:52:40: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:52:62: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:53:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:53:13: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:54:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:54:15: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:54:29: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:54:32: E701 multiple statements on one line (colon)
+
+      if wrong=='rank' and i==0: actual=[N]
+                                       ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+      ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+              ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+                             ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+                                ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+                                        ^
+      if wrong=='count' and i==0: actual=[1,N-1]
+                                           ^
+      vals=None
+      ^
+      vals=None
+          ^
+      # body_quat_w: use identity quaternion (w=1) per body row unless zero_reference
+      ^
+      if name == 'body_quat_w' and body_count > 0 and not zero_reference:
+      ^
+        vals=[0.0]*int(math.prod(actual))
+            ^
+          offset = b * 4
+          ^
+          vals[offset] = 1.0  # w=1
+          ^
+      elif nonfinite and i==0:
+      ^
+      elif nonfinite and i==0:
+                          ^
+        vals=[float('nan')] * int(__import__('math').prod(actual))
+            ^
+      else:
+      ^
+        vals=[0.0] * int(__import__('math').prod(actual))
+            ^
+      nodes.append(constant(name, vals, actual, dtype)); outs.append(helper.make_tensor_value_info(name,dtype,actual))
+      ^
+      nodes.append(constant(name, vals, actual, dtype)); outs.append(helper.make_tensor_value_info(name,dtype,actual))
+                                                       ^
+      nodes.append(constant(name, vals, actual, dtype)); outs.append(helper.make_tensor_value_info(name,dtype,actual))
+                                                                                                   ^
+      nodes.append(constant(name, vals, actual, dtype)); outs.append(helper.make_tensor_value_info(name,dtype,actual))
+                                                                                                       ^
+      nodes.append(constant(name, vals, actual, dtype)); outs.append(helper.make_tensor_value_info(name,dtype,actual))
+                                                                                                             ^
+    g=helper.make_graph(nodes,'synthetic_tracking',ins,outs)
+     ^
+    g=helper.make_graph(nodes,'synthetic_tracking',ins,outs)
+                             ^
+    g=helper.make_graph(nodes,'synthetic_tracking',ins,outs)
+                                                  ^
+    g=helper.make_graph(nodes,'synthetic_tracking',ins,outs)
+                                                      ^
+    m=helper.make_model(g, producer_name='x2_loader_fixture', opset_imports=[helper.make_operatorsetid('', 13)])
+     ^
+    m=helper.make_model(g, producer_name='x2_loader_fixture', opset_imports=[helper.make_operatorsetid('', 13)])
+                                                                                                   ^
+    for k,v in meta(names,scales, anchor_name if uses_anchor else None, body_names, imu).items():
+         ^
+    for k,v in meta(names,scales, anchor_name if uses_anchor else None, body_names, imu).items():
+                         ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+      ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+       ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                              ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                              ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                                    ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                                      ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                                      ^
+      p=m.metadata_props.add();p.key=k;p.value=v
+                                              ^
+      for k, v in zip(('observation_terms_sensor_name', 'observation_terms_sensor_site',
+      ^
+        if v is None: continue
+                    ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+         ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                      ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                        ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                        ^
+        p=m.metadata_props.add();p.key=k;p.value=v
+                                                ^
+    onnx.save(m,path)
+               ^
+def time_shift(path):
+^
+  """A gravity161 tracking contract whose `actions` output SHAPE depends on time_step:
+  [1,31] when time_step<=0.5 and [1,30] otherwise. The loader probe runs at time_step 0 and
+  passes; a later inference at time_step>=1 returns a shorter actual tensor that the runtime
+  Ort::Value guard must reject before indexing. Other outputs are constant full-shape."""
+  ^
+  import math
+  ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+  ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+       ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                  ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                     ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                         ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                        ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                    ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                ^
+  names=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                   ^
+  width=2*N+3+3+N+N+N  # command(2N) + projected_gravity(3) + base_ang_vel(3) + joint_pos + joint_vel + actions
+  ^
+  width=2*N+3+3+N+N+N  # command(2N) + projected_gravity(3) + base_ang_vel(3) + joint_pos + joint_vel + actions
+       ^
+  width=2*N+3+3+N+N+N  # command(2N) + projected_gravity(3) + base_ang_vel(3) + joint_pos + joint_vel + actions
+                                                                                                   ^
+  ins=[helper.make_tensor_value_info('obs',TensorProto.FLOAT,[1,width]),
+  ^
+  ins=[helper.make_tensor_value_info('obs',TensorProto.FLOAT,[1,width]),
+     ^
+  ins=[helper.make_tensor_value_info('obs',TensorProto.FLOAT,[1,width]),
+                                          ^
+  ins=[helper.make_tensor_value_info('obs',TensorProto.FLOAT,[1,width]),
+                                                            ^
+  ins=[helper.make_tensor_value_info('obs',TensorProto.FLOAT,[1,width]),
+                                                               ^
+       helper.make_tensor_value_info('time_step',TensorProto.FLOAT,[1,1])]
+                                                ^
+       helper.make_tensor_value_info('time_step',TensorProto.FLOAT,[1,1])]
+                                                                  ^
+       helper.make_tensor_value_info('time_step',TensorProto.FLOAT,[1,1])]
+                                                                     ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+  ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+              ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                         ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                     ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                 ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                              ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                            ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                                             ^
+  output_names=['actions','joint_pos','joint_vel','body_pos_w','body_quat_w','body_lin_vel_w','body_ang_vel_w']
+                                                                                                   ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+  ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+        ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+            ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+               ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                  ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                     ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                        ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                           ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                              ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                ^
+./tests/generate_policy_loader_fixtures.py:54:40: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:55:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:55:15: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:55:30: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:55:33: E701 multiple statements on one line (colon)
+
+./tests/generate_policy_loader_fixtures.py:55:41: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:55:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:56:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:56:11: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:57:7: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:58:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:60:13: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:62:11: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:63:11: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:64:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:64:27: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:65:13: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:66:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:67:13: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:68:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:68:56: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:68:100: E501 line too long (118 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:68:104: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:68:110: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:69:6: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:69:30: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:69:51: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:69:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:70:6: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:70:100: E501 line too long (112 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:74:10: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:74:26: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:75:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:75:8: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:75:31: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:75:31: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:75:37: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:75:39: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:75:39: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:75:47: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:79:7: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:81:21: E701 multiple statements on one line (colon)
+
+./tests/generate_policy_loader_fixtures.py:82:10: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:82:33: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:82:33: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:82:39: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:82:41: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:82:41: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:82:49: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:83:16: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:85:1: E302 expected 2 blank lines, found 1
+
+./tests/generate_policy_loader_fixtures.py:86:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:90:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:91:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:91:8: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:91:19: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:58: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:73: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:85: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:97: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:91:100: E501 line too long (107 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:92:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:92:8: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:92:100: E501 line too long (111 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:93:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:93:6: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:93:43: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:93:61: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:93:64: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:94:49: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:94:67: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:94:70: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:95:15: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:95:26: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:63: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:77: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:94: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:95:100: E501 line too long (111 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:96:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:96:9: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:96:13: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:16: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:19: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:22: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:25: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:28: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:31: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:33: E231 missing whitespace after ','
+
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                   ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                      ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                        ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                           ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                              ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                                ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                                   ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                                      ^
+  shapes=[(1,N),(1,N),(1,N),(1,1,3),(1,1,4),(1,1,3),(1,1,3)]
+                                                        ^
+  nodes=[]
+  ^
+  nodes=[]
+       ^
+  # actions: If(time_step>0.5) then [1,30] else [1,31]. If needs a SCALAR bool condition.
+  ^
+  nodes.append(constant('half',[0.5],[]))
+  ^
+  nodes.append(constant('half',[0.5],[]))
+                              ^
+  nodes.append(constant('half',[0.5],[]))
+                                    ^
+  nodes.append(helper.make_node('Flatten',['time_step'],['ts_flat'],axis=0))  # [1,1]->[1,1]
+  ^
+  nodes.append(helper.make_node('Flatten',['time_step'],['ts_flat'],axis=0))  # [1,1]->[1,1]
+                                         ^
+  nodes.append(helper.make_node('Flatten',['time_step'],['ts_flat'],axis=0))  # [1,1]->[1,1]
+                                                       ^
+  nodes.append(helper.make_node('Flatten',['time_step'],['ts_flat'],axis=0))  # [1,1]->[1,1]
+                                                                   ^
+  nodes.append(helper.make_node('ReduceMax',['ts_flat'],['ts_scalar'],keepdims=0))  # scalar float
+  ^
+  nodes.append(helper.make_node('ReduceMax',['ts_flat'],['ts_scalar'],keepdims=0))  # scalar float
+                                           ^
+  nodes.append(helper.make_node('ReduceMax',['ts_flat'],['ts_scalar'],keepdims=0))  # scalar float
+                                                       ^
+  nodes.append(helper.make_node('ReduceMax',['ts_flat'],['ts_scalar'],keepdims=0))  # scalar float
+                                                                     ^
+  nodes.append(helper.make_node('Greater',['ts_scalar','half'],['cond']))  # scalar bool
+  ^
+  nodes.append(helper.make_node('Greater',['ts_scalar','half'],['cond']))  # scalar bool
+                                         ^
+  nodes.append(helper.make_node('Greater',['ts_scalar','half'],['cond']))  # scalar bool
+                                                      ^
+  nodes.append(helper.make_node('Greater',['ts_scalar','half'],['cond']))  # scalar bool
+                                                              ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+  ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+           ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+                                   ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+                                                     ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+                                                        ^
+  then_full=helper.make_tensor('af',TensorProto.FLOAT,[1,N-1],[0.0]*(N-1))
+                                                             ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+  ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+           ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+                                   ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+                                                     ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+                                                        ^
+  else_full=helper.make_tensor('ae',TensorProto.FLOAT,[1,N],[0.0]*N)
+                                                           ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+  ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+        ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                       ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                          ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                        ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                          ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                 ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                   ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                    ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                                                               ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                                                                                 ^
+  then_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=then_full)],'then',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N-1])])
+                                                                                                                                                                    ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+  ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+        ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                       ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                          ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                        ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                          ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                 ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                   ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                    ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                                                               ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                                                                                 ^
+  else_g=helper.make_graph([helper.make_node('Constant',[],['actions_o'],value=else_full)],'else',[],[helper.make_tensor_value_info('actions_o',TensorProto.FLOAT,[1,N])])
+                                                                                                                                                                    ^
+  nodes.append(helper.make_node('If',['cond'],['actions'],then_branch=then_g,else_branch=else_g))
+  ^
+  nodes.append(helper.make_node('If',['cond'],['actions'],then_branch=then_g,else_branch=else_g))
+                                    ^
+  nodes.append(helper.make_node('If',['cond'],['actions'],then_branch=then_g,else_branch=else_g))
+                                             ^
+  nodes.append(helper.make_node('If',['cond'],['actions'],then_branch=then_g,else_branch=else_g))
+                                                         ^
+  nodes.append(helper.make_node('If',['cond'],['actions'],then_branch=then_g,else_branch=else_g))
+                                                                            ^
+  outs=[helper.make_tensor_value_info('actions',TensorProto.FLOAT,[1,None])]
+  ^
+  outs=[helper.make_tensor_value_info('actions',TensorProto.FLOAT,[1,None])]
+      ^
+  outs=[helper.make_tensor_value_info('actions',TensorProto.FLOAT,[1,None])]
+                                               ^
+  outs=[helper.make_tensor_value_info('actions',TensorProto.FLOAT,[1,None])]
+                                                                 ^
+  outs=[helper.make_tensor_value_info('actions',TensorProto.FLOAT,[1,None])]
+                                                                    ^
+  for i in range(1,len(output_names)):
+  ^
+  for i in range(1,len(output_names)):
+                  ^
+    actual=list(shapes[i]); vals=[0.0]*int(math.prod(actual))
+          ^
+    actual=list(shapes[i]); vals=[0.0]*int(math.prod(actual))
+                          ^
+    actual=list(shapes[i]); vals=[0.0]*int(math.prod(actual))
+                                ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                         ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                              ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                                       ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                                                                                   ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                                                                                                  ^
+    nodes.append(constant(output_names[i],vals,actual)); outs.append(helper.make_tensor_value_info(output_names[i],TensorProto.FLOAT,actual))
+                                                                                                                                    ^
+  g=helper.make_graph(nodes,'synthetic_time_shift',ins,outs)
+  ^
+  g=helper.make_graph(nodes,'synthetic_time_shift',ins,outs)
+   ^
+  g=helper.make_graph(nodes,'synthetic_time_shift',ins,outs)
+                           ^
+  g=helper.make_graph(nodes,'synthetic_time_shift',ins,outs)
+                                                  ^
+  g=helper.make_graph(nodes,'synthetic_time_shift',ins,outs)
+                                                      ^
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+  ^
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+   ^
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+                       ^
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+                                                         ^
+./tests/generate_policy_loader_fixtures.py:96:36: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:39: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:41: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:47: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:49: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:52: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:96:57: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:97:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:97:8: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:98:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:99:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:99:31: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:99:37: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:100:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:100:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:100:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:100:68: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:101:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:101:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:101:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:101:70: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:102:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:102:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:102:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:102:63: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:103:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:103:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:103:36: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:103:54: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:103:57: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:103:62: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:104:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:104:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:104:36: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:104:54: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:104:57: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:104:60: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:105:9: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:105:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:59: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:73: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:91: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:98: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:100: E501 line too long (172 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:105:101: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:144: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:162: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:105:165: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:106:9: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:106:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:59: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:73: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:91: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:98: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:100: E501 line too long (170 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:106:101: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:144: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:162: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:106:165: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:107:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:107:37: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:107:46: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:107:58: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:107:77: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:108:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:108:7: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:108:48: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:108:66: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:108:69: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:109:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:109:19: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:110:11: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:110:27: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:110:33: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:111:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:111:47: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:111:56: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:111:100: E501 line too long (141 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:111:115: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:111:133: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:112:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:112:4: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:112:28: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:112:51: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:112:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:113:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:113:4: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:113:24: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:113:58: E231 missing whitespace after ','
+
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+                                                                                                   ^
+  m=helper.make_model(g,producer_name='x2_loader_fixture',opset_imports=[helper.make_operatorsetid('',13)])
+                                                                                                     ^
+  m.ir_version=10
+  ^
+  m.ir_version=10
+              ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+  ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+       ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                       ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                             ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                  ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                        ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                           ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                  ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                  ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                        ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                          ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                          ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                                  ^
+  for k,v in meta(names,[1]*7,None,'torso_link').items(): p=m.metadata_props.add();p.key=k;p.value=v
+                                                                                                   ^
+  onnx.save(m,path)
+  ^
+  onnx.save(m,path)
+             ^
+def main():
+^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+  ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+    ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                              ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                              ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                     ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                     ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                          ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                          ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                          ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                              ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                                             ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                                             ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                                                   ^
+  ap=argparse.ArgumentParser();ap.add_argument('out');args=ap.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
+                                                                                                                    ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+  ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+      ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                 ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                    ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                        ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                       ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                   ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                               ^
+  base=['command','motion_lookahead','projected_gravity','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                   ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+  ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+           ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                      ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                         ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                               ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                              ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                          ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                   ^
+  anchor164=['command','motion_lookahead','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                      ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+  ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+           ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                      ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                         ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                             ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                   ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                  ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                   ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                              ^
+  anchor167=['command','motion_lookahead','projected_gravity','motion_anchor_ori_b','base_ang_vel','joint_pos','joint_vel','actions']
+                                                                                                                          ^
+  tracking(out/'gravity161.onnx',base,[1]*7,anchor_name=None)
+  ^
+  tracking(out/'gravity161.onnx',base,[1]*7,anchor_name=None)
+                                ^
+  tracking(out/'gravity161.onnx',base,[1]*7,anchor_name=None)
+                                     ^
+  tracking(out/'gravity161.onnx',base,[1]*7,anchor_name=None)
+                                           ^
+  tracking(out/'baseline164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='torso_link')
+  ^
+  tracking(out/'baseline164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='torso_link')
+                                 ^
+  tracking(out/'baseline164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='torso_link')
+                                           ^
+  tracking(out/'baseline164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='torso_link')
+                                                 ^
+  tracking(out/'baseline164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='torso_link')
+                                                                          ^
+  tracking(out/'anchor167.onnx',anchor167,[1]*8,anchor_name='torso_link',body_names='torso_link')
+  ^
+  tracking(out/'anchor167.onnx',anchor167,[1]*8,anchor_name='torso_link',body_names='torso_link')
+                               ^
+  tracking(out/'anchor167.onnx',anchor167,[1]*8,anchor_name='torso_link',body_names='torso_link')
+                                         ^
+  tracking(out/'anchor167.onnx',anchor167,[1]*8,anchor_name='torso_link',body_names='torso_link')
+                                               ^
+  tracking(out/'anchor167.onnx',anchor167,[1]*8,anchor_name='torso_link',body_names='torso_link')
+                                                                        ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+  ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                               ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                         ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                            ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                              ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                    ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                      ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                          ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                             ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                                                      ^
+  tracking(out/'scaled164.onnx',anchor164,[1,1,1,.25,1,.05,1],anchor_name='torso_link',body_names='torso_link')
+                                                                                                   ^
+  # Pelvis-anchor fixtures: body_names with pelvis reordered away from index 0 and with
+  ^
+  # torso_link present too, so a fixed-index assumption fails loudly.
+  ^
+./tests/generate_policy_loader_fixtures.py:113:100: E501 line too long (107 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:113:102: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:114:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:114:15: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:115:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:115:8: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:115:24: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:115:30: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:115:35: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:115:57: E701 multiple statements on one line (colon)
+
+./tests/generate_policy_loader_fixtures.py:115:60: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:115:83: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:115:83: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:115:89: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:115:91: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:115:91: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:115:99: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:115:100: E501 line too long (100 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:116:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:116:14: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:118:1: E302 expected 2 blank lines, found 1
+
+./tests/generate_policy_loader_fixtures.py:119:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:119:5: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:119:31: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:119:31: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:119:54: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:119:54: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:119:59: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:119:75: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:119:75: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:119:79: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:119:94: E702 multiple statements on one line (semicolon)
+
+./tests/generate_policy_loader_fixtures.py:119:94: E231 missing whitespace after ';'
+
+./tests/generate_policy_loader_fixtures.py:119:100: E501 line too long (131 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:119:117: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:120:7: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:120:18: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:37: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:57: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:72: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:84: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:96: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:120:100: E501 line too long (106 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:121:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:121:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:121:23: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:121:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:121:64: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:121:79: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:121:91: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:121:100: E501 line too long (113 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:121:103: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:122:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:122:23: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:62: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:84: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:99: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:100: E501 line too long (133 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:122:111: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:122:123: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:123:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:123:33: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:123:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:123:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:124:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:124:34: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:124:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:124:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:124:75: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:125:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:125:32: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:125:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:125:48: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:125:73: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:126:32: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:45: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:47: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:49: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:53: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:59: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:62: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:87: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:126:100: E501 line too long (111 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:127:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:128:3: E114 indentation is not a multiple of 4 (comment)
+
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+  ^
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                               ^
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                         ^
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                               ^
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                                                    ^
+  tracking(out/'pelvis164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                                                                                   ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+  ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                               ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                         ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                               ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                                                    ^
+  tracking(out/'pelvis167.onnx',anchor167,[1]*8,anchor_name='pelvis',body_names='torso_link,pelvis,head')
+                                                                                                   ^
+  # Reordered body_names still resolves pelvis by name.
+  ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+  ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+                                         ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+                                                   ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+                                                         ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+                                                                              ^
+  tracking(out/'pelvis_reordered164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='head,waist,pelvis,torso_link')
+                                                                                                   ^
+  # Anchor-observing but missing anchor_body_name.
+  ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+  ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+                                       ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+                                                 ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+                                                       ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+                                                                        ^
+  tracking(out/'missing_anchor164.onnx',anchor164,[1]*7,anchor_name=None,body_names='pelvis,torso_link')
+                                                                                                   ^
+  # Anchor-observing with an unsupported anchor name.
+  ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+  ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+                                           ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+                                                     ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+                                                           ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+                                                                                   ^
+  tracking(out/'unsupported_anchor164.onnx',anchor164,[1]*7,anchor_name='base_link',body_names='base_link,torso_link')
+                                                                                                   ^
+  # Anchor-observing with duplicate body names (pelvis twice).
+  ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+  ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+                                       ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+                                                 ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+                                                       ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+                                                                            ^
+  tracking(out/'duplicate_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='pelvis,torso_link,pelvis')
+                                                                                                   ^
+  # Anchor-observing where the anchor body is absent from body_names.
+  ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+  ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+                                     ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+                                               ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+                                                     ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+                                                                          ^
+  tracking(out/'missing_body164.onnx',anchor164,[1]*7,anchor_name='pelvis',body_names='torso_link,head')
+                                                                                                   ^
+  tracking(out/'wrong_dtype.onnx',base,[1]*7,'output_dtype',anchor_name=None)
+  ^
+  tracking(out/'wrong_dtype.onnx',base,[1]*7,'output_dtype',anchor_name=None)
+                                 ^
+  tracking(out/'wrong_dtype.onnx',base,[1]*7,'output_dtype',anchor_name=None)
+                                      ^
+  tracking(out/'wrong_dtype.onnx',base,[1]*7,'output_dtype',anchor_name=None)
+                                            ^
+  tracking(out/'wrong_dtype.onnx',base,[1]*7,'output_dtype',anchor_name=None)
+                                                           ^
+  tracking(out/'wrong_rank.onnx',base,[1]*7,'rank',anchor_name=None)
+  ^
+  tracking(out/'wrong_rank.onnx',base,[1]*7,'rank',anchor_name=None)
+                                ^
+  tracking(out/'wrong_rank.onnx',base,[1]*7,'rank',anchor_name=None)
+                                     ^
+  tracking(out/'wrong_rank.onnx',base,[1]*7,'rank',anchor_name=None)
+                                           ^
+  tracking(out/'wrong_rank.onnx',base,[1]*7,'rank',anchor_name=None)
+                                                  ^
+  tracking(out/'wrong_count.onnx',base,[1]*7,'count',anchor_name=None)
+  ^
+  tracking(out/'wrong_count.onnx',base,[1]*7,'count',anchor_name=None)
+                                 ^
+  tracking(out/'wrong_count.onnx',base,[1]*7,'count',anchor_name=None)
+                                      ^
+  tracking(out/'wrong_count.onnx',base,[1]*7,'count',anchor_name=None)
+                                            ^
+  tracking(out/'wrong_count.onnx',base,[1]*7,'count',anchor_name=None)
+                                                    ^
+  tracking(out/'nonfinite.onnx',base,[1]*7,nonfinite=True,anchor_name=None)
+  ^
+  tracking(out/'nonfinite.onnx',base,[1]*7,nonfinite=True,anchor_name=None)
+                               ^
+  tracking(out/'nonfinite.onnx',base,[1]*7,nonfinite=True,anchor_name=None)
+                                    ^
+  tracking(out/'nonfinite.onnx',base,[1]*7,nonfinite=True,anchor_name=None)
+                                          ^
+  tracking(out/'nonfinite.onnx',base,[1]*7,nonfinite=True,anchor_name=None)
+                                                         ^
+  # Anchor-observing fixture whose body_quat_w output is all zeros -> CPU probe must
+  ^
+  # reject it via ExtractReferenceQuaternion even though AllFinite passes.
+  ^
+  tracking(out/'zero_reference164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+  ^
+  tracking(out/'zero_reference164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                       ^
+  tracking(out/'zero_reference164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                                 ^
+  tracking(out/'zero_reference164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                                       ^
+  # IMU-source provenance fixtures.  The torso IMU is site imu_1 on torso_link; the pelvis
+  ^
+  # IMU is site imu_0 on pelvis.  The exporter qualifies the sensor name with the entity.
+  ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                  ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                            ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                  ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                           ^
+  tracking(out/'torso_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+           imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                     ^
+           imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                             ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                   ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                             ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                   ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                            ^
+  tracking(out/'pelvis_imu164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+           imu=('robot/imu_ang_vel','imu_0','pelvis'))
+                                   ^
+           imu=('robot/imu_ang_vel','imu_0','pelvis'))
+                                           ^
+./tests/generate_policy_loader_fixtures.py:129:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:129:32: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:129:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:129:48: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:129:69: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:129:100: E501 line too long (105 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:130:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:130:32: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:130:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:130:48: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:130:69: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:130:100: E501 line too long (105 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:131:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:132:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:132:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:132:52: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:132:58: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:132:79: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:132:100: E501 line too long (121 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:133:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:134:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:134:40: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:134:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:134:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:134:73: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:134:100: E501 line too long (104 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:135:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:136:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:136:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:136:54: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:136:60: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:136:84: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:136:100: E501 line too long (118 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:137:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:138:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:138:40: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:138:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:138:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:138:77: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:138:100: E501 line too long (115 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:139:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:140:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:140:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:140:48: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:140:54: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:140:75: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:140:100: E501 line too long (104 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:141:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:141:34: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:141:39: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:141:45: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:141:60: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:142:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:142:33: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:142:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:142:44: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:142:51: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:143:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:143:34: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:143:39: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:143:45: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:143:53: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:144:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:144:32: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:144:37: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:144:43: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:144:58: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:145:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:146:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:147:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:147:40: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:147:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:147:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:149:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:150:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:151:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:151:35: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:151:45: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:151:51: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:151:76: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:151:100: E501 line too long (107 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:152:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:152:46: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:153:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:153:36: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:153:46: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:153:52: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:153:77: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:153:100: E501 line too long (108 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:154:36: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:154:44: E231 missing whitespace after ','
+
+  # A torso IMU with a pelvis anchor is never trained and must be rejected at load time.
+  ^
+  tracking(out/'torso_imu_pelvis_anchor164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+  ^
+  tracking(out/'torso_imu_pelvis_anchor164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                                ^
+  tracking(out/'torso_imu_pelvis_anchor164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                                          ^
+  tracking(out/'torso_imu_pelvis_anchor164.onnx',anchor164,[1]*7,anchor_name='pelvis',
+                                                                ^
+           body_names='pelvis,torso_link', imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                                                     ^
+           body_names='pelvis,torso_link', imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                                                             ^
+  # Torso IMU plus a gravity term: the runtime has no torso-frame gravity source.
+  ^
+  tracking(out/'torso_imu_gravity167.onnx',anchor167,[1]*8,anchor_name='torso_link',
+  ^
+  tracking(out/'torso_imu_gravity167.onnx',anchor167,[1]*8,anchor_name='torso_link',
+                                          ^
+  tracking(out/'torso_imu_gravity167.onnx',anchor167,[1]*8,anchor_name='torso_link',
+                                                    ^
+  tracking(out/'torso_imu_gravity167.onnx',anchor167,[1]*8,anchor_name='torso_link',
+                                                          ^
+           body_names='pelvis,torso_link', imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                                                     ^
+           body_names='pelvis,torso_link', imu=('robot/imu_1_ang_vel','imu_1','torso_link'))
+                                                                             ^
+  # Provenance declared but truncated (one entry short for 7 terms).
+  ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                      ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                      ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                               ^
+  tracking(out/'imu_truncated164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+  # Site and body contradict each other (torso site on the pelvis body).
+  ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                       ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                 ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                       ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                ^
+  tracking(out/'imu_mismatched164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+  # Partial provenance: the body column is missing entirely.
+  ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                    ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                              ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                    ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                             ^
+  tracking(out/'imu_partial164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+  # Unknown sensor site behind a known body.
+  ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+  ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                         ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                   ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                         ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                  ^
+  tracking(out/'imu_unknown_site164.onnx',anchor164,[1]*7,anchor_name='torso_link',body_names='pelvis,torso_link',
+                                                                                                   ^
+           imu=('robot/imu_9_ang_vel','imu_9','torso_link'))
+                                     ^
+           imu=('robot/imu_9_ang_vel','imu_9','torso_link'))
+                                             ^
+  time_shift(out/'time_shift.onnx')
+  ^
+if __name__=='__main__': main()
+^
+if __name__=='__main__': main()
+           ^
+if __name__=='__main__': main()
+                       ^
+"""Emit the single source-bound Python oracle fixture for the C++ D5 numerical harness.
+
+The emitted file is exactly `x2-d5-numeric-fixture-v1`: top-level `schema_version`, `input` and
+`expected`, with plain nested arrays (see `fixture_schema.py` for the frozen key/shape list).
+
+The values are computed with the real frozen mjlab APIs used by the accepted D5 parity gate
+(`scripts/experiments/diffusion_d5_parity/validate.py:_run`):
+
+* `replay_integration.load_active_contract`, `load_normalizer_bundle`, `load_denoiser`,
+  `load_vae_decoder` load the frozen contract, statistics, denoiser and VAE member;
+* `state.WorldState` + `state.world_to_hybrid` produce the reference hybrid packing;
+* the frozen online normalization produces the 41x167 normalized window and the clean mask;
+* the twenty jumps use the production `sampler.ddim_jump` plus `noising.apply_clean_mask`, with
+  the caller-supplied explicit 41x167 initial noise (no seed-only comparison);
+* the selected action decodes `raw_latent_plan[selected_plan_row]` with the recorded
+  conditioning through the frozen VAE decoder, and the physical target is
+  `action_offset + action_scale * selected_action` with the frozen deployment action contract;
+* with `--world-motion` the nine world states come from ONE frozen reference-motion window
+  (`--world-start-frame`, nine rows) and are pelvis-consistent: the root pose/twist is the same
+  pelvis body as D5 body slot 0, and the 20 tracked bodies come from the frozen contract
+  `provenance.sensor_anchor`.  The stored arrays are canonicalised to float32 FIRST; the frozen
+  float64 `world_to_hybrid`/normalization and the native PyTorch 20-jump DDIM then run on exactly
+  those stored values.  The npz bytes are bound to `provenance.motion_sha256`.
+
+Comparisons must use these recorded tensors.  The C++ harness owns the comparison and the
+tolerance (`atol = rtol = 1e-5`); this tool never loosens or re-fits the oracle.  The reference
+poses are KINEMATIC numeric test inputs, not measured or executed history.
+
+Run from the mjlab repository root with the mjlab CPU environment (torch + ONNX Runtime, CPU):
+
+  export CUDA_VISIBLE_DEVICES=''
+  export PYTHONDONTWRITEBYTECODE=1
+  export UV_PROJECT_ENVIRONMENT=/home/agiuser/projects/mjlab/.venv
+  uv run --no-sync python <this file> \
+    --repo-root /home/agiuser/projects/mjlab \
+    --contract docs/plans/beyondmimic_diffusion_d1_no_mixtures_contract.yaml \
+    --normalization-bundle logs/diffusion/d1-bulk-no-mixtures/offline/projection.npz \
+    --diffusion-checkpoint logs/diffusion/d2-no-mixtures-bulk/checkpoint-best.pt \
+    --vae-checkpoint logs/distillation/mixed-10k/checkpoint-final.pt \
+    --vae-manifest configs/distillation/x2_tennis_mixed.yaml \
+    --vae-member tennis_001 --vae-contract <exported contract.json> \
+    --world-motion /home/agiuser/projects/mjlab/data/tennis/single_001_zhanghongyu_agibot_x2_tracking.npz \
+    --world-start-frame 45 \
+    --out NEW_PRIVATE_DIR
+
+The command loads torch and ONNX Runtime on CPU and can take more than two minutes.
+"""
+                                                                                       
+
+          ^
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+                                                                                                   ^
+            raise OracleError("deployment contract joint order does not match the frozen VAE member")
+                                                                                                   ^
+        conditioning = _build_conditioning(numpy=np, root_angular_velocity=world_state_values["root_angular_velocity"])
+                                                                                                   ^
+        sample = apply_clean_mask(torch.from_numpy(initial_noise).unsqueeze(0), clean_tokens, mask_batched)
+                                                                                                   ^
+        for source, destination in zip(loaded.grid.source_ids, loaded.grid.destination_ids, strict=True):
+                                                                                                   ^
+    except Exception as exc:  # noqa: BLE001 - report frozen loading or inference failure explicitly
+                                                                                                   ^
+                "latent_mean": [float(value) for value in np.asarray(normalizer.latent_stats.mean)],
+                                                                                                   ^
+                        int(value) for value in mask[:, :STATE_DIM].all(dim=-1).to(torch.int64).tolist()
+                                                                                                   ^
+                        int(value) for value in mask[:, STATE_DIM:].all(dim=-1).to(torch.int64).tolist()
+                                                                                                   ^
+        print(f"emit_oracle_fixture: assembled fixture does not match the schema: {exc}", file=sys.stderr)
+                                                                                                   ^
+        "noise_generation": "explicit numpy default_rng standard_normal, recorded in input.initial_noise",
+                                                                                                   ^
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+                                                                                                   ^
+        "loader_command": f"diffusion_bundle_tests <fixture_root> <scratch_dir> {closure.resolve()}",
+                                                                                                   ^
+        "selected_member_contract_id": selected[0].get("contract_id") if len(selected) == 1 else None,
+                                                                                                   ^
+            f"legacy projection field {name} is not identity; the active contract is statistics-only"
+                                                                                                   ^
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+                                                                                                   ^
+def _check_array(value: object, shape: tuple[int, ...], where: str, *, integral: bool = False) -> None:
+                                                                                                   ^
+            f"fixture top-level keys must be exactly {sorted(TOP_LEVEL_KEYS)}, got {sorted(document)}"
+                                                                                                   ^
+            f"fixture input keys must be exactly {sorted(required_input)}, got {sorted(input_block)}"
+                                                                                                   ^
+        "q": [[0.01 * (frame + 1) * (joint + 1) for joint in range(31)] for frame in range(frames)],
+                                                                                                   ^
+                 "decoder_sha": decoder_sha, "contract_sha": contract_sha, "motion_sha": motion_sha}
+                                                                                                   ^
+                  "decoder_sha": decoder_sha, "contract_sha": contract_sha, "motion_sha": motion_sha}
+                                                                                                   ^
+                                  values["decoder_sha"], values["contract_sha"], values["motion_sha"])
+                                                                                                   ^
+                                                 other_teachers=["tennis_000", "tennis_002_ss"]))
+                                                 ^
+    raise SystemExit(main())                            ^
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+                                                                                                   ^
+        if wrapper_vs_native > args.atol + args.rtol * float(torch.max(torch.abs(native_mu)).item()):
+                                                                                                   ^
+                f"encoder graph does not reproduce the deterministic mean encoder: {wrapper_vs_native}"
+                                                                                                   ^
+        print(f"export_bootstrap_encoder: frozen VAE loading or export failed: {exc}", file=sys.stderr)
+                                                                                                   ^
+        raise WorldMotionError("sensor_anchor must declare tracked_bodies and tracked_body_indices")
+                                                                                                   ^
+            f"tracked body mapping must have {D5_BODY_COUNT} entries, got {len(names)}/{len(indices)}"
+                                                                                                   ^
+    if arrays["body_pos_w"].shape[1:] != (32, 3) or arrays["body_quat_w"].shape[1:] != (32, 4) or \
+            arrays["body_lin_vel_w"].shape[1:] != (32, 3) or arrays["body_ang_vel_w"].shape[1:] != (32, 3):
+                                                                                                   ^
+    quaternion_norms = np.linalg.norm(canonical["root_quaternion_wxyz"].astype(np.float64), axis=-1)
+                                                                                                   ^
+def _float_vector(document: object, where: str, size: int, *, positive: bool = False) -> list[float]:
+                                                                                                   ^
+        raise BundleBuildError(f"{where}.contract_id does not match the declared contract_identity")
+                                                                                                   ^
+            action.get("default_joint_position"), f"{where}.action.default_joint_position", ACTION_DIM
+                                                                                                   ^
+                f"{where}.contract_id (v2 member contract) does not match the declared contract_identity"
+                                                                                                   ^
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+                                                                                                   ^
+            raise BundleBuildError(f"output directory {output} is not empty; use --overwrite or a new path")
+                                                                                                   ^
+                raise BundleBuildError(f"{key} source lives in the output directory; choose a new output")
+                                                                                                   ^
+./tests/generate_policy_loader_fixtures.py:155:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:156:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:156:49: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:156:59: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:156:65: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:157:70: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:157:78: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:158:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:159:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:159:43: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:159:53: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:159:59: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:160:70: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:160:78: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:161:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:162:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:162:39: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:162:49: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:162:55: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:162:80: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:162:100: E501 line too long (111 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:164:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:165:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:165:40: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:165:50: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:165:56: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:165:81: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:165:100: E501 line too long (112 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:167:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:168:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:168:37: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:168:47: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:168:53: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:168:78: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:168:100: E501 line too long (109 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:170:3: E114 indentation is not a multiple of 4 (comment)
+
+./tests/generate_policy_loader_fixtures.py:171:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:171:42: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:171:52: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:171:58: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:171:83: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:171:100: E501 line too long (114 > 99 characters)
+
+./tests/generate_policy_loader_fixtures.py:172:38: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:172:46: E231 missing whitespace after ','
+
+./tests/generate_policy_loader_fixtures.py:173:3: E111 indentation is not a multiple of 4
+
+./tests/generate_policy_loader_fixtures.py:174:1: E305 expected 2 blank lines after class or function definition, found 0
+
+./tests/generate_policy_loader_fixtures.py:174:12: E225 missing whitespace around operator
+
+./tests/generate_policy_loader_fixtures.py:174:24: E701 multiple statements on one line (colon)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:43:100: E501 line too long (107 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:143:100: E501 line too long (111 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:215:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:280:100: E501 line too long (119 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:299:100: E501 line too long (107 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:300:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:337:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:346:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:362:100: E501 line too long (104 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:365:100: E501 line too long (104 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:377:100: E501 line too long (106 > 99 characters)
+
+./tools/diffusion_d5/emit_oracle_fixture.py:389:100: E501 line too long (106 > 99 characters)
+
+./tools/diffusion_d5/check_source_descriptor.py:70:100: E501 line too long (111 > 99 characters)
+
+./tools/diffusion_d5/check_source_descriptor.py:145:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/check_source_descriptor.py:156:100: E501 line too long (102 > 99 characters)
+
+./tools/diffusion_d5/emit_stats.py:44:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/emit_stats.py:98:100: E501 line too long (111 > 99 characters)
+
+./tools/diffusion_d5/fixture_schema.py:173:100: E501 line too long (103 > 99 characters)
+
+./tools/diffusion_d5/fixture_schema.py:197:100: E501 line too long (102 > 99 characters)
+
+./tools/diffusion_d5/fixture_schema.py:212:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/make_bundle_fixture.py:106:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/make_bundle_fixture.py:408:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/make_bundle_fixture.py:414:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/make_bundle_fixture.py:422:100: E501 line too long (102 > 99 characters)
+
+./tools/diffusion_d5/make_bundle_fixture.py:503:50: E128 continuation line under-indented for visual indent
+
+./tools/diffusion_d5/make_bundle_fixture.py:559:29: W292 no newline at end of file
+
+./tools/diffusion_d5/export_bootstrap_encoder.py:65:100: E501 line too long (111 > 99 characters)
+
+./tools/diffusion_d5/export_bootstrap_encoder.py:128:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/export_bootstrap_encoder.py:130:100: E501 line too long (103 > 99 characters)
+
+./tools/diffusion_d5/export_bootstrap_encoder.py:171:100: E501 line too long (103 > 99 characters)
+
+./tools/diffusion_d5/world_motion.py:72:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/world_motion.py:75:100: E501 line too long (102 > 99 characters)
+
+./tools/diffusion_d5/world_motion.py:117:100: E501 line too long (107 > 99 characters)
+
+./tools/diffusion_d5/world_motion.py:149:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:133:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:162:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:195:100: E501 line too long (102 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:259:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:382:100: E501 line too long (111 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:405:100: E501 line too long (108 > 99 characters)
+
+./tools/diffusion_d5/build_bundle.py:411:100: E501 line too long (106 > 99 characters)
+
+        args.report.write_bytes(json.dumps(report, indent=2, sort_keys=True).encode("utf-8") + b"\n")
+                                                                                                   ^
+    check(set(artifact) == {"state_mean", "state_std", "latent_mean", "latent_std", "statistics_sha256"},
+                                                                                                   ^
+    check(artifact["statistics_sha256"] != build_bundle._sha256((stats_dir / "stats.json").read_bytes()),
+                                                                                                   ^
+    check(emit_stats.main(["--projection", str(below_floor), "--out", str(work / "stats_bad")]) == 1,
+                                                                                                   ^
+    check(build_bundle.main(arguments) == 0, "build_bundle must accept the source statistics artifact")
+                                                                                                   ^
+                                               start_frame=45)
+                                               ^
+                                                        start_frame=45)
+                                                        ^
+    check(descriptor["task"]["task_mode"] == "unguided_continuation", f"{case_dir.name}: task mode")
+                                                                                                   ^
+        check(sha256(path) == entry["sha256"], f"{case_dir.name}: asset {key} sha256 matches bytes")
+                                                                                                   ^
+    for key, size in (("state_mean", 135), ("state_std", 135), ("latent_mean", 32), ("latent_std", 32)):
+                                                                                                   ^
+        check(all(math.isfinite(value) for value in values), f"{case_dir.name}: statistics {key} finite")
+                                                                                                   ^
+            check(all(value >= 1.0e-6 for value in values), f"{case_dir.name}: statistics {key} floor")
+                                                                                                   ^
+    check(dimensions["conditioning"] == 99 and dimensions["action"] == 31, f"{case_dir.name}: dimensions cond/action")
+                                                                                                   ^
+    check(dimensions["window"] == 41 and dimensions["current_row"] == 8, f"{case_dir.name}: window")
+                                                                                                   ^
+    identity_case = json.loads((fixtures / "vae_contract_identity_mismatch" / "descriptor.json").read_text())
+                                                                                                   ^
+    contract = json.loads((fixtures / "vae_contract_identity_mismatch" / "vae_contract.json").read_text())
+                                                                                                   ^
+    check(rebuilt["action_contract"]["joint_names"] == source_descriptor["action_contract"]["joint_names"],
+                                                                                                   ^
+    check(build_bundle.main(frozen_guard) == 1, "build_bundle must refuse to write inside a frozen root")
+                                                                                                   ^
+    check(build_bundle.main(identity_guard) == 1, "build_bundle must refuse a mismatched vae identity")
+                                                                                                   ^
+71    E111 indentation is not a multiple of 4
+19    E114 indentation is not a multiple of 4 (comment)
+10    E127 continuation line over-indented for visual indent
+3     E128 continuation line under-indented for visual indent
+55    E225 missing whitespace around operator
+282   E231 missing whitespace after ':'
+5     E302 expected 2 blank lines, found 1
+1     E305 expected 2 blank lines after class or function definition, found 0
+1     E306 expected 1 blank line before a nested definition, found 0
+91    E501 line too long (112 > 99 characters)
+6     E701 multiple statements on one line (colon)
+19    E702 multiple statements on one line (semicolon)
+2     W292 no newline at end of file
+./tools/diffusion_d5/build_bundle.py:457:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:177:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:184:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:196:100: E501 line too long (101 > 99 characters)
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:222:100: E501 line too long (103 > 99 characters)
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:256:48: E128 continuation line under-indented for visual indent
+
+./tools/diffusion_d5/tests/test_fixture_schema.py:302:57: E128 continuation line under-indented for visual indent
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:53:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:57:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:65:100: E501 line too long (104 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:68:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:70:100: E501 line too long (103 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:74:100: E501 line too long (118 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:75:100: E501 line too long (100 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:191:100: E501 line too long (109 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:192:100: E501 line too long (106 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:234:100: E501 line too long (107 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:245:100: E501 line too long (105 > 99 characters)
+
+./tools/diffusion_d5/tests/test_bundle_tools.py:251:100: E501 line too long (103 > 99 characters)
+
+
+13 files checked
+565 errors
+
+'E'-type errors: 563
+'W'-type errors: 2
+
+Checked files:
+
+* ./tests/check_tracking_numeric_parity.py
+* ./tests/generate_parity_actor_fixtures.py
+* ./tests/generate_policy_loader_fixtures.py
+* ./tools/diffusion_d5/emit_oracle_fixture.py
+* ./tools/diffusion_d5/check_source_descriptor.py
+* ./tools/diffusion_d5/emit_stats.py
+* ./tools/diffusion_d5/fixture_schema.py
+* ./tools/diffusion_d5/make_bundle_fixture.py
+* ./tools/diffusion_d5/export_bootstrap_encoder.py
+* ./tools/diffusion_d5/world_motion.py
+* ./tools/diffusion_d5/build_bundle.py
+* ./tools/diffusion_d5/tests/test_fixture_schema.py
+* ./tools/diffusion_d5/tests/test_bundle_tools.py
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/flake8.xunit.xml'
+
+      Start 19: lint_cmake
+19/22 Test #19: lint_cmake .......................***Failed    0.08 sec
+-- run_test.py: invoking following command in '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller':
+ - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/lint_cmake.xunit.xml
+CMakeLists.txt:29: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:49: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:50: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:60: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:95: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:134: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:135: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:159: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:163: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:174: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:178: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:196: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:207: Lines should be <= 140 characters long [linelength]
+CMakeLists.txt:224: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:225: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:259: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:260: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:292: Weird indentation; use 2 spaces [whitespace/indent]
+CMakeLists.txt:293: Weird indentation; use 2 spaces [whitespace/indent]
+
+
+19 errors
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/lint_cmake.xunit.xml'
+
+      Start 20: pep257
+20/22 Test #20: pep257 ...........................***Failed    0.20 sec
+-- run_test.py: invoking following command in '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller':
+ - /opt/ros/humble/bin/ament_pep257 --xunit-file /tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/pep257.xunit.xml
+checking ./tests/check_tracking_numeric_parity.py
+./tests/check_tracking_numeric_parity.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tests/check_tracking_numeric_parity.py:2 at module level: D301: Use r""" if any backslashes in a docstring
+./tests/check_tracking_numeric_parity.py:147 in public function `compute_observation`: D213: Multi-line docstring summary should start at the second line
+./tests/check_tracking_numeric_parity.py:147 in public function `compute_observation`: D413: Missing blank line after last section ('Args')
+./tests/check_tracking_numeric_parity.py:147 in public function `compute_observation`: D407: Missing dashed underline after section ('Args')
+./tests/check_tracking_numeric_parity.py:221 in public function `build_observation`: D401: First line should be in imperative mood; try rephrasing (found 'Standard')
+./tests/check_tracking_numeric_parity.py:237 in public function `parse_harness`: D213: Multi-line docstring summary should start at the second line
+./tests/check_tracking_numeric_parity.py:298 in public function `compare_obs_action`: D213: Multi-line docstring summary should start at the second line
+./tests/check_tracking_numeric_parity.py:345 in public function `check_pelvis164_waist_change`: D213: Multi-line docstring summary should start at the second line
+./tests/check_tracking_numeric_parity.py:504 in public function `check_real_policy_full`: D213: Multi-line docstring summary should start at the second line
+checking ./tests/generate_parity_actor_fixtures.py
+./tests/generate_parity_actor_fixtures.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tests/generate_parity_actor_fixtures.py:2 at module level: D301: Use r""" if any backslashes in a docstring
+checking ./tests/generate_policy_loader_fixtures.py
+./tests/generate_policy_loader_fixtures.py:2 at module level: D205: 1 blank line required between summary line and description (found 0)
+./tests/generate_policy_loader_fixtures.py:2 at module level: D209: Multi-line docstring closing quotes should be on a separate line
+./tests/generate_policy_loader_fixtures.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D205: 1 blank line required between summary line and description (found 0)
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D209: Multi-line docstring closing quotes should be on a separate line
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D213: Multi-line docstring summary should start at the second line
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D400: First line should end with a period (not ':')
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D415: First line should end with a period, question mark, or exclamation point (not ':')
+./tests/generate_policy_loader_fixtures.py:86 in public function `time_shift`: D401: First line should be in imperative mood; try rephrasing (found 'A')
+checking ./tools/diffusion_d5/build_bundle.py
+./tools/diffusion_d5/build_bundle.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/build_bundle.py:215 in private function `_validate_vae_descriptor`: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/check_source_descriptor.py
+./tools/diffusion_d5/check_source_descriptor.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/emit_oracle_fixture.py
+./tools/diffusion_d5/emit_oracle_fixture.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/emit_oracle_fixture.py:116 in private function `_step_ids`: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/emit_oracle_fixture.py:130 in private function `_build_conditioning`: D401: First line should be in imperative mood; try rephrasing (found 'Current')
+checking ./tools/diffusion_d5/emit_stats.py
+./tools/diffusion_d5/emit_stats.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/emit_stats.py:49 in private function `_source_statistics_identity`: D202: No blank lines allowed after function docstring (found 1)
+checking ./tools/diffusion_d5/export_bootstrap_encoder.py
+./tools/diffusion_d5/export_bootstrap_encoder.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/fixture_schema.py
+./tools/diffusion_d5/fixture_schema.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/fixture_schema.py:84 in public function `build_world_states`: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/make_bundle_fixture.py
+./tools/diffusion_d5/make_bundle_fixture.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/make_bundle_fixture.py:65 in public function `frozen_alpha_bars`: D401: First line should be in imperative mood; try rephrasing (found 'The')
+./tools/diffusion_d5/make_bundle_fixture.py:216 in private function `_legacy_source_graph_sha`: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/make_bundle_fixture.py:358 in public function `build_case`: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/tests/test_bundle_tools.py
+./tools/diffusion_d5/tests/test_bundle_tools.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/tests/test_fixture_schema.py
+./tools/diffusion_d5/tests/test_fixture_schema.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+checking ./tools/diffusion_d5/world_motion.py
+./tools/diffusion_d5/world_motion.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/world_motion.py:57 in public function `resolve_tracked_body_indices`: D213: Multi-line docstring summary should start at the second line
+./tools/diffusion_d5/world_motion.py:156 in public function `root_body0_alias_ok`: D401: First line should be in imperative mood; try rephrasing (found 'True')
+41 errors
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/pep257.xunit.xml'
+
+      Start 21: uncrustify
+21/22 Test #21: uncrustify .......................***Failed    2.48 sec
+-- run_test.py: invoking following command in '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller':
+ - /opt/ros/humble/bin/ament_uncrustify --xunit-file /tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/uncrustify.xunit.xml
+/opt/ros/humble/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg:66: option 'sp_cpp_lambda_paren' is deprecated; use 'sp_cpp_lambda_square_paren' instead
+/opt/ros/humble/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg:519: option 'sp_word_brace' is deprecated; did you want to use 'sp_type_brace_init_lst' instead?
+Output prefix: /tmp/uncrustify_vlm_8wln/
+Output suffix: .uncrustify
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/anchor_contract.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/canonical_command_trace.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/command_composition.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/controller_cli.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_bundle.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_controller_lane.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_numerics.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_runner.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_runtime.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_sim_provider.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_types.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/evidence_log.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_config.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/inference_trace.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/joint_command_pipeline.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/json_util.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/native_profile.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/observation_plan.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_policy_engine.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_provider_config.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_session_options.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_value_guard.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_catalog.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_engine.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_loader.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_manager.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_observation_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_runner.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/robot_model.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/runtime_policy_logic.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/safety_supervisor.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/safety_time.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/sim_harness_release_listener.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/source_runners.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/tracking_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vae_runner.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vae_tracking_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/velocity_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vendor_tracking_adapter.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/x2_kinematics.h as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/anchor_contract.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/canonical_command_trace.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/command_composition.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/controller_cli.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_bundle.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_controller_lane.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_lane_backend.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_numerics.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_planner_main.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_planner_worker.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_runner.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_runtime.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_sim_provider.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/evidence_log.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_config.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/inference_trace.cc as language C
+check_complex_statements(1090): /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/inference_trace.cc, orig_line is 85, Error: Expected '(', got 'constexpr' for 'IF'
+check_complex_statements(1090): /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/inference_trace.cc, orig_line is 87, Error: Expected '(', got 'constexpr' for 'ELSEIF'
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/joint_command_pipeline.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/json_util.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/main.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/native_profile.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/observation_plan.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_policy_engine.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_session_options.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_value_guard.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_adapter.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_catalog.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_loader.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_manager.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/record_controller_run.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/runtime_policy_logic.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/safety_supervisor.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/sim_harness_release_listener.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/source_runners.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/tracking_adapter.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vae_runner.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vae_tracking_adapter.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/velocity_adapter.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vendor_tracking_adapter.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/x2_kinematics.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/command_path_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_bundle_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_integration_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_numeric_harness.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_numerics_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_planner_fixture.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_preload_measurement.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_sim_provider_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/hardware_logic_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/inference_trace_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/loader_contract_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/ort_provider_config_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/ort_session_options_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/parity_harness.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/policy_manager_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/safety_time_tests.cc as language C
+combine_labels(412): /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/safety_time_tests.cc:30 unexpected colon in col 83 n-parent=NONE c-parent=NONE l=1 bl=1
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_core_tests.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_loader_gate.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_packaged_preflight.cc as language C
+Parsing: /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_runtime_tests.cc as language C
+
+The invocation of 'uncrustify' failed with error code 1: Command '['/usr/bin/uncrustify', '-c', '/opt/ros/humble/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg', '-l', 'C', '--prefix', '/tmp/uncrustify_vlm_8wln', '--suffix', '.uncrustify', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/anchor_contract.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/canonical_command_trace.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/command_composition.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/controller_cli.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_bundle.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_controller_lane.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_numerics.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_runner.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_runtime.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_sim_provider.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/diffusion_types.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/evidence_log.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_config.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/inference_trace.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/joint_command_pipeline.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/json_util.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/native_profile.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/observation_plan.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_policy_engine.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_provider_config.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_session_options.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/ort_value_guard.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_catalog.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_engine.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_loader.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_manager.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_observation_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/policy_runner.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/robot_model.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/runtime_policy_logic.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/safety_supervisor.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/safety_time.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/sim_harness_release_listener.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/source_runners.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/tracking_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vae_runner.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vae_tracking_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/velocity_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/vendor_tracking_adapter.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/x2_kinematics.h', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/anchor_contract.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/canonical_command_trace.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/command_composition.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/controller_cli.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_bundle.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_controller_lane.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_lane_backend.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_numerics.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_planner_main.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_planner_worker.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_runner.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_runtime.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/diffusion_sim_provider.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/evidence_log.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_config.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/inference_trace.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/joint_command_pipeline.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/json_util.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/main.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/native_profile.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/observation_plan.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_policy_engine.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_session_options.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/ort_value_guard.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_adapter.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_catalog.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_loader.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_manager.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/record_controller_run.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/runtime_policy_logic.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/safety_supervisor.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/sim_harness_release_listener.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/source_runners.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/tracking_adapter.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vae_runner.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vae_tracking_adapter.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/velocity_adapter.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/vendor_tracking_adapter.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/x2_kinematics.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/command_path_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_bundle_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_integration_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_numeric_harness.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_numerics_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_planner_fixture.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_preload_measurement.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_runtime_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/diffusion_sim_provider_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/hardware_logic_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/inference_trace_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/loader_contract_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/ort_provider_config_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/ort_session_options_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/parity_harness.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/policy_manager_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/safety_time_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_core_tests.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_loader_gate.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_packaged_preflight.cc', '/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/tests/vae_runtime_tests.cc']' returned non-zero exit status 1.
+-- run_test.py: return code 1
+-- run_test.py: generate result file '/tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/uncrustify.xunit.xml' with failed test
+-- run_test.py: verify result file '/tmp/g3b-build/x2_rl_deploy_controller/test_results/x2_rl_deploy_controller/uncrustify.xunit.xml'
+
+      Start 22: xmllint
+22/22 Test #22: xmllint ..........................   Passed    2.35 sec
+
+68% tests passed, 7 tests failed out of 22
+
+Label Time Summary:
+cppcheck      =   0.10 sec*proc (1 test)
+flake8        =   0.23 sec*proc (1 test)
+lint_cmake    =   0.08 sec*proc (1 test)
+linter        =   5.43 sec*proc (6 tests)
+pep257        =   0.20 sec*proc (1 test)
+uncrustify    =   2.48 sec*proc (1 test)
+xmllint       =   2.35 sec*proc (1 test)
+
+Total Test time (real) =   9.98 sec
+
+The following tests FAILED:
+	  6 - diffusion_runner_tests (Failed)
+	  8 - loader_contract_tests (Failed)
+	 16 - diffusion_preload_measurement (Failed)
+	 18 - flake8 (Failed)
+	 19 - lint_cmake (Failed)
+	 20 - pep257 (Failed)
+	 21 - uncrustify (Failed)
+Errors while running CTest

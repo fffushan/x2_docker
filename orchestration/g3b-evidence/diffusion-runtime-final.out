@@ -1,0 +1,8 @@
+$ c++ ... diffusion_runtime_tests.cc ...
+$ /tmp/g3b-final-runtime-tests /tmp/g3b-final-planner-fixture /tmp/x2d5-g3b-evidence.s
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion planner worker: the sealed denoiser descriptor argument --denoiser-fd is required
+diffusion planner worker: unsupported worker argument: --denoiser
+diffusion planner worker: denoiser asset descriptor is not a sealed immutable asset
+diffusion planner worker: the fixture denoiser requires the FXD1 asset prefix
+diffusion runtime tests: all passed

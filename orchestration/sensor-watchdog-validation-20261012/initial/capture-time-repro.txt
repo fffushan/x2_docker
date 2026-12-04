@@ -1,0 +1,1 @@
+completed=1 receipt_age_us=-1 snapshot_now=1001 completion_time=1002

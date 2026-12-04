@@ -1,0 +1,6 @@
+hardware-source-hardware	0	0	tennis-d5-cpu
+hardware-source-simulation	4	4	tennis-d5-cpu
+simulation-source-hardware	4	4	tennis-d5-cpu
+simulation-source-simulation	0	0	tennis-d5-cpu
+undeclared-source-hardware	1	1	tennis-d5-cpu
+guidance-bundle-hardware	0	0	vgk8-baseline

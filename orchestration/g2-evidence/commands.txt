@@ -1,0 +1,98 @@
+# G2 offline validation commands
+
+All commands ran in:
+`/home/agiuser/projects/worktrees/x2_docker/runner-seam-20261009T160517+0800`
+
+The host Eigen include path was `/usr/include/eigen3`.
+
+1. Manager suite:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I x2_controller/x2_rl_deploy_controller/include -I /usr/include/eigen3 \
+  x2_controller/x2_rl_deploy_controller/tests/policy_manager_tests.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_manager.cc \
+  x2_controller/x2_rl_deploy_controller/src/sim_harness_release_listener.cc \
+  x2_controller/x2_rl_deploy_controller/src/runtime_policy_logic.cc -pthread \
+  -o /tmp/x2-g2-policy-manager-tests && /tmp/x2-g2-policy-manager-tests
+```
+Result: `policy manager tests: all passed`.
+
+2. G1a command-path suite:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I x2_controller/x2_rl_deploy_controller/include -I /usr/include/eigen3 \
+  x2_controller/x2_rl_deploy_controller/tests/command_path_tests.cc \
+  x2_controller/x2_rl_deploy_controller/src/command_composition.cc \
+  x2_controller/x2_rl_deploy_controller/src/canonical_command_trace.cc \
+  x2_controller/x2_rl_deploy_controller/src/joint_command_pipeline.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/velocity_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/vendor_tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/observation_plan.cc \
+  x2_controller/x2_rl_deploy_controller/src/vae_tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/anchor_contract.cc \
+  x2_controller/x2_rl_deploy_controller/src/x2_kinematics.cc \
+  x2_controller/x2_rl_deploy_controller/src/source_runners.cc \
+  x2_controller/x2_rl_deploy_controller/src/vae_runner.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_manager.cc -lyaml-cpp -pthread \
+  -o /tmp/x2-g2-command-path-tests && /tmp/x2-g2-command-path-tests
+```
+Result: `command path tests: PASS`.
+
+3. Runner suite and canonical identity:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I x2_controller/x2_rl_deploy_controller/include -I /usr/include/eigen3 \
+  x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc \
+  x2_controller/x2_rl_deploy_controller/src/command_composition.cc \
+  x2_controller/x2_rl_deploy_controller/src/canonical_command_trace.cc \
+  x2_controller/x2_rl_deploy_controller/src/joint_command_pipeline.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/velocity_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/vendor_tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/observation_plan.cc \
+  x2_controller/x2_rl_deploy_controller/src/vae_tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/anchor_contract.cc \
+  x2_controller/x2_rl_deploy_controller/src/x2_kinematics.cc \
+  x2_controller/x2_rl_deploy_controller/src/source_runners.cc \
+  x2_controller/x2_rl_deploy_controller/src/vae_runner.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_manager.cc \
+  x2_controller/x2_rl_deploy_controller/src/runtime_policy_logic.cc -lyaml-cpp -pthread \
+  -o /tmp/x2-g2-runner-tests && \
+  /tmp/x2-g2-runner-tests orchestration/g1a-baseline/canonical-command-stream.csv
+sha256sum orchestration/g1a-baseline/canonical-command-stream.csv /tmp/x2_g1b_runner.csv
+cmp -s orchestration/g1a-baseline/canonical-command-stream.csv /tmp/x2_g1b_runner.csv
+```
+Result: runner identity, slow-engine non-blocking, and existing runner checks pass; both hashes are
+`6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9`; `cmp` exit `0`.
+
+4. VAE runtime suite:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I x2_controller/x2_rl_deploy_controller/include -I /usr/include/eigen3 \
+  x2_controller/x2_rl_deploy_controller/tests/vae_runtime_tests.cc \
+  x2_controller/x2_rl_deploy_controller/src/runtime_policy_logic.cc \
+  x2_controller/x2_rl_deploy_controller/src/vae_tracking_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/policy_adapter.cc \
+  x2_controller/x2_rl_deploy_controller/src/anchor_contract.cc \
+  x2_controller/x2_rl_deploy_controller/src/x2_kinematics.cc -lyaml-cpp \
+  -o /tmp/x2-g2-vae-runtime-tests && /tmp/x2-g2-vae-runtime-tests
+```
+Result: `vae runtime tests: all passed`.
+
+5. Safety-time suite:
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I x2_controller/x2_rl_deploy_controller/include -I /usr/include/eigen3 \
+  x2_controller/x2_rl_deploy_controller/tests/safety_time_tests.cc \
+  x2_controller/x2_rl_deploy_controller/src/safety_supervisor.cc -pthread \
+  -o /tmp/x2-g2-safety-time-tests && /tmp/x2-g2-safety-time-tests
+```
+Result: `safety_time_tests: assertions=15 failures=0`.
+
+6. Invariants and static checks:
+```sh
+grep -c 'now_ms / 1000LL' x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc
+git diff --check
+git diff --cached --quiet
+```
+Result: watchdog count `4`; diff check passed; no staged files.
+
+No ROS build, controller launch, simulator run, DDS run, or PC2 command was run.

@@ -1,0 +1,10 @@
+{"event": "preflight", "elapsed_s": 0.018, "time_plus08": "2026-10-12T18:56:42.382421+08:00", "existing_controllers": [], "run_dir": "/home/agi/xyfff/x2_policy_deploy/diagnostics/ctrlc-fixed-20261012T185642+0800"}
+{"event": "before_ctrlc", "elapsed_s": 4.035, "time_plus08": "2026-10-12T18:56:46.399169+08:00", "pid": 151166, "alive": true, "fd": {"0": "/dev/tty", "1": "/dev/pts/0", "2": "/dev/pts/0"}}
+{"event": "launcher_before_ctrlc", "elapsed_s": 4.036, "time_plus08": "2026-10-12T18:56:46.400719+08:00", "pid": 151149, "alive": true, "fd": {"0": "/dev/pts/0", "1": "/dev/pts/0", "2": "/dev/pts/0"}}
+{"event": "ready", "elapsed_s": 4.036, "time_plus08": "2026-10-12T18:56:46.400907+08:00", "controller_pid": 151166, "launcher_pid": 151149, "foreground_pgid": 151149, "controller_pgid": 151149, "termios_lflag": 35377, "icanon": false, "echo": false, "isignal": true}
+{"event": "terminal_ctrlc_sent", "elapsed_s": 4.036, "time_plus08": "2026-10-12T18:56:46.401049+08:00", "method": "PTY input byte 0x03"}
+{"event": "after_ctrlc", "elapsed_s": 4.362, "time_plus08": "2026-10-12T18:56:46.727065+08:00", "pid": 151166, "state": "gone"}
+{"event": "launcher_after_ctrlc", "elapsed_s": 4.363, "time_plus08": "2026-10-12T18:56:46.727342+08:00", "pid": 151149, "state": "gone"}
+{"event": "after_ctrlc_5s", "elapsed_s": 4.563, "time_plus08": "2026-10-12T18:56:46.927915+08:00", "controller_alive": false, "launcher_alive": false, "termios_lflag": 35377, "icanon": false, "echo": false, "termios_exact_restored": "use terminal-before/after files; readline changes the active prompt settings"}
+{"event": "acceptance", "elapsed_s": 5.565, "time_plus08": "2026-10-12T18:56:47.929898+08:00", "passed": true, "terminal_exact_restored": true, "evidence_finalized": true, "launcher_rc": 130, "shutdown_elapsed_s": 0.3258}
+{"event": "final", "elapsed_s": 5.778, "time_plus08": "2026-10-12T18:56:48.142447+08:00", "owned_controller_gone": true, "owned_launcher_gone": true, "remaining_controllers": []}

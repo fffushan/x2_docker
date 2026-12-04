@@ -1,0 +1,88 @@
+/aima/hal/sensor/uwb/pose [best_effort+transient_local]: 25 msgs, 1.04 Hz, span 23.99 s
+   frames: header 'world_uwb' child 'torso_link'
+   arrival dt: p50 992.40 p95 1084.27 max 1117.00 ms
+   stamp dt  : p50 993.21 max 1115.63 ms; arrival-stamp latency p50 +1.75 max +11.01 ms
+   position  : x [0.9691, 1.1604] y [4.8401, 5.0502] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 1.000000
+/aima/hal/sensor/uwb/pose [best_effort+volatile]: 25 msgs, 1.04 Hz, span 23.99 s
+   frames: header 'world_uwb' child 'torso_link'
+   arrival dt: p50 992.39 p95 1086.28 max 1116.95 ms
+   stamp dt  : p50 993.21 max 1115.63 ms; arrival-stamp latency p50 +2.19 max +10.74 ms
+   position  : x [0.9691, 1.1604] y [4.8401, 5.0502] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 1.000000
+/aima/hal/sensor/uwb/pose [reliable+transient_local]: 35 msgs, 1.44 Hz, span 24.37 s
+   frames: header 'world_uwb' child 'torso_link'
+   arrival dt: p50 965.40 p95 1079.74 max 1117.02 ms
+   stamp dt  : p50 993.21 max 1120.80 ms; arrival-stamp latency p50 +2.80 max +9686.41 ms
+   position  : x [0.9691, 1.1604] y [4.8401, 5.0502] z [-205.5863, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 1.000000
+/aima/hal/sensor/uwb/pose [reliable+volatile]: 25 msgs, 1.04 Hz, span 23.99 s
+   frames: header 'world_uwb' child 'torso_link'
+   arrival dt: p50 992.65 p95 1087.18 max 1116.52 ms
+   stamp dt  : p50 993.21 max 1115.63 ms; arrival-stamp latency p50 +2.61 max +15.27 ms
+   position  : x [0.9691, 1.1604] y [4.8401, 5.0502] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 1.000000
+/aima/mc/leg_odometry [best_effort+transient_local]: 0 messages (QoS mismatch or silent)
+/aima/mc/leg_odometry [best_effort+volatile]: 0 messages (QoS mismatch or silent)
+/aima/mc/leg_odometry [reliable+transient_local]: 0 messages (QoS mismatch or silent)
+/aima/mc/leg_odometry [reliable+volatile]: 0 messages (QoS mismatch or silent)
+/pnc/estimate_odom [best_effort+transient_local]: 0 messages (QoS mismatch or silent)
+/pnc/estimate_odom [best_effort+volatile]: 0 messages (QoS mismatch or silent)
+/pnc/estimate_odom [reliable+transient_local]: 0 messages (QoS mismatch or silent)
+/pnc/estimate_odom [reliable+volatile]: 0 messages (QoS mismatch or silent)
+/uwb_fusion/pose [best_effort+transient_local]: 3032 msgs, 121.48 Hz, span 24.96 s
+   frames: header 'map' child 'base_link'
+   arrival dt: p50 7.99 p95 12.07 max 330.81 ms
+   stamp dt  : p50 8.00 max 127.99 ms; arrival-stamp latency p50 +3.28 max +325.21 ms
+   position  : x [1.0212, 1.0833] y [4.8724, 4.9706] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0001, 0.0001, 3.28986813]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 6.283185
+/uwb_fusion/pose [best_effort+volatile]: 3033 msgs, 121.48 Hz, span 24.97 s
+   frames: header 'map' child 'base_link'
+   arrival dt: p50 7.97 p95 11.48 max 329.32 ms
+   stamp dt  : p50 8.00 max 127.99 ms; arrival-stamp latency p50 +1.78 max +323.39 ms
+   position  : x [1.0212, 1.0833] y [4.8724, 4.9706] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0001, 0.0001, 3.28986813]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 6.283185
+/uwb_fusion/pose [reliable+transient_local]: 3042 msgs, 121.88 Hz, span 24.96 s
+   frames: header 'map' child 'base_link'
+   arrival dt: p50 7.95 p95 11.85 max 329.00 ms
+   stamp dt  : p50 8.00 max 127.99 ms; arrival-stamp latency p50 +2.24 max +323.76 ms
+   position  : x [1.0212, 1.0833] y [4.8724, 4.9706] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0001, 0.0001, 3.28986813]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 6.283185
+/uwb_fusion/pose [reliable+volatile]: 3033 msgs, 121.48 Hz, span 24.97 s
+   frames: header 'map' child 'base_link'
+   arrival dt: p50 7.98 p95 11.82 max 331.05 ms
+   stamp dt  : p50 8.00 max 127.99 ms; arrival-stamp latency p50 +2.93 max +324.65 ms
+   position  : x [1.0212, 1.0833] y [4.8724, 4.9706] z [-201.8555, -178.5965]
+   twist lin : all-zero True max|v| 0.00000 m/s
+   twist ang : all-zero True max|w| 0.00000 rad/s
+   pose cov diag[0,7,14,21,28,35]: [0.0, 0.0, 0.0, 0.0001, 0.0001, 3.28986813]
+   twist cov diag: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   quaternion: mean |q| 6.283185

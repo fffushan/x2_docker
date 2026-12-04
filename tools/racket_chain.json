@@ -1,0 +1,960 @@
+{
+ "source": "sim_model/x2tennis/robot/x2tennis/model_info/scene.xml",
+ "bodies": [
+  {
+   "name": "pelvis",
+   "parent": -1,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": null
+  },
+  {
+   "name": "left_hip_pitch_link",
+   "parent": 0,
+   "pos": [
+    0.0,
+    0.07135,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_hip_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_hip_roll_link",
+   "parent": 1,
+   "pos": [
+    -0.000575,
+    0.0657,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_hip_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_hip_yaw_link",
+   "parent": 2,
+   "pos": [
+    0.000575,
+    0.0,
+    -0.13685
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_hip_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_knee_link",
+   "parent": 3,
+   "pos": [
+    -0.00766,
+    0.000225,
+    -0.1831
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_knee_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_ankle_pitch_link",
+   "parent": 4,
+   "pos": [
+    -0.01,
+    -0.000124911,
+    -0.282
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_ankle_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_ankle_roll_link",
+   "parent": 5,
+   "pos": [
+    -0.00175,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_ankle_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_hip_pitch_link",
+   "parent": 0,
+   "pos": [
+    0.0,
+    -0.07135,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_hip_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_hip_roll_link",
+   "parent": 7,
+   "pos": [
+    0.0,
+    -0.0657,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_hip_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_hip_yaw_link",
+   "parent": 8,
+   "pos": [
+    0.0,
+    0.0,
+    -0.13685
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_hip_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_knee_link",
+   "parent": 9,
+   "pos": [
+    -0.00766,
+    -0.000225,
+    -0.1831
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_knee_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_ankle_pitch_link",
+   "parent": 10,
+   "pos": [
+    -0.01,
+    0.000124911,
+    -0.282
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_ankle_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_ankle_roll_link",
+   "parent": 11,
+   "pos": [
+    -0.00175,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_ankle_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "waist_yaw_link",
+   "parent": 0,
+   "pos": [
+    0.0,
+    0.0,
+    0.06706
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "waist_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "waist_pitch_link",
+   "parent": 13,
+   "pos": [
+    0.0,
+    0.0,
+    0.0880106
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "waist_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "torso_link",
+   "parent": 14,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "waist_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_shoulder_pitch_link",
+   "parent": 15,
+   "pos": [
+    0.00329907,
+    0.143032,
+    0.241648
+   ],
+   "quat": [
+    0.9945219446707676,
+    0.10452799418468972,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_shoulder_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_shoulder_roll_link",
+   "parent": 16,
+   "pos": [
+    -0.000499991,
+    0.0495,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_shoulder_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_shoulder_yaw_link",
+   "parent": 17,
+   "pos": [
+    0.00122424,
+    0.0,
+    -0.121195
+   ],
+   "quat": [
+    0.9999955364600003,
+    0.0,
+    -0.002987818615020378,
+    0.0
+   ],
+   "joint": {
+    "name": "left_shoulder_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_elbow_link",
+   "parent": 18,
+   "pos": [
+    0.014,
+    0.000199986,
+    -0.08295
+   ],
+   "quat": [
+    0.9999955364600003,
+    0.0,
+    0.002987818615020378,
+    0.0
+   ],
+   "joint": {
+    "name": "left_elbow_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_wrist_yaw_link",
+   "parent": 19,
+   "pos": [
+    -0.0132797,
+    -9.75488e-05,
+    -0.120576
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_wrist_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_wrist_pitch_link",
+   "parent": 20,
+   "pos": [
+    0.000490001,
+    0.0,
+    -0.0819985
+   ],
+   "quat": [
+    0.9999955364301222,
+    0.0,
+    -0.0029878286149264714,
+    0.0
+   ],
+   "joint": {
+    "name": "left_wrist_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "left_wrist_roll_link",
+   "parent": 21,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "left_wrist_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_shoulder_pitch_link",
+   "parent": 15,
+   "pos": [
+    0.00330094,
+    -0.143031,
+    0.241648
+   ],
+   "quat": [
+    0.9945217367580873,
+    -0.10452997233175622,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_shoulder_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_shoulder_roll_link",
+   "parent": 23,
+   "pos": [
+    -0.0005,
+    -0.0495,
+    0.0
+   ],
+   "quat": [
+    0.9999999970353846,
+    0.0,
+    7.700149977172016e-05,
+    0.0
+   ],
+   "joint": {
+    "name": "right_shoulder_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_shoulder_yaw_link",
+   "parent": 24,
+   "pos": [
+    0.0005,
+    0.0,
+    -0.1212
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_shoulder_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_elbow_link",
+   "parent": 25,
+   "pos": [
+    0.014,
+    -0.0002,
+    -0.08295
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_elbow_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_wrist_yaw_link",
+   "parent": 26,
+   "pos": [
+    -0.014,
+    9.75261e-05,
+    -0.120694
+   ],
+   "quat": [
+    0.9999999998660591,
+    0.0,
+    0.0,
+    1.636709999780778e-05
+   ],
+   "joint": {
+    "name": "right_wrist_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_wrist_pitch_link",
+   "parent": 27,
+   "pos": [
+    0.0,
+    0.0,
+    -0.0818
+   ],
+   "quat": [
+    0.9999999998660591,
+    0.0,
+    0.0,
+    -1.636709999780778e-05
+   ],
+   "joint": {
+    "name": "right_wrist_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "right_wrist_roll_link",
+   "parent": 28,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "right_wrist_roll_joint",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "racket_clamp",
+   "parent": 29,
+   "pos": [
+    -0.0143531,
+    -0.0252336,
+    -0.0375
+   ],
+   "quat": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+   ],
+   "joint": null
+  },
+  {
+   "name": "tennis_racket",
+   "parent": 30,
+   "pos": [
+    0.0252336,
+    -0.0756469,
+    0.05
+   ],
+   "quat": [
+    0.5,
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "joint": null
+  },
+  {
+   "name": "head_yaw_link",
+   "parent": 15,
+   "pos": [
+    0.00834773,
+    0.0,
+    0.309397
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "head_yaw_joint",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "head_pitch_link",
+   "parent": 32,
+   "pos": [
+    0.0,
+    0.0,
+    0.0889
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "name": "head_pitch_joint",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "feet": {
+  "left_ankle_roll_link": {
+   "normal_local": [
+    0.000309506927478779,
+    0.00048437685610147607,
+    0.9999998347922477
+   ],
+   "centre_local": [
+    0.03842778381369187,
+    0.00013146264717780041,
+    -0.07263330246392415
+   ]
+  },
+  "right_ankle_roll_link": {
+   "normal_local": [
+    0.00030950694605284075,
+    0.0004843764372045589,
+    0.9999998347924451
+   ],
+   "centre_local": [
+    0.03842778385183157,
+    0.00013144588905523647,
+    -0.07263334039223111
+   ]
+  }
+ },
+ "racket": {
+  "body": "tennis_racket",
+  "face_pos_local": [
+   0.5150000000000003,
+   3.1170812458958252e-18,
+   0.0015000000000000187
+  ],
+  "face_normal_local": [
+   6.776263578034403e-21,
+   -2.7755575615628914e-17,
+   1.0000000000000004
+  ]
+ }
+}

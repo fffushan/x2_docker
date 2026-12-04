@@ -1,0 +1,23 @@
+{
+  "ball_state": "/tmp/x2_ball_state.bin",
+  "fixed_ball": "none",
+
+  "rate_hz": [25.5, 25.5],
+  "latency_ms": [100.0, 150.0],
+  "stall_prob": 0.10,
+  "stall_ms": [20.0, 45.0],
+  "capture_hz": 200.0,
+
+  "noise_mm": [10.0, 10.0, 15.0],
+  "motion_noise_gain": 0.0,
+  "motion_noise_cap_mm": 150.0,
+  "motion_depth_noise_gain": 0.0,
+  "motion_depth_noise_cap_mm": 150.0,
+  "seed": 0,
+
+  "topic": "/x2/tennis/ball_camera",
+  "frame_id": "ken_stereo_left_rectified_optical",
+  "truth_topic": "/x2/tennis/ball_plate_truth",
+  "debug_truth": true,
+  "cpu_log_period_s": 5.0
+}

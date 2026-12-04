@@ -1,0 +1,3 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:382: backend_ptr->prepare_decoder_calls == 3
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:487: WaitUntil([&] { return manager.state("d5") == OwnershipState::kReady || (slow_backend_ptr->prepare_decoder_calls == 3 && manager.owner() == "owner"); }, 1000)
+diffusion runner tests: 2 failure(s)

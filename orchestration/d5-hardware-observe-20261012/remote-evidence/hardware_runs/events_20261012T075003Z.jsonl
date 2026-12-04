@@ -1,0 +1,4 @@
+{"t": 1791791403.676, "event": "diffusion_startup_preloaded", "detail": "encoder, decoder and planner worker ready"}
+{"t": 1791791403.677, "event": "startup", "detail": "observe_only"}
+{"t": 1791791403.728, "event": "observe_only_assert", "detail": "no command publishers constructed"}
+{"t": 1791791404.344, "event": "system_state", "detail": "Develop_MC IN_READY"}

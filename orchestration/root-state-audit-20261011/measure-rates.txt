@@ -1,0 +1,16 @@
+QoS-aware live rate probe, robot agi@172.21.204.234, 2026-10-11 21:44 (+08), robot in PASSIVE_DEFAULT.
+Command: python3 /tmp/rate_probe.py   (best-effort + volatile subscribers, 25 s window)
+
+=== 25 s window, best-effort QoS ===
+  uwb_pose: 25 msgs -> 1.00 Hz
+    arrival dt  : p50=1009.3 ms max=1132.9 ms
+    header dt   : p50=1012.4 ms max=1140.5 ms
+    header lag  : p50=+0.55 ms max=+273.74 ms
+  torso_imu: 12407 msgs -> 496.28 Hz
+    arrival dt  : p50=2.0 ms max=334.8 ms
+    header dt   : p50=2.0 ms max=52.0 ms
+    header lag  : p50=+0.34 ms max=+333.58 ms
+  leg_state: 12133 msgs -> 485.32 Hz
+    arrival dt  : p50=2.0 ms max=4.0 ms
+    header dt   : p50=2.0 ms max=44.0 ms
+    header lag  : p50=+0.48 ms max=+307.48 ms

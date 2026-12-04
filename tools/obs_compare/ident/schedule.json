@@ -1,0 +1,119 @@
+{
+ "delta": 0.05,
+ "approach": 0.1,
+ "hold_s": 1.2,
+ "reps": 10,
+ "settle_s": 0.3,
+ "joints": {
+  "right_shoulder_pitch_joint": {
+   "separable": true,
+   "poses": [
+    {},
+    {
+     "right_shoulder_roll_joint": -1.466,
+     "right_shoulder_yaw_joint": -1.253,
+     "right_elbow_joint": -0.6139,
+     "right_wrist_yaw_joint": -2.506,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": -0.674
+    },
+    {
+     "right_shoulder_roll_joint": 0.011,
+     "right_shoulder_yaw_joint": 2.506,
+     "right_elbow_joint": -0.05,
+     "right_wrist_yaw_joint": -2.506,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": -0.12525
+    }
+   ]
+  },
+  "right_shoulder_roll_joint": {
+   "separable": true,
+   "poses": [
+    {},
+    {
+     "right_shoulder_yaw_joint": 0.0,
+     "right_elbow_joint": -2.3056,
+     "right_wrist_yaw_joint": 0.0,
+     "right_wrist_pitch_joint": -0.508,
+     "right_wrist_roll_joint": -0.12525
+    },
+    {
+     "right_shoulder_yaw_joint": 2.506,
+     "right_elbow_joint": -0.05,
+     "right_wrist_yaw_joint": 2.506,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": -0.12525
+    }
+   ]
+  },
+  "right_shoulder_yaw_joint": {
+   "separable": true,
+   "poses": [
+    {},
+    {
+     "right_elbow_joint": -0.6139,
+     "right_wrist_yaw_joint": 2.506,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": 1.521
+    },
+    {
+     "right_elbow_joint": -1.7417,
+     "right_wrist_yaw_joint": 1.253,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": 0.4235
+    }
+   ]
+  },
+  "right_elbow_joint": {
+   "separable": true,
+   "poses": [
+    {},
+    {
+     "right_wrist_yaw_joint": 1.253,
+     "right_wrist_pitch_joint": -0.508,
+     "right_wrist_roll_joint": 1.521
+    },
+    {
+     "right_wrist_yaw_joint": 0.0,
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": -0.12525
+    }
+   ]
+  },
+  "right_wrist_yaw_joint": {
+   "separable": true,
+   "poses": [
+    {},
+    {
+     "right_wrist_pitch_joint": 0.508,
+     "right_wrist_roll_joint": -0.12525
+    },
+    {
+     "right_wrist_pitch_joint": 0.0,
+     "right_wrist_roll_joint": 1.521
+    }
+   ]
+  },
+  "right_wrist_pitch_joint": {
+   "separable": false,
+   "poses": [
+    {},
+    {
+     "right_wrist_roll_joint": 1.521
+    },
+    {
+     "right_wrist_roll_joint": -0.12525
+    }
+   ]
+  },
+  "right_wrist_roll_joint": {
+   "separable": false,
+   "poses": [
+    {},
+    {},
+    {}
+   ]
+  }
+ }
+}

@@ -1,0 +1,2 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:408: WaitUntil([&] { return backend_ptr->activation_calls == 1; })
+diffusion runner tests: 1 failure(s)

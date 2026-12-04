@@ -1,0 +1,6 @@
+G5 watchdog expression count: 4
+git diff --check: passed
+git diff --cached --quiet: passed (no staged files)
+ORT typed TensorRT append occurrences: 1
+ORT string provider append occurrences: 0
+TensorRT engine cache option occurrences in production source: 0

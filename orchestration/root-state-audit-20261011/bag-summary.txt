@@ -1,0 +1,21 @@
+Bag: /home/agiuser/data/20261011T133324Z_uwb-record/  (label uwb-record, host agi, phase finalized)
+Recorded by: native_capture x2_capture.sh, firmware release-lx2501_3_t3d5-soc1-v1.1.4
+Start 2026-10-11 21:33:31 (+08) / End 21:35:14 (+08); duration 103.084 s; 498307 messages; 278.5 MiB; sqlite3
+Marker: capture:start only.  system_state samples: 104.
+
+Topic                                    Type                              Count
+/aima/hal/imu/chest/state                sensor_msgs/msg/Imu               51480
+/aima/hal/imu/torso/state                sensor_msgs/msg/Imu               51477
+/aima/hal/joint/arm/command              aimdk_msgs/msg/JointCommandArray  51543
+/aima/hal/joint/arm/state                aimdk_msgs/msg/JointStateArray    51527
+/aima/hal/joint/head/command             aimdk_msgs/msg/JointCommandArray  51542
+/aima/hal/joint/head/state               aimdk_msgs/msg/JointStateArray    34386
+/aima/hal/joint/leg/command              aimdk_msgs/msg/JointCommandArray  51541
+/aima/hal/joint/leg/state                aimdk_msgs/msg/JointStateArray    51530
+/aima/hal/joint/waist/command            aimdk_msgs/msg/JointCommandArray  51539
+/aima/hal/joint/waist/state              aimdk_msgs/msg/JointStateArray    51525
+/aima/hal/sensor/uwb/pose                nav_msgs/msg/Odometry               112
+/x2_capture/event                        std_msgs/msg/String                   1
+/x2_capture/system_state                 std_msgs/msg/String                 104
+/aima/mc/common/state                    (requested, 0 messages captured)
+/aima/mc/leg_odometry                    not requested (--with-optional not used)

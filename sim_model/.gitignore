@@ -1,0 +1,3 @@
+# The vendor simulator writes <config>.dump next to the config it loads.  It is runtime
+# output, not overlay content: a sim run must not dirty the tree.
+*.dump

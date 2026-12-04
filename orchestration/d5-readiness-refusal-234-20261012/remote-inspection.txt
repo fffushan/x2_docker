@@ -1,0 +1,32 @@
+TIME_PLUS08= 2026-10-12T19:52:31.526493+08:00
+FILE /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/bin/estimator/root_state_kf_node.py
+156                        "uwb_late": 0, "uwb_stale": 0, "updates": 0, "rejected": 0,
+159         self.ready_since: float | None = None
+234         if self.ekf.initialised and self.ready_since is None and self.is_ready():
+235             self.ready_since = stamp
+270             self.counts["rejected"] += 1
+301     def is_ready(self) -> bool:
+302         return bool(self.ekf.initialised and np.sqrt(self.ekf.P[6, 6]) < self.args.ready_psi_sigma)
+346             "elapsed_s": round(elapsed, 3),
+348             "ready": self.is_ready(),
+352             "psi_sigma_deg": round(math.degrees(float(np.sqrt(self.ekf.P[6, 6]))), 3),
+397     ap.add_argument("--ready-psi-sigma", type=float, default=math.radians(3.0),
+398                     help="frame-offset uncertainty that marks the state ready [rad]")
+FILE /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/config/hardware/x2_standing_root_state.yaml
+167 # ROS clock; and, when require_ready is true, fresh readable diagnostics whose ready flag is
+169 # ready:true does not survive lost diagnostics.
+179     require_ready: true      # the estimator's own ready flag gates the sample
+195     planner_ready_timeout_ms: 120000
+LOG /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/logs/estimator-20261012T074957Z.log
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_WRITER] Reader Proxy removed: 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.2.0.c7 (StatefulWriter.cpp:1327) -> matched_reader_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_READER] Writer proxy 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.0.3.c2 removed from 0.0.3.c7 (StatefulReader.cpp:391) -> matched_writer_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_WRITER] Reader Proxy removed: 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.0.3.c7 (StatefulWriter.cpp:1327) -> matched_reader_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_READER] Writer proxy 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.0.4.c2 removed from 0.0.4.c7 (StatefulReader.cpp:391) -> matched_writer_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_WRITER] Reader Proxy removed: 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.0.4.c7 (StatefulWriter.cpp:1327) -> matched_reader_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_READER] Writer 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.1.0.c2 removed from 01.0f.cd.2c.fd.f3.0f.5c.00.00.00.00|0.1.0.c7 (StatelessReader.cpp:250) -> matched_writer_remove
+2026-10-12 15:50:57.406 [Warning] [455677] [RTPS_WRITER] Reader Proxy removed: 01.0f.cd.2c.9d.f4.63.4a.00.00.00.00|0.1.0.c7 (StatelessWriter.cpp:659) -> matched_reader_remove
+[kf] published 2830 messages at 50 Hz; imu 28691 (skipped dt 1, invalid 0), uwb 57 (late 0, stale 0), updates 56 (rejected 0, escapes 0); psi +10.13 deg +- 8.36 deg
+LOG /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/logs/estimator-20261012T114921Z.log
+[INFO] [1791805762.754918627] [x2_root_state_kf]: root-state KF: /aima/hal/imu/torso/state + /aima/hal/sensor/uwb/pose -> /x2_root_state/odometry at 50 Hz, lever arm (-0.16, 0.08, 0.45), sigma_acc 0.2
+[INFO] [1791805793.510203323] [x2_root_state_kf]: frame offset converged after 30.1 s: psi +71.11 deg
+[kf] published 4328 messages at 50 Hz; imu 43601 (skipped dt 0, invalid 0), uwb 86 (late 0, stale 0), updates 85 (rejected 2, escapes 1); psi +103.09 deg +- 5.65 deg

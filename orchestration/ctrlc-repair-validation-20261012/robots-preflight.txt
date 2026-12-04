@@ -1,0 +1,20 @@
+HOST=172.21.204.132
+TIME=2026-10-12 18:52:25 (+08)
+
+--- active controllers/recorders ---
+c5168c16cdc3d0dc8e037f8f4aab21e949d7fbf6ebf13b05b5c581cad7cec32f  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/bin/launch.sh
+09a8e7fce1d35d7c71f7fa6dd935b290258afc065e62ad4667df9901c8322833  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+/usr/bin/python3
+/usr/bin/gdb
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         402G   61G  341G  16% /home/agi
+HOST=172.21.204.234
+TIME=2026-10-12 18:52:25 (+08)
+
+--- active controllers/recorders ---
+c5168c16cdc3d0dc8e037f8f4aab21e949d7fbf6ebf13b05b5c581cad7cec32f  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/bin/launch.sh
+09a8e7fce1d35d7c71f7fa6dd935b290258afc065e62ad4667df9901c8322833  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+/usr/bin/python3
+/usr/bin/gdb
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         402G   31G  371G   8% /home/agi

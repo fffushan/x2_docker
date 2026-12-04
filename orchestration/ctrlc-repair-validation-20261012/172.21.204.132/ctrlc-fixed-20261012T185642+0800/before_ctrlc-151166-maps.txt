@@ -1,0 +1,390 @@
+aaaac1950000-aaaac1c3a000 r-xp 00000000 00:2a 527196                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+aaaac1c4a000-aaaac1c54000 r--p 002ea000 00:2a 527196                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+aaaac1c54000-aaaac1c56000 rw-p 002f4000 00:2a 527196                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+aaaaf1cdb000-aaaaf2bfa000 rw-p 00000000 00:00 0                          [heap]
+ffff4f3f8000-ffff51579000 rw-s 00000000 00:1b 94                         /dev/shm/fastrtps_cbe09ee2eea34505
+ffff51579000-ffff536fa000 rw-s 00000000 00:1b 84                         /dev/shm/fastrtps_d91de8fab5496391
+ffff536fa000-ffff5587b000 rw-s 00000000 00:1b 731                        /dev/shm/fastrtps_3884b346ba62a59c
+ffff5587b000-ffff579fc000 rw-s 00000000 00:1b 825                        /dev/shm/fastrtps_c7d4f3a29de4fa50
+ffff579fc000-ffff59b7d000 rw-s 00000000 00:1b 58465                      /dev/shm/fastrtps_150ff8ee16198439
+ffff59b7d000-ffff5bcfe000 rw-s 00000000 00:1b 161                        /dev/shm/fastrtps_ee00ae10c3c83e9d
+ffff5bcfe000-ffff5de7f000 rw-s 00000000 00:1b 339                        /dev/shm/fastrtps_631b45af90333f5a
+ffff5de7f000-ffff60000000 rw-s 00000000 00:1b 275                        /dev/shm/fastrtps_2960c1153bfd666c
+ffff60000000-ffff60021000 rw-p 00000000 00:00 0 
+ffff60021000-ffff64000000 ---p 00000000 00:00 0 
+ffff65e7f000-ffff68000000 rw-s 00000000 00:1b 233                        /dev/shm/fastrtps_abe8cce9c94a9315
+ffff68000000-ffff68021000 rw-p 00000000 00:00 0 
+ffff68021000-ffff6c000000 ---p 00000000 00:00 0 
+ffff6c000000-ffff6c021000 rw-p 00000000 00:00 0 
+ffff6c021000-ffff70000000 ---p 00000000 00:00 0 
+ffff70000000-ffff70021000 rw-p 00000000 00:00 0 
+ffff70021000-ffff74000000 ---p 00000000 00:00 0 
+ffff75cbe000-ffff75cce000 ---p 00000000 00:00 0 
+ffff75cce000-ffff764ce000 rw-p 00000000 00:00 0 
+ffff764ce000-ffff764de000 ---p 00000000 00:00 0 
+ffff764de000-ffff76cde000 rw-p 00000000 00:00 0 
+ffff76cde000-ffff76cee000 ---p 00000000 00:00 0 
+ffff76cee000-ffff774ee000 rw-p 00000000 00:00 0 
+ffff774ee000-ffff774fe000 ---p 00000000 00:00 0 
+ffff774fe000-ffff77cfe000 rw-p 00000000 00:00 0 
+ffff77cfe000-ffff79e7f000 rw-s 00000000 00:1b 283                        /dev/shm/fastrtps_bb1e5dd7d19b10a5
+ffff79e7f000-ffff7c000000 rw-s 00000000 00:1b 195                        /dev/shm/fastrtps_635e7192903e7b7b
+ffff7c000000-ffff7c021000 rw-p 00000000 00:00 0 
+ffff7c021000-ffff80000000 ---p 00000000 00:00 0 
+ffff80000000-ffff80021000 rw-p 00000000 00:00 0 
+ffff80021000-ffff84000000 ---p 00000000 00:00 0 
+ffff84000000-ffff84021000 rw-p 00000000 00:00 0 
+ffff84021000-ffff88000000 ---p 00000000 00:00 0 
+ffff88000000-ffff88021000 rw-p 00000000 00:00 0 
+ffff88021000-ffff8c000000 ---p 00000000 00:00 0 
+ffff8c000000-ffff8c7a8000 rw-p 00000000 00:00 0 
+ffff8c7a8000-ffff90000000 ---p 00000000 00:00 0 
+ffff90000000-ffff90021000 rw-p 00000000 00:00 0 
+ffff90021000-ffff94000000 ---p 00000000 00:00 0 
+ffff94000000-ffff94021000 rw-p 00000000 00:00 0 
+ffff94021000-ffff98000000 ---p 00000000 00:00 0 
+ffff98000000-ffff98021000 rw-p 00000000 00:00 0 
+ffff98021000-ffff9c000000 ---p 00000000 00:00 0 
+ffff9c259000-ffff9c269000 rw-s 00000000 00:1b 98                         /dev/shm/fastrtps_port7419
+ffff9c269000-ffff9c279000 rw-s 00000000 00:1b 88                         /dev/shm/fastrtps_port7417
+ffff9c279000-ffff9c300000 rw-s 00000000 00:1b 48                         /dev/shm/fastrtps_a8193ffdd7ef0655
+ffff9c300000-ffff9c310000 rw-s 00000000 00:1b 735                        /dev/shm/fastrtps_port7449
+ffff9c310000-ffff9c320000 rw-s 00000000 00:1b 829                        /dev/shm/fastrtps_port7451
+ffff9c320000-ffff9c330000 rw-s 00000000 00:1b 1193                       /dev/shm/fastrtps_port7439
+ffff9c330000-ffff9c340000 rw-s 00000000 00:1b 287                        /dev/shm/fastrtps_port7435
+ffff9c340000-ffff9c350000 rw-s 00000000 00:1b 343                        /dev/shm/fastrtps_port7437
+ffff9c350000-ffff9c360000 rw-s 00000000 00:1b 279                        /dev/shm/fastrtps_port7433
+ffff9c360000-ffff9c370000 rw-s 00000000 00:1b 165                        /dev/shm/fastrtps_port7427
+ffff9c370000-ffff9c380000 rw-s 00000000 00:1b 237                        /dev/shm/fastrtps_port7431
+ffff9c380000-ffff9c39d000 r-xp 00000000 00:18 20603582                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c39d000-ffff9c3ac000 ---p 0001d000 00:18 20603582                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c3ac000-ffff9c3ae000 r--p 0001c000 00:18 20603582                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c3ae000-ffff9c3b2000 rw-p 0001e000 00:18 20603582                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c3c0000-ffff9c3e2000 r-xp 00000000 00:18 20603571                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c3e2000-ffff9c3f1000 ---p 00022000 00:18 20603571                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c3f1000-ffff9c3f2000 r--p 00021000 00:18 20603571                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c3f2000-ffff9c3f3000 rw-p 00022000 00:18 20603571                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c400000-ffff9c410000 r-xp 00000000 00:18 20699824                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c410000-ffff9c41f000 ---p 00010000 00:18 20699824                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c41f000-ffff9c421000 r--p 0000f000 00:18 20699824                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c421000-ffff9c422000 rw-p 00011000 00:18 20699824                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c430000-ffff9c43e000 r-xp 00000000 00:18 19211128                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c43e000-ffff9c44d000 ---p 0000e000 00:18 19211128                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c44d000-ffff9c44f000 r--p 0000d000 00:18 19211128                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c44f000-ffff9c451000 rw-p 0000f000 00:18 19211128                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c460000-ffff9c46a000 r-xp 00000000 00:18 19055991                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c46a000-ffff9c479000 ---p 0000a000 00:18 19055991                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c479000-ffff9c47a000 r--p 00009000 00:18 19055991                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c47a000-ffff9c47c000 rw-p 0000a000 00:18 19055991                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c480000-ffff9c4dc000 r-xp 00000000 00:2a 36544                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c4dc000-ffff9c4ec000 ---p 0005c000 00:2a 36544                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c4ec000-ffff9c4f3000 r--p 0005c000 00:2a 36544                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c4f3000-ffff9c4ff000 rw-p 00063000 00:2a 36544                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_introspection_cpp.so
+ffff9c500000-ffff9c519000 r-xp 00000000 00:18 20699815                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c519000-ffff9c528000 ---p 00019000 00:18 20699815                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c528000-ffff9c529000 r--p 00018000 00:18 20699815                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c529000-ffff9c52a000 rw-p 00019000 00:18 20699815                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c530000-ffff9c548000 r-xp 00000000 00:18 19211123                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c548000-ffff9c557000 ---p 00018000 00:18 19211123                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c557000-ffff9c558000 r--p 00017000 00:18 19211123                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c558000-ffff9c559000 rw-p 00018000 00:18 19211123                   /opt/ros/humble/lib/libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c560000-ffff9c56e000 r-xp 00000000 00:18 19055984                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c56e000-ffff9c57d000 ---p 0000e000 00:18 19055984                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c57d000-ffff9c57e000 r--p 0000d000 00:18 19055984                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c57e000-ffff9c57f000 rw-p 0000e000 00:18 19055984                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c580000-ffff9c607000 r-xp 00000000 00:2a 36542                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c607000-ffff9c616000 ---p 00087000 00:2a 36542                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c616000-ffff9c617000 r--p 00086000 00:2a 36542                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c617000-ffff9c61c000 rw-p 00087000 00:2a 36542                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_fastrtps_cpp.so
+ffff9c620000-ffff9c621000 r-xp 00000000 00:18 19633139                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c621000-ffff9c631000 ---p 00001000 00:18 19633139                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c631000-ffff9c632000 r--p 00001000 00:18 19633139                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c632000-ffff9c633000 rw-p 00002000 00:18 19633139                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c640000-ffff9c65e000 r-xp 00000000 00:18 19239269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c65e000-ffff9c66d000 ---p 0001e000 00:18 19239269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c66d000-ffff9c66f000 r--p 0001d000 00:18 19239269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c66f000-ffff9c671000 rw-p 0001f000 00:18 19239269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_cpp.so
+ffff9c680000-ffff9c682000 r-xp 00000000 00:18 19633135                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c682000-ffff9c691000 ---p 00002000 00:18 19633135                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c691000-ffff9c692000 r--p 00001000 00:18 19633135                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c692000-ffff9c693000 rw-p 00002000 00:18 19633135                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c6a0000-ffff9c6bc000 r-xp 00000000 00:18 19308273                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c6bc000-ffff9c6cb000 ---p 0001c000 00:18 19308273                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c6cb000-ffff9c6cc000 r--p 0001b000 00:18 19308273                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c6cc000-ffff9c6cd000 rw-p 0001c000 00:18 19308273                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_cpp.so
+ffff9c6d0000-ffff9c6d1000 r-xp 00000000 00:18 19633137                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c6d1000-ffff9c6e1000 ---p 00001000 00:18 19633137                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c6e1000-ffff9c6e2000 r--p 00001000 00:18 19633137                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c6e2000-ffff9c6e3000 rw-p 00002000 00:18 19633137                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c6f0000-ffff9c703000 r-xp 00000000 00:18 19308278                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c703000-ffff9c712000 ---p 00013000 00:18 19308278                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c712000-ffff9c713000 r--p 00012000 00:18 19308278                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c713000-ffff9c716000 rw-p 00013000 00:18 19308278                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_introspection_c.so
+ffff9c720000-ffff9c722000 r-xp 00000000 00:18 19633133                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c722000-ffff9c731000 ---p 00002000 00:18 19633133                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c731000-ffff9c732000 r--p 00001000 00:18 19633133                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c732000-ffff9c733000 rw-p 00002000 00:18 19633133                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c740000-ffff9c753000 r-xp 00000000 00:18 19308269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c753000-ffff9c762000 ---p 00013000 00:18 19308269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c762000-ffff9c763000 r--p 00012000 00:18 19308269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c763000-ffff9c764000 rw-p 00013000 00:18 19308269                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_fastrtps_c.so
+ffff9c770000-ffff9c780000 ---p 00000000 00:00 0 
+ffff9c780000-ffff9cf80000 rw-p 00000000 00:00 0 
+ffff9cf80000-ffff9cf85000 r-xp 00000000 00:18 19256683                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_cpp.so
+ffff9cf85000-ffff9cf94000 ---p 00005000 00:18 19256683                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_cpp.so
+ffff9cf94000-ffff9cf95000 r--p 00004000 00:18 19256683                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_cpp.so
+ffff9cf95000-ffff9cf96000 rw-p 00005000 00:18 19256683                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_introspection_cpp.so
+ffff9cfa0000-ffff9cfb0000 ---p 00000000 00:00 0 
+ffff9cfb0000-ffff9d7b0000 rw-p 00000000 00:00 0 
+ffff9d7b0000-ffff9d7c0000 ---p 00000000 00:00 0 
+ffff9d7c0000-ffff9dfc0000 rw-p 00000000 00:00 0 
+ffff9dfc0000-ffff9dfd0000 ---p 00000000 00:00 0 
+ffff9dfd0000-ffff9e7d0000 rw-p 00000000 00:00 0 
+ffff9e7d0000-ffff9e7e0000 ---p 00000000 00:00 0 
+ffff9e7e0000-ffff9efe0000 rw-p 00000000 00:00 0 
+ffff9efe0000-ffff9eff0000 ---p 00000000 00:00 0 
+ffff9eff0000-ffff9f7f0000 rw-p 00000000 00:00 0 
+ffff9f7f0000-ffff9f800000 ---p 00000000 00:00 0 
+ffff9f800000-ffffa0000000 rw-p 00000000 00:00 0 
+ffffa0000000-ffffa0021000 rw-p 00000000 00:00 0 
+ffffa0021000-ffffa4000000 ---p 00000000 00:00 0 
+ffffa4009000-ffffa4019000 rw-s 00000000 00:1b 199                        /dev/shm/fastrtps_port7429
+ffffa4019000-ffffa40d9000 rw-p 00000000 00:00 0 
+ffffa40d9000-ffffa4160000 rw-s 00000000 00:1b 63320                      /dev/shm/fastrtps_3a41f77a9ed4c407
+ffffa4160000-ffffa4170000 ---p 00000000 00:00 0 
+ffffa4170000-ffffa4970000 rw-p 00000000 00:00 0 
+ffffa4970000-ffffa4980000 ---p 00000000 00:00 0 
+ffffa4980000-ffffa5180000 rw-p 00000000 00:00 0 
+ffffa5180000-ffffa5190000 ---p 00000000 00:00 0 
+ffffa5190000-ffffa5990000 rw-p 00000000 00:00 0 
+ffffa5990000-ffffa5d19000 r-xp 00000000 00:18 71640608                   /usr/lib/aarch64-linux-gnu/libcrypto.so.3
+ffffa5d19000-ffffa5d28000 ---p 00389000 00:18 71640608                   /usr/lib/aarch64-linux-gnu/libcrypto.so.3
+ffffa5d28000-ffffa5d7c000 r--p 00388000 00:18 71640608                   /usr/lib/aarch64-linux-gnu/libcrypto.so.3
+ffffa5d7c000-ffffa5d7f000 rw-p 003dc000 00:18 71640608                   /usr/lib/aarch64-linux-gnu/libcrypto.so.3
+ffffa5d7f000-ffffa5d82000 rw-p 00000000 00:00 0 
+ffffa5d90000-ffffa5e1d000 r-xp 00000000 00:18 133434823                  /usr/lib/aarch64-linux-gnu/libssl.so.3
+ffffa5e1d000-ffffa5e2c000 ---p 0008d000 00:18 133434823                  /usr/lib/aarch64-linux-gnu/libssl.so.3
+ffffa5e2c000-ffffa5e36000 r--p 0008c000 00:18 133434823                  /usr/lib/aarch64-linux-gnu/libssl.so.3
+ffffa5e36000-ffffa5e3a000 rw-p 00096000 00:18 133434823                  /usr/lib/aarch64-linux-gnu/libssl.so.3
+ffffa5e40000-ffffa5e54000 r-xp 00000000 00:18 133866069                  /usr/lib/aarch64-linux-gnu/libtinyxml2.so.9.0.0
+ffffa5e54000-ffffa5e63000 ---p 00014000 00:18 133866069                  /usr/lib/aarch64-linux-gnu/libtinyxml2.so.9.0.0
+ffffa5e63000-ffffa5e64000 r--p 00013000 00:18 133866069                  /usr/lib/aarch64-linux-gnu/libtinyxml2.so.9.0.0
+ffffa5e64000-ffffa5e65000 rw-p 00014000 00:18 133866069                  /usr/lib/aarch64-linux-gnu/libtinyxml2.so.9.0.0
+ffffa5e70000-ffffa6748000 r-xp 00000000 00:18 20004992                   /opt/ros/humble/lib/libfastrtps.so.2.14.6
+ffffa6748000-ffffa6758000 ---p 008d8000 00:18 20004992                   /opt/ros/humble/lib/libfastrtps.so.2.14.6
+ffffa6758000-ffffa676c000 r--p 008d8000 00:18 20004992                   /opt/ros/humble/lib/libfastrtps.so.2.14.6
+ffffa676c000-ffffa6786000 rw-p 008ec000 00:18 20004992                   /opt/ros/humble/lib/libfastrtps.so.2.14.6
+ffffa6786000-ffffa67de000 rw-p 00000000 00:00 0 
+ffffa67e0000-ffffa687a000 r-xp 00000000 00:18 19283696                   /opt/ros/humble/lib/librmw_fastrtps_shared_cpp.so
+ffffa687a000-ffffa688a000 ---p 0009a000 00:18 19283696                   /opt/ros/humble/lib/librmw_fastrtps_shared_cpp.so
+ffffa688a000-ffffa688d000 r--p 0009a000 00:18 19283696                   /opt/ros/humble/lib/librmw_fastrtps_shared_cpp.so
+ffffa688d000-ffffa688f000 rw-p 0009d000 00:18 19283696                   /opt/ros/humble/lib/librmw_fastrtps_shared_cpp.so
+ffffa688f000-ffffa689d000 rw-p 00000000 00:00 0 
+ffffa68a5000-ffffa6958000 rw-p 00000000 00:00 0 
+ffffa6960000-ffffa6965000 r-xp 00000000 00:18 19256677                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_cpp.so
+ffffa6965000-ffffa6974000 ---p 00005000 00:18 19256677                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_cpp.so
+ffffa6974000-ffffa6975000 r--p 00004000 00:18 19256677                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_cpp.so
+ffffa6975000-ffffa6976000 rw-p 00005000 00:18 19256677                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_fastrtps_cpp.so
+ffffa6980000-ffffa6990000 rw-s 00000000 00:1b 63308                      /dev/shm/fastrtps_port7413
+ffffa6990000-ffffa6991000 r-xp 00000000 00:18 20481269                   /opt/ros/humble/lib/librosidl_typesupport_introspection_c.so
+ffffa6991000-ffffa69a0000 ---p 00001000 00:18 20481269                   /opt/ros/humble/lib/librosidl_typesupport_introspection_c.so
+ffffa69a0000-ffffa69a1000 r--p 00000000 00:18 20481269                   /opt/ros/humble/lib/librosidl_typesupport_introspection_c.so
+ffffa69a1000-ffffa69a2000 rw-p 00001000 00:18 20481269                   /opt/ros/humble/lib/librosidl_typesupport_introspection_c.so
+ffffa69b0000-ffffa69b1000 r-xp 00000000 00:18 20481271                   /opt/ros/humble/lib/librosidl_typesupport_introspection_cpp.so
+ffffa69b1000-ffffa69c0000 ---p 00001000 00:18 20481271                   /opt/ros/humble/lib/librosidl_typesupport_introspection_cpp.so
+ffffa69c0000-ffffa69c1000 r--p 00000000 00:18 20481271                   /opt/ros/humble/lib/librosidl_typesupport_introspection_cpp.so
+ffffa69c1000-ffffa69c2000 rw-p 00001000 00:18 20481271                   /opt/ros/humble/lib/librosidl_typesupport_introspection_cpp.so
+ffffa69d0000-ffffa69e6000 r-xp 00000000 00:18 19214451                   /opt/ros/humble/lib/librmw_dds_common.so
+ffffa69e6000-ffffa69f5000 ---p 00016000 00:18 19214451                   /opt/ros/humble/lib/librmw_dds_common.so
+ffffa69f5000-ffffa69f6000 r--p 00015000 00:18 19214451                   /opt/ros/humble/lib/librmw_dds_common.so
+ffffa69f6000-ffffa69f7000 rw-p 00016000 00:18 19214451                   /opt/ros/humble/lib/librmw_dds_common.so
+ffffa6a00000-ffffa6a45000 r-xp 00000000 00:18 19256686                   /opt/ros/humble/lib/librmw_fastrtps_cpp.so
+ffffa6a45000-ffffa6a55000 ---p 00045000 00:18 19256686                   /opt/ros/humble/lib/librmw_fastrtps_cpp.so
+ffffa6a55000-ffffa6a57000 r--p 00045000 00:18 19256686                   /opt/ros/humble/lib/librmw_fastrtps_cpp.so
+ffffa6a57000-ffffa6a58000 rw-p 00047000 00:18 19256686                   /opt/ros/humble/lib/librmw_fastrtps_cpp.so
+ffffa6a58000-ffffa6a5f000 rw-p 00000000 00:00 0 
+ffffa6a64000-ffffa6f2d000 rw-p 00000000 00:00 0 
+ffffa6f30000-ffffa6f32000 r-xp 00000000 00:18 19214459                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_cpp.so
+ffffa6f32000-ffffa6f41000 ---p 00002000 00:18 19214459                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_cpp.so
+ffffa6f41000-ffffa6f42000 r--p 00001000 00:18 19214459                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_cpp.so
+ffffa6f42000-ffffa6f43000 rw-p 00002000 00:18 19214459                   /opt/ros/humble/lib/librmw_dds_common__rosidl_typesupport_cpp.so
+ffffa6f50000-ffffa6f65000 r-xp 00000000 00:18 19125879                   /opt/ros/humble/lib/libfastcdr.so.2.2.7
+ffffa6f65000-ffffa6f74000 ---p 00015000 00:18 19125879                   /opt/ros/humble/lib/libfastcdr.so.2.2.7
+ffffa6f74000-ffffa6f75000 r--p 00014000 00:18 19125879                   /opt/ros/humble/lib/libfastcdr.so.2.2.7
+ffffa6f75000-ffffa6f76000 rw-p 00015000 00:18 19125879                   /opt/ros/humble/lib/libfastcdr.so.2.2.7
+ffffa6f80000-ffffa6f82000 r-xp 00000000 00:18 20481267                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_cpp.so
+ffffa6f82000-ffffa6f91000 ---p 00002000 00:18 20481267                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_cpp.so
+ffffa6f91000-ffffa6f92000 r--p 00001000 00:18 20481267                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_cpp.so
+ffffa6f92000-ffffa6f93000 rw-p 00002000 00:18 20481267                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_cpp.so
+ffffa6f96000-ffffa7170000 rw-p 00000000 00:00 0 
+ffffa7170000-ffffa718b000 r-xp 00000000 00:18 101421018                  /usr/lib/aarch64-linux-gnu/libfmt.so.8.1.1
+ffffa718b000-ffffa719a000 ---p 0001b000 00:18 101421018                  /usr/lib/aarch64-linux-gnu/libfmt.so.8.1.1
+ffffa719a000-ffffa719b000 r--p 0001a000 00:18 101421018                  /usr/lib/aarch64-linux-gnu/libfmt.so.8.1.1
+ffffa719b000-ffffa719c000 rw-p 0001b000 00:18 101421018                  /usr/lib/aarch64-linux-gnu/libfmt.so.8.1.1
+ffffa71a0000-ffffa71a3000 r-xp 00000000 00:18 19600126                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so
+ffffa71a3000-ffffa71b2000 ---p 00003000 00:18 19600126                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so
+ffffa71b2000-ffffa71b3000 r--p 00002000 00:18 19600126                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so
+ffffa71b3000-ffffa71b4000 rw-p 00003000 00:18 19600126                   /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so
+ffffa71c0000-ffffa71c3000 r-xp 00000000 00:18 20481261                   /opt/ros/humble/lib/librosidl_typesupport_c.so
+ffffa71c3000-ffffa71d2000 ---p 00003000 00:18 20481261                   /opt/ros/humble/lib/librosidl_typesupport_c.so
+ffffa71d2000-ffffa71d3000 r--p 00002000 00:18 20481261                   /opt/ros/humble/lib/librosidl_typesupport_c.so
+ffffa71d3000-ffffa71d4000 rw-p 00003000 00:18 20481261                   /opt/ros/humble/lib/librosidl_typesupport_c.so
+ffffa71e0000-ffffa7230000 r-xp 00000000 00:18 133092375                  /usr/lib/aarch64-linux-gnu/libspdlog.so.1.9.2
+ffffa7230000-ffffa7240000 ---p 00050000 00:18 133092375                  /usr/lib/aarch64-linux-gnu/libspdlog.so.1.9.2
+ffffa7240000-ffffa7243000 r--p 00050000 00:18 133092375                  /usr/lib/aarch64-linux-gnu/libspdlog.so.1.9.2
+ffffa7243000-ffffa7244000 rw-p 00053000 00:18 133092375                  /usr/lib/aarch64-linux-gnu/libspdlog.so.1.9.2
+ffffa7250000-ffffa726b000 r-xp 00000000 00:18 20840866                   /opt/ros/humble/lib/libyaml.so
+ffffa726b000-ffffa727a000 ---p 0001b000 00:18 20840866                   /opt/ros/humble/lib/libyaml.so
+ffffa727a000-ffffa727b000 r--p 0001a000 00:18 20840866                   /opt/ros/humble/lib/libyaml.so
+ffffa727b000-ffffa727c000 rw-p 0001b000 00:18 20840866                   /opt/ros/humble/lib/libyaml.so
+ffffa7280000-ffffa7288000 r-xp 00000000 00:18 20481258                   /opt/ros/humble/lib/librosidl_runtime_c.so
+ffffa7288000-ffffa7298000 ---p 00008000 00:18 20481258                   /opt/ros/humble/lib/librosidl_runtime_c.so
+ffffa7298000-ffffa7299000 r--p 00008000 00:18 20481258                   /opt/ros/humble/lib/librosidl_runtime_c.so
+ffffa7299000-ffffa729a000 rw-p 00009000 00:18 20481258                   /opt/ros/humble/lib/librosidl_runtime_c.so
+ffffa72a0000-ffffa72b9000 r-xp 00000000 00:18 19287159                   /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so
+ffffa72b9000-ffffa72c9000 ---p 00019000 00:18 19287159                   /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so
+ffffa72c9000-ffffa72ca000 r--p 00019000 00:18 19287159                   /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so
+ffffa72ca000-ffffa72cb000 rw-p 0001a000 00:18 19287159                   /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so
+ffffa72d0000-ffffa72d6000 r-xp 00000000 00:18 19308261                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so
+ffffa72d6000-ffffa72e6000 ---p 00006000 00:18 19308261                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so
+ffffa72e6000-ffffa72e7000 r--p 00006000 00:18 19308261                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so
+ffffa72e7000-ffffa72e8000 rw-p 00007000 00:18 19308261                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so
+ffffa72f0000-ffffa72f6000 r-xp 00000000 00:18 19239275                   /opt/ros/humble/lib/librcl_logging_spdlog.so
+ffffa72f6000-ffffa7305000 ---p 00006000 00:18 19239275                   /opt/ros/humble/lib/librcl_logging_spdlog.so
+ffffa7305000-ffffa7306000 r--p 00005000 00:18 19239275                   /opt/ros/humble/lib/librcl_logging_spdlog.so
+ffffa7306000-ffffa7307000 rw-p 00006000 00:18 19239275                   /opt/ros/humble/lib/librcl_logging_spdlog.so
+ffffa7310000-ffffa7313000 r-xp 00000000 00:18 20481263                   /opt/ros/humble/lib/librosidl_typesupport_cpp.so
+ffffa7313000-ffffa7322000 ---p 00003000 00:18 20481263                   /opt/ros/humble/lib/librosidl_typesupport_cpp.so
+ffffa7322000-ffffa7323000 r--p 00002000 00:18 20481263                   /opt/ros/humble/lib/librosidl_typesupport_cpp.so
+ffffa7323000-ffffa7324000 rw-p 00003000 00:18 20481263                   /opt/ros/humble/lib/librosidl_typesupport_cpp.so
+ffffa7330000-ffffa733c000 r-xp 00000000 00:18 19214437                   /opt/ros/humble/lib/librcpputils.so
+ffffa733c000-ffffa734c000 ---p 0000c000 00:18 19214437                   /opt/ros/humble/lib/librcpputils.so
+ffffa734c000-ffffa734d000 r--p 0000c000 00:18 19214437                   /opt/ros/humble/lib/librcpputils.so
+ffffa734d000-ffffa734e000 rw-p 0000d000 00:18 19214437                   /opt/ros/humble/lib/librcpputils.so
+ffffa7350000-ffffa7351000 r-xp 00000000 00:18 19159166                   /opt/ros/humble/lib/librcl_logging_interface.so
+ffffa7351000-ffffa7361000 ---p 00001000 00:18 19159166                   /opt/ros/humble/lib/librcl_logging_interface.so
+ffffa7361000-ffffa7362000 r--p 00001000 00:18 19159166                   /opt/ros/humble/lib/librcl_logging_interface.so
+ffffa7362000-ffffa7363000 rw-p 00002000 00:18 19159166                   /opt/ros/humble/lib/librcl_logging_interface.so
+ffffa7370000-ffffa7378000 r-xp 00000000 00:18 19631483                   /opt/ros/humble/lib/libament_index_cpp.so
+ffffa7378000-ffffa7387000 ---p 00008000 00:18 19631483                   /opt/ros/humble/lib/libament_index_cpp.so
+ffffa7387000-ffffa7388000 r--p 00007000 00:18 19631483                   /opt/ros/humble/lib/libament_index_cpp.so
+ffffa7388000-ffffa7389000 rw-p 00008000 00:18 19631483                   /opt/ros/humble/lib/libament_index_cpp.so
+ffffa7390000-ffffa739a000 r-xp 00000000 00:18 19256694                   /opt/ros/humble/lib/librmw_implementation.so
+ffffa739a000-ffffa73a9000 ---p 0000a000 00:18 19256694                   /opt/ros/humble/lib/librmw_implementation.so
+ffffa73a9000-ffffa73aa000 r--p 00009000 00:18 19256694                   /opt/ros/humble/lib/librmw_implementation.so
+ffffa73aa000-ffffa73ab000 rw-p 0000a000 00:18 19256694                   /opt/ros/humble/lib/librmw_implementation.so
+ffffa73b0000-ffffa73b1000 r-xp 00000000 00:18 20481248                   /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so
+ffffa73b1000-ffffa73c0000 ---p 00001000 00:18 20481248                   /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so
+ffffa73c0000-ffffa73c1000 r--p 00000000 00:18 20481248                   /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so
+ffffa73c1000-ffffa73c2000 rw-p 00001000 00:18 20481248                   /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so
+ffffa73d0000-ffffa73d9000 r-xp 00000000 00:18 19239278                   /opt/ros/humble/lib/librcl_yaml_param_parser.so
+ffffa73d9000-ffffa73e8000 ---p 00009000 00:18 19239278                   /opt/ros/humble/lib/librcl_yaml_param_parser.so
+ffffa73e8000-ffffa73e9000 r--p 00008000 00:18 19239278                   /opt/ros/humble/lib/librcl_yaml_param_parser.so
+ffffa73e9000-ffffa73ea000 rw-p 00009000 00:18 19239278                   /opt/ros/humble/lib/librcl_yaml_param_parser.so
+ffffa73f0000-ffffa73f8000 r-xp 00000000 00:18 19308265                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so
+ffffa73f8000-ffffa7408000 ---p 00008000 00:18 19308265                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so
+ffffa7408000-ffffa7409000 r--p 00008000 00:18 19308265                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so
+ffffa7409000-ffffa740a000 rw-p 00009000 00:18 19308265                   /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so
+ffffa7410000-ffffa7411000 r-xp 00000000 00:18 132117364                  /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffffa7411000-ffffa7420000 ---p 00001000 00:18 132117364                  /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffffa7420000-ffffa7421000 r--p 00000000 00:18 132117364                  /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffffa7421000-ffffa7422000 rw-p 00001000 00:18 132117364                  /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffffa7430000-ffffa7431000 r-xp 00000000 00:18 132661595                  /usr/lib/aarch64-linux-gnu/librt.so.1
+ffffa7431000-ffffa7440000 ---p 00001000 00:18 132661595                  /usr/lib/aarch64-linux-gnu/librt.so.1
+ffffa7440000-ffffa7441000 r--p 00000000 00:18 132661595                  /usr/lib/aarch64-linux-gnu/librt.so.1
+ffffa7441000-ffffa7442000 rw-p 00001000 00:18 132661595                  /usr/lib/aarch64-linux-gnu/librt.so.1
+ffffa7450000-ffffa7451000 r-xp 00000000 00:18 95819581                   /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffffa7451000-ffffa7460000 ---p 00001000 00:18 95819581                   /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffffa7460000-ffffa7461000 r--p 00000000 00:18 95819581                   /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffffa7461000-ffffa7462000 rw-p 00001000 00:18 95819581                   /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffffa7470000-ffffa75fe000 r-xp 00000000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffffa75fe000-ffffa760d000 ---p 0018e000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffffa760d000-ffffa7611000 r--p 0018d000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffffa7611000-ffffa7613000 rw-p 00191000 00:18 71366884                   /usr/lib/aarch64-linux-gnu/libc.so.6
+ffffa7613000-ffffa761f000 rw-p 00000000 00:00 0 
+ffffa7620000-ffffa7634000 r-xp 00000000 00:18 101946700                  /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffffa7634000-ffffa7643000 ---p 00014000 00:18 101946700                  /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffffa7643000-ffffa7644000 r--p 00013000 00:18 101946700                  /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffffa7644000-ffffa7645000 rw-p 00014000 00:18 101946700                  /usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+ffffa7650000-ffffa76d6000 r-xp 00000000 00:18 108302810                  /usr/lib/aarch64-linux-gnu/libm.so.6
+ffffa76d6000-ffffa76e5000 ---p 00086000 00:18 108302810                  /usr/lib/aarch64-linux-gnu/libm.so.6
+ffffa76e5000-ffffa76e6000 r--p 00085000 00:18 108302810                  /usr/lib/aarch64-linux-gnu/libm.so.6
+ffffa76e6000-ffffa76e7000 rw-p 00086000 00:18 108302810                  /usr/lib/aarch64-linux-gnu/libm.so.6
+ffffa76f0000-ffffa78fa000 r-xp 00000000 00:18 133539072                  /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+ffffa78fa000-ffffa7909000 ---p 0020a000 00:18 133539072                  /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+ffffa7909000-ffffa7914000 r--p 00209000 00:18 133539072                  /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+ffffa7914000-ffffa7917000 rw-p 00214000 00:18 133539072                  /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30
+ffffa7917000-ffffa791a000 rw-p 00000000 00:00 0 
+ffffa7920000-ffffa7935000 r-xp 00000000 00:18 19214441                   /opt/ros/humble/lib/librcutils.so
+ffffa7935000-ffffa7944000 ---p 00015000 00:18 19214441                   /opt/ros/humble/lib/librcutils.so
+ffffa7944000-ffffa7945000 r--p 00014000 00:18 19214441                   /opt/ros/humble/lib/librcutils.so
+ffffa7945000-ffffa7946000 rw-p 00015000 00:18 19214441                   /opt/ros/humble/lib/librcutils.so
+ffffa7950000-ffffa7958000 r-xp 00000000 00:18 20699807                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so
+ffffa7958000-ffffa7968000 ---p 00008000 00:18 20699807                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so
+ffffa7968000-ffffa7969000 r--p 00008000 00:18 20699807                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so
+ffffa7969000-ffffa796a000 rw-p 00009000 00:18 20699807                   /opt/ros/humble/lib/libstd_msgs__rosidl_typesupport_cpp.so
+ffffa7970000-ffffa7978000 r-xp 00000000 00:18 20603562                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_cpp.so
+ffffa7978000-ffffa7988000 ---p 00008000 00:18 20603562                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_cpp.so
+ffffa7988000-ffffa7989000 r--p 00008000 00:18 20603562                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_cpp.so
+ffffa7989000-ffffa798a000 rw-p 00009000 00:18 20603562                   /opt/ros/humble/lib/libsensor_msgs__rosidl_typesupport_cpp.so
+ffffa7990000-ffffa7998000 r-xp 00000000 00:18 19214448                   /opt/ros/humble/lib/librmw.so
+ffffa7998000-ffffa79a7000 ---p 00008000 00:18 19214448                   /opt/ros/humble/lib/librmw.so
+ffffa79a7000-ffffa79a8000 r--p 00007000 00:18 19214448                   /opt/ros/humble/lib/librmw.so
+ffffa79a8000-ffffa79a9000 rw-p 00008000 00:18 19214448                   /opt/ros/humble/lib/librmw.so
+ffffa79b0000-ffffa79b2000 r-xp 00000000 00:18 20763769                   /opt/ros/humble/lib/libtracetools.so
+ffffa79b2000-ffffa79c1000 ---p 00002000 00:18 20763769                   /opt/ros/humble/lib/libtracetools.so
+ffffa79c1000-ffffa79c2000 r--p 00001000 00:18 20763769                   /opt/ros/humble/lib/libtracetools.so
+ffffa79c2000-ffffa79c3000 rw-p 00002000 00:18 20763769                   /opt/ros/humble/lib/libtracetools.so
+ffffa79d0000-ffffa79d2000 r-xp 00000000 00:18 20603635                   /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so
+ffffa79d2000-ffffa79e1000 ---p 00002000 00:18 20603635                   /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so
+ffffa79e1000-ffffa79e2000 r--p 00001000 00:18 20603635                   /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so
+ffffa79e2000-ffffa79e3000 rw-p 00002000 00:18 20603635                   /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so
+ffffa79f0000-ffffa7a27000 r-xp 00000000 00:18 19287148                   /opt/ros/humble/lib/librcl.so
+ffffa7a27000-ffffa7a36000 ---p 00037000 00:18 19287148                   /opt/ros/humble/lib/librcl.so
+ffffa7a36000-ffffa7a37000 r--p 00036000 00:18 19287148                   /opt/ros/humble/lib/librcl.so
+ffffa7a37000-ffffa7a39000 rw-p 00037000 00:18 19287148                   /opt/ros/humble/lib/librcl.so
+ffffa7a40000-ffffa7a46000 r-xp 00000000 00:18 19631869                   /opt/ros/humble/lib/liblibstatistics_collector.so
+ffffa7a46000-ffffa7a55000 ---p 00006000 00:18 19631869                   /opt/ros/humble/lib/liblibstatistics_collector.so
+ffffa7a55000-ffffa7a56000 r--p 00005000 00:18 19631869                   /opt/ros/humble/lib/liblibstatistics_collector.so
+ffffa7a56000-ffffa7a57000 rw-p 00006000 00:18 19631869                   /opt/ros/humble/lib/liblibstatistics_collector.so
+ffffa7a60000-ffffa7a65000 r-xp 00000000 00:18 19055977                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so
+ffffa7a65000-ffffa7a74000 ---p 00005000 00:18 19055977                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so
+ffffa7a74000-ffffa7a75000 r--p 00004000 00:18 19055977                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so
+ffffa7a75000-ffffa7a76000 rw-p 00005000 00:18 19055977                   /opt/ros/humble/lib/libnav_msgs__rosidl_typesupport_cpp.so
+ffffa7a80000-ffffa7aac000 r-xp 00000000 00:2a 36540                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_cpp.so
+ffffa7aac000-ffffa7abb000 ---p 0002c000 00:2a 36540                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_cpp.so
+ffffa7abb000-ffffa7ac0000 r--p 0002b000 00:2a 36540                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_cpp.so
+ffffa7ac0000-ffffa7ac2000 rw-p 00030000 00:2a 36540                      /home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64/lib/libaimdk_msgs__rosidl_typesupport_cpp.so
+ffffa7ac2000-ffffa7ac3000 rw-p 00000000 00:00 0 
+ffffa7acd000-ffffa7ad0000 rw-p 00000000 00:00 0 
+ffffa7ad0000-ffffa7d3c000 r-xp 00000000 00:18 20481152                   /opt/ros/humble/lib/librclcpp.so
+ffffa7d3c000-ffffa7d4b000 ---p 0026c000 00:18 20481152                   /opt/ros/humble/lib/librclcpp.so
+ffffa7d4b000-ffffa7d55000 r--p 0026b000 00:18 20481152                   /opt/ros/humble/lib/librclcpp.so
+ffffa7d55000-ffffa7d59000 rw-p 00275000 00:18 20481152                   /opt/ros/humble/lib/librclcpp.so
+ffffa7d5b000-ffffa7d60000 rw-p 00000000 00:00 0 
+ffffa7d60000-ffffa7d95000 r-xp 00000000 00:18 137403669                  /usr/lib/aarch64-linux-gnu/libyaml-cpp.so.0.7.0
+ffffa7d95000-ffffa7da5000 ---p 00035000 00:18 137403669                  /usr/lib/aarch64-linux-gnu/libyaml-cpp.so.0.7.0
+ffffa7da5000-ffffa7da6000 r--p 00035000 00:18 137403669                  /usr/lib/aarch64-linux-gnu/libyaml-cpp.so.0.7.0
+ffffa7da6000-ffffa7da7000 rw-p 00036000 00:18 137403669                  /usr/lib/aarch64-linux-gnu/libyaml-cpp.so.0.7.0
+ffffa7da7000-ffffa7dac000 rw-p 00000000 00:00 0 
+ffffa7db0000-ffffa7db1000 r-xp 00000000 00:18 20481265                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_c.so
+ffffa7db1000-ffffa7dc0000 ---p 00001000 00:18 20481265                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_c.so
+ffffa7dc0000-ffffa7dc1000 r--p 00000000 00:18 20481265                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_c.so
+ffffa7dc1000-ffffa7dc2000 rw-p 00001000 00:18 20481265                   /opt/ros/humble/lib/librosidl_typesupport_fastrtps_c.so
+ffffa7dc2000-ffffa7dcf000 rw-s 00000000 00:1b 52                         /dev/shm/fastrtps_port7411
+ffffa7dd0000-ffffa7e6f000 r--p 00000000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa7e6f000-ffffa7e70000 ---p 0009f000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa7e70000-ffffa8bf8000 r-xp 000a0000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8bf8000-ffffa8c00000 ---p 00e28000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8c00000-ffffa8f5a000 r--p 00e30000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8f5a000-ffffa8f68000 ---p 0118a000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8f68000-ffffa8fa0000 r--p 01198000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8fa0000-ffffa8fa3000 rw-p 011d0000 00:2a 526916                     /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/third_party/onnxruntime/lib/libonnxruntime.so.1.23.2
+ffffa8fa3000-ffffa8fac000 rw-p 00000000 00:00 0 
+ffffa8fac000-ffffa8fd7000 r-xp 00000000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffffa8fd7000-ffffa8fe3000 rw-p 00000000 00:00 0 
+ffffa8fe3000-ffffa8fe5000 r--p 00000000 00:00 0                          [vvar]
+ffffa8fe5000-ffffa8fe6000 r-xp 00000000 00:00 0                          [vdso]
+ffffa8fe6000-ffffa8fe8000 r--p 0002a000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffffa8fe8000-ffffa8fea000 rw-p 0002c000 00:18 63917557                   /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffffe4c16000-ffffe4c37000 rw-p 00000000 00:00 0                          [stack]

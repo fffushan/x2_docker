@@ -1,0 +1,13 @@
+$ /tmp/g3b-final-source-runner-tests orchestration/g1a-baseline/canonical-command-stream.csv
+hold cadence: PASS control_steps=25 manager_ticks=2
+tracking acknowledgement: PASS reference_step=1.0
+blocking warm: PASS warm_ms=0 owner_fresh=12 successor_runs=1
+VAE runner identity: PASS frame=1 token=1
+VAE runner non-blocking Produce: PASS elapsed_ms=0 owner=owner
+runner tests: PASS
+byte identity: PASS (27087 bytes)
+$ /tmp/g3b-final-command-path-tests --trace /tmp/g3b-command-path.csv; cmp -s ...
+command path tests: PASS
+canonical trace: /tmp/g3b-command-path.csv
+6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9  /tmp/g3b-command-path.csv
+6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9  orchestration/g1a-baseline/canonical-command-stream.csv

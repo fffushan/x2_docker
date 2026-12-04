@@ -1,0 +1,35 @@
+=== parent falsifiability checks for the G1a fixes (2026-10-09 +08) ===
+harness build:  g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -I $INC -I /usr/include/eigen3 \
+                  tests/command_path_tests.cc <10 sources> -lyaml-cpp -pthread
+differential:   g++ -std=c++17 -O1 -I $INC orchestration/g1a-verification/old_inline_vs_extracted.cc \
+                  src/command_composition.cc -o /tmp/rc_diff
+
+--- baseline: delivered source ---
+  [delivered] compile_ok  run_rc=0  FAIL_lines=0  command path tests: PASS
+  [delivered differential] differential old-inline vs extracted: 3000 cases, 0 mismatches
+
+--- revert 1: kCommandDispatchGroupOrder arm/head/leg/waist -> head/arm/leg/waist ---
+  [rev1_grouporder] compile_ok  run_rc=1  FAIL_lines=7  command path tests: 7 failure(s)
+  [rev1_grouporder differential] differential old-inline vs extracted: 3000 cases, 3000 mismatches
+
+--- revert 2: velocity 0.0 -> 1.0 (and effort 0.0 -> 1.0) ---
+  [rev2_velocity_effort] compile_ok  run_rc=1  FAIL_lines=2  command path tests: 2 failure(s)
+  [rev2_velocity_effort differential] differential old-inline vs extracted: 3000 cases, 2966 mismatches
+
+--- revert 3: omitted-joint fallback removed (!owned) continue ---
+  [rev3_fallback] compile_ok  run_rc=1  FAIL_lines=2  command path tests: 2 failure(s)
+  [rev3_fallback differential] differential old-inline vs extracted: 3000 cases, 1734 mismatches
+
+--- revert 4: trace precision max_digits10 -> 6 ---
+  [rev4_trace_precision] compile_ok  run_rc=1  FAIL_lines=1  command path tests: 1 failure(s)
+  [rev4_trace_precision differential] differential old-inline vs extracted: 3000 cases, 0 mismatches
+
+--- restored: delivered source must pass again ---
+  [restored] compile_ok  run_rc=0  FAIL_lines=0  command path tests: PASS
+  [restored differential] differential old-inline vs extracted: 3000 cases, 0 mismatches
+
+restore check, command_composition.cc identical to delivered: yes
+restore check, canonical_command_trace.cc identical to delivered: yes
+restore check, trace sha256: 6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9
+baseline          sha256: 6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9
+trace matches baseline: yes

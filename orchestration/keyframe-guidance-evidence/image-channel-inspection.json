@@ -1,0 +1,32 @@
+[
+  {
+    "image": "sha256:280be17ecc2823550709acc06632dbd02ed2949fdbd58b575317c35daf4081f4",
+    "files": {
+      "x2_d5_snapshot.bin": {
+        "exists": true,
+        "size": 1968,
+        "error": ""
+      },
+      "x2_hook_state": {
+        "exists": true,
+        "size": 195,
+        "error": ""
+      }
+    }
+  },
+  {
+    "image": "sha256:66119957e9bc7c33598921b3292181a5aa35c7b8c52dd30b49ffa3358237b8a1",
+    "files": {
+      "x2_d5_snapshot.bin": {
+        "exists": false,
+        "size": null,
+        "error": "Error response from daemon: Could not find the file /tmp/x2_d5_snapshot.bin in container 527cb8e153fd719f19aca95a9652c867ff75093b82b927dbc32ecc53c91a5304"
+      },
+      "x2_hook_state": {
+        "exists": false,
+        "size": null,
+        "error": "Error response from daemon: Could not find the file /tmp/x2_hook_state in container 527cb8e153fd719f19aca95a9652c867ff75093b82b927dbc32ecc53c91a5304"
+      }
+    }
+  }
+]

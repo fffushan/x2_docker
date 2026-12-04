@@ -1,0 +1,35 @@
+# G2 falsifiable revert checks
+
+Date: 2026-10-10 (+08). Worktree: runner-seam-20261009T160517+0800.
+
+Every check below was run against the current offline test source, with the named production
+change reverted temporarily. The production files were restored before the final passing run.
+
+## Manager release listener
+
+1. `revert-nonreference-owner-only-initial` removed the owner-side `NotifyOwnershipEvaluation`
+   call but left the successor-side call. Result: **0 failures**. This exposed an incomplete
+   revert, because the initial-owner path still notified through the successor branch. It was not
+   accepted as proof.
+2. `revert-nonreference-evaluation-listener` removed both owner and initial-successor evaluation
+   notifications. Result: **2 failures** in `policy_manager_tests.cc`:
+   `ownership_events == reference_family ? 1 : 2` and `release_without_candidate == 1`.
+   This proves both the non-reference ownership/evaluation event and its no-candidate branch.
+3. `revert-reference-family-accepted-step-flag` changed the manager event to always report
+   `unique_step_accepted=false`. Result: **3 failures** in `policy_manager_tests.cc`:
+   `release_writes == 1`, `listener.release_attempted()` and `listener.release_succeeded()`.
+   This proves the VAE/D5 branch remains gated by an accepted unique step.
+
+## VAE runner
+
+4. `revert-vae-acknowledge-reference-advance` removed `motion_->AcceptStep()` from accepted
+   acknowledgement. Result: **1 failure** in `runner_tests.cc`:
+   `runner_ptr->motion()->current_frame() == 1`.
+   This proves the reference clock advances only after the manager acceptance receipt.
+5. `revert-vae-blocking-produce` inserted a 300 ms sleep at the top of `VaeRunner::Produce`.
+   Result: **1 failure** in `runner_tests.cc`: `elapsed < 100`.
+   The slow-engine test still observed the current owner, but the timing assertion failed. The
+   implementation was restored to mailbox-based non-blocking production.
+
+The exact failing command output is preserved in the parent session transcript. The source test
+locations are stable in this worktree and the final commands are listed in the handoff.

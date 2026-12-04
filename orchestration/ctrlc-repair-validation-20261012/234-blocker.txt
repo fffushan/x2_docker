@@ -1,0 +1,26 @@
+TIME=2026-10-12 18:59:05 (+08)
+
+--- release identity and rollback ---
+8432b62a74f4f9ab0b5049a2fa06b41b9e5a5847b282f5d5bda037da554c51d1  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/bin/launch.sh
+5b13771c98321731093f9263220c4d266692ac53d4360c714ca0d9244a8c2b65  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+/home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/.binary-history/ctrlc-fix-20261012T185737+0800
+
+--- controller and recorder process check ---
+
+--- arm publisher metadata: rc=0 ---
+Publisher count: 1
+Node name: mc_ros2_node2896
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: PUBLISHER
+GID: 01.0f.6d.a9.50.0b.5d.a0.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+Node name: hal_ethercat_x22114
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.6d.a9.42.08.14.4a.00.00.00.00.00.00.1a.04.00.00.00.00.00.00.00.00
+Node name: soc0_drp_ros2_node1943
+Node namespace: /
+Topic type: aimdk_msgs/msg/JointCommandArray
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.6d.a9.97.07.d7.5d.00.00.00.00.00.00.3c.04.00.00.00.00.00.00.00.00

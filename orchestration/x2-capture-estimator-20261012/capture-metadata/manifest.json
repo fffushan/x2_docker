@@ -1,0 +1,51 @@
+{
+  "aimdk_prebuilt": "/home/agi/aimdk/src/aimdk_msgs/prebuilt_aarch64",
+  "aimdk_version": "aimdk v0.0.0-g14fe2e8",
+  "arch": "aarch64",
+  "bag_bytes": 109973003,
+  "bag_files": {
+    "bag/bag_0.db3": {
+      "bytes": 109965312,
+      "sha256": "14ca467132cb6a957b1d4dd73321207decb76a4b36d9c86ec11696729e4daa31"
+    },
+    "bag/metadata.yaml": {
+      "bytes": 7691,
+      "sha256": "d8f1c97b6ed8d1e4ea00f6c6e4875d5284274ccc3d3b47d5ca392e1fb67b5ec6"
+    }
+  },
+  "compressed": "no",
+  "firmware": "release-lx2501_3_t3d5-soc1-v1.1.4",
+  "host": "agi",
+  "label": "d5-estimator",
+  "marker_topic": "/x2_capture/event",
+  "phase": "finalized",
+  "rmw": "",
+  "ros_distro": "humble",
+  "schema": "x2_capture/1",
+  "started_at_utc": "2026-10-12T08:09:29Z",
+  "stopped_at_utc": "2026-10-12T08:10:46Z",
+  "topics": [
+    "/aima/hal/joint/leg/command",
+    "/aima/hal/joint/waist/command",
+    "/aima/hal/joint/arm/command",
+    "/aima/hal/joint/head/command",
+    "/aima/hal/joint/leg/state",
+    "/aima/hal/joint/waist/state",
+    "/aima/hal/joint/arm/state",
+    "/aima/hal/joint/head/state",
+    "/aima/hal/imu/torso/state",
+    "/aima/hal/imu/chest/state",
+    "/aima/mc/common/state",
+    "/aima/hal/sensor/uwb/pose",
+    "/x2_capture/event",
+    "/x2_capture/system_state",
+    "/aima/mc/leg_odometry",
+    "/aima/mc/locomotion/velocity",
+    "/aima/hal/pmu/state",
+    "/uwb_fusion/pose",
+    "/pnc/estimate_pose_vel",
+    "/x2_root_state/odometry",
+    "/x2_root_state/diagnostics"
+  ],
+  "updated_at_utc": "2026-10-12T08:09:29Z"
+}

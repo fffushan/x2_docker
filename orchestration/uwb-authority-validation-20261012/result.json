@@ -1,0 +1,19 @@
+{
+  "imu_rows": 51477,
+  "accepted_uwb": 102,
+  "high_nis_updates_applied": 19,
+  "max_anchor_error_m": 8.881784197001252e-16,
+  "minimum_update_covariance_eigenvalue": 1.224644286841267e-06,
+  "escapes": 0,
+  "final_state": [
+    2.751834425121009,
+    4.184493414349188,
+    0.013689797323820321,
+    0.01590152668712588,
+    1.7106710450466816e-05,
+    0.0002239181776825755,
+    0.6993537328047282
+  ],
+  "final_frame_sigma_deg": 1.1535173725570642,
+  "scope": "offline implementation only; no physical accuracy claim"
+}

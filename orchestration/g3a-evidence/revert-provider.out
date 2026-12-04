@@ -1,0 +1,2 @@
+FAIL: unavailable TensorRT provider fails closed instead of falling back to CPU
+FAIL: unavailable TensorRT error is explicit

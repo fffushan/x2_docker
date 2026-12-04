@@ -1,0 +1,4 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:410: backend_ptr->history_rows == 0
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:411: backend_ptr->absent_rows == 8
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:414: backend_ptr->absent_rows == 8
+diffusion runner tests: 3 failure(s)

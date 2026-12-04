@@ -1,0 +1,11 @@
+sha256sum orchestration/g1a-baseline/canonical-command-stream.csv
+6766acf674c59ad0ef5009209873b554d3aa5e2f2f34b4ebec725f47cfe43ac9  orchestration/g1a-baseline/canonical-command-stream.csv
+
+grep -c 'now_ms / 1000LL' x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc
+4
+
+git diff --cached --name-only
+(no output; no staged files)
+
+compile_commands.json for diffusion_runner_tests.cc and diffusion_integration_tests.cc contains:
+-Wall -Wextra -Wpedantic -std=c++17

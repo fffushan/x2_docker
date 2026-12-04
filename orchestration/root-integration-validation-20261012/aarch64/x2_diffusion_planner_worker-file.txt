@@ -1,0 +1,1 @@
+/workspace/build/x2_rl_deploy_controller/x2_diffusion_planner_worker: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=2057e61441be0f0641a7be97ae37e51e2502e86c, for GNU/Linux 3.7.0, not stripped

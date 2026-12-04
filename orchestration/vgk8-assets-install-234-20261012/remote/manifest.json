@@ -1,0 +1,257 @@
+[
+  {
+    "path": "vgk-8t-8192-cov-nc/shared/decoder.onnx",
+    "sha256": "9f71a8b2a1f4df3a57d064f4b268de8ecacca9aedfbd526c41194f778fa4d485",
+    "size": 11640813
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/shared/encoder.onnx",
+    "sha256": "cee0ff95aabb67ad4b72e1783712afc3b74a9b49f367dd1b16bb72dfb7915551",
+    "size": 11126243
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk000/contract.json",
+    "sha256": "64705d07c5c1fcdad1e93ea1aa02894f1e74edb5da64ab162128d5e485640635",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk000/motion.json",
+    "sha256": "2c03d9f9307906f9dbd2b14690febc973af437f00db8ee59115f10ff75230c3f",
+    "size": 810294
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk000/parity.json",
+    "sha256": "6ab236ef03f84a4b6b00aea419f6722d6f80063d83bd75a24d5eeb1b1b5d12f5",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk001/contract.json",
+    "sha256": "488a800871e889390a21a675396a479cff0793bcc904f68468bcac9312502321",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk001/motion.json",
+    "sha256": "ba17fbc4786d16c6aad8c0b8d391a59fbe5f8315fb5b75d55293443a4acc7eb8",
+    "size": 604465
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk001/parity.json",
+    "sha256": "104f9935adcd8aae5567b29efeb7de247fbd991d56e7b70d2ef22d9515f615ec",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk002/contract.json",
+    "sha256": "0f7567db5c56dcddeae80d76c8af0435b4102bebcf3d861052500bafebb91b93",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk002/motion.json",
+    "sha256": "7ca3d42fa048e69d5127ae75da9dbbb6e70dd0b9bea204f18b5784fd0c8068b1",
+    "size": 567147
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk002/parity.json",
+    "sha256": "23ab08fd8b2df534af06f0461e91c97de617fda4cfadd05fde79bd8fee77ed0b",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk003/contract.json",
+    "sha256": "e9e9f8a3b6a55463ae85c745950b9e1d9e4e406fd0b410959b3c232877930fe1",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk003/motion.json",
+    "sha256": "74bf1b0dd3cdb91287d5a12b14c0af3ec619489fee87570770f42f380d066428",
+    "size": 678548
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk003/parity.json",
+    "sha256": "13c7ea9373fdb4a586c752e17d3566f04f17053ba1a8fac1a8a1cbf43d8c61f0",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk004/contract.json",
+    "sha256": "71bc4e7aacde8464e52d67247c98651bce7741bba0049593f578c596fe3b6a43",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk004/motion.json",
+    "sha256": "6cb6a830712f2140b6b3f04676d445642630c9540b8ba95951c6610815ed79f5",
+    "size": 627372
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk004/parity.json",
+    "sha256": "e62910f133b7dcbba5f96e5d427894f60350cb9b5088c9273c967182f089ffba",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk005/contract.json",
+    "sha256": "54dcea27182a79529c1aaa809408cd39207cd7ae7b57520110978d0cf219b886",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk005/motion.json",
+    "sha256": "5b4fda6b4abe845dc75652665c89965457f11f2231c81ddc4b8317ae8431beff",
+    "size": 643001
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk005/parity.json",
+    "sha256": "6ab633eda4506acfab42c8b18abcb31cdabbd2366e57420ba122271e543109d1",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk006/contract.json",
+    "sha256": "14cb3ddd9bdfea1f2b8096fce7713bde2decfd8db94a94c4057f787030f9a451",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk006/motion.json",
+    "sha256": "bf0dab9bb181701a847ab4fcbee7bdee0daedbe2ea5179099280d81c7c5ee24e",
+    "size": 588928
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk006/parity.json",
+    "sha256": "8919b07cd581ac2e97c329e58795d4c35c53aedfcf65b2ca5d2b282e10f7b046",
+    "size": 7060
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk007/contract.json",
+    "sha256": "dad02349141f3a47804b5c0b4c7e70405edd3bc7a9414bb5633228b974c0a1ac",
+    "size": 22279
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk007/motion.json",
+    "sha256": "2d715dd42e0a76830e0d9bfcaf515ebacb9cce4b8c6837d1ad854b37b6aa3736",
+    "size": 552486
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc/vgk007/parity.json",
+    "sha256": "cf49ecb0fd042e220b677874c6433b9ea9bf92cfc1d2bf35e863c17d5391b33e",
+    "size": 7060
+  },
+  {
+    "path": "vgk8-baseline/decoder.onnx",
+    "sha256": "2b68e1fe62a6f539c90b0799f07ec956bc1ffeee3039d125c31b97e5a7a992cc",
+    "size": 11641504
+  },
+  {
+    "path": "vgk8-baseline/denoiser.onnx",
+    "sha256": "0d3e6348bcbcb656427a36210f1fa74cba1140e985688a8d6dcee1d503b401d9",
+    "size": 80687859
+  },
+  {
+    "path": "vgk8-baseline/descriptor.json",
+    "sha256": "70c84d7d9cb77c5c9e6cfcb503b689fba09c2a2d9132b12c77b5f79e05b50ec8",
+    "size": 30919
+  },
+  {
+    "path": "vgk8-baseline/encoder.onnx",
+    "sha256": "ab0fcff63a9adeee03ba6123a95c8c53efddf764fbc62a6bbf32d7dce4e22894",
+    "size": 11126253
+  },
+  {
+    "path": "vgk8-baseline/motion.json",
+    "sha256": "ba17fbc4786d16c6aad8c0b8d391a59fbe5f8315fb5b75d55293443a4acc7eb8",
+    "size": 604465
+  },
+  {
+    "path": "vgk8-baseline/references/vgk000.json",
+    "sha256": "77c4ef4b3d9ff506448be313f4237ac293f89d202d1b755161cde5b67148251f",
+    "size": 1312479
+  },
+  {
+    "path": "vgk8-baseline/references/vgk001.json",
+    "sha256": "2499510157034771ea6da014b4a4c1219908032e90bff35fd6aa63585af6f6f5",
+    "size": 989942
+  },
+  {
+    "path": "vgk8-baseline/references/vgk002.json",
+    "sha256": "45cb87cc9b1d4373c6a8334fa2aa7f27fac6fe344227d1f02fc5a4a5140ab5d4",
+    "size": 927537
+  },
+  {
+    "path": "vgk8-baseline/references/vgk003.json",
+    "sha256": "354018805d75db31a27cfc06c3675a01bfe2616c9fcfe3c0260dd923f0689ed9",
+    "size": 1105885
+  },
+  {
+    "path": "vgk8-baseline/references/vgk004.json",
+    "sha256": "54b7a0bd5d700432cec2513c5214d30e594df027e4fce84ecc6b4a33e3f742d9",
+    "size": 1025088
+  },
+  {
+    "path": "vgk8-baseline/references/vgk005.json",
+    "sha256": "d35cce709011c0233bd6cc3826a9b1e320cb716026187181d6e2a403040a9e78",
+    "size": 1052164
+  },
+  {
+    "path": "vgk8-baseline/references/vgk006.json",
+    "sha256": "08fc653527a03441ff852185c5f865a556896760a95ef85ae94d45b235bdb64d",
+    "size": 967047
+  },
+  {
+    "path": "vgk8-baseline/references/vgk007.json",
+    "sha256": "1233872b86e13e6c97ce9c40db7032198c64d46c0eeca3ba67424d90f61946b5",
+    "size": 911661
+  },
+  {
+    "path": "vgk8-baseline/stats.json",
+    "sha256": "18dec3fad79a29112d5c2b29a8afb9022184fed534768514a34190ba482b8768",
+    "size": 6751
+  },
+  {
+    "path": "vgk8-baseline/vae_contract.json",
+    "sha256": "488a800871e889390a21a675396a479cff0793bcc904f68468bcac9312502321",
+    "size": 22279
+  },
+  {
+    "path": "vgk8-baseline/vae_descriptor.json",
+    "sha256": "1c7cdb6daff948b7181f9c991feea89943eced6a65cf09862c68f802c070a326",
+    "size": 7196
+  },
+  {
+    "path": "vgk8-dropout20/decoder.onnx",
+    "sha256": "d6c7fc32c3ac90a887b4ee147944042b415de7ad4a4849160e13015716167665",
+    "size": 11641504
+  },
+  {
+    "path": "vgk8-dropout20/denoiser.onnx",
+    "sha256": "266429a7c6d5fe9a7f44eac571ec7a184cce1751ff0b78afaffe0ba2b0d8e123",
+    "size": 80687859
+  },
+  {
+    "path": "vgk8-dropout20/descriptor.json",
+    "sha256": "fda03f6ecf42911bc5256e411fb6522b16cd8e1ea9f737df8a468690346c2008",
+    "size": 29735
+  },
+  {
+    "path": "vgk8-dropout20/encoder.onnx",
+    "sha256": "ab0fcff63a9adeee03ba6123a95c8c53efddf764fbc62a6bbf32d7dce4e22894",
+    "size": 11126253
+  },
+  {
+    "path": "vgk8-dropout20/motion.json",
+    "sha256": "ba17fbc4786d16c6aad8c0b8d391a59fbe5f8315fb5b75d55293443a4acc7eb8",
+    "size": 604465
+  },
+  {
+    "path": "vgk8-dropout20/stats.json",
+    "sha256": "18dec3fad79a29112d5c2b29a8afb9022184fed534768514a34190ba482b8768",
+    "size": 6751
+  },
+  {
+    "path": "vgk8-dropout20/vae_contract.json",
+    "sha256": "488a800871e889390a21a675396a479cff0793bcc904f68468bcac9312502321",
+    "size": 22279
+  },
+  {
+    "path": "vgk8-dropout20/vae_descriptor.json",
+    "sha256": "1c7cdb6daff948b7181f9c991feea89943eced6a65cf09862c68f802c070a326",
+    "size": 7196
+  },
+  {
+    "path": "vgk-8t-8192-cov-nc.yaml",
+    "sha256": "e4f2c1971d25ecb7505fc7d2fc2bcfd9ab67255b2eae94cbf09d2ab625a0944c",
+    "size": 6305
+  }
+]

@@ -1,0 +1,28 @@
+# X2 native capture — optional topics, recorded with `x2_capture.sh start --with-optional`.
+#
+# The D5 estimator output (`/x2_root_state/odometry`, `/x2_root_state/diagnostics`) is NOT here:
+# it is recorded by default from `topics.txt`, because a policy examination needs the measured
+# root state the controller actually consumed.
+#
+# Format: <topic> <type> <expected_rate_hz|->
+#
+# These topics are useful for system identification (leg odometry, commanded
+# locomotion velocity, power state) but are not required for the native command
+# profile. Some of them are silent while the robot sits in Ready, which is not an
+# error: `check` only warns about optional topics.
+/aima/mc/leg_odometry               nav_msgs/msg/Odometry              -
+/aima/mc/locomotion/velocity        aimdk_msgs/msg/McLocomotionVelocity -
+/aima/hal/pmu/state                 aimdk_msgs/msg/PmuState            -
+
+# Second UWB pose.  Measured on agi@172.21.204.132, 2026-10-11: it is a
+# zero-order hold of the SAME 1 Hz measurement, republished at about 122 Hz
+# (3032 messages but only 26 distinct values in 25 s, each held for about 990 ms).
+# Orientation is identity, `twist` is all zero, and `position.z` is yaw in degrees
+# like the HAL pose.  It IS denoised: 17.6 / 28.2 mm jitter against 51.7 / 50.6 mm,
+# and 360 mm of path against 1863 mm over the same window.  Record it beside the
+# HAL pose whenever motion is available, so its lag can be measured.
+/uwb_fusion/pose                    nav_msgs/msg/Odometry              122
+
+# Planner-side velocity estimate, if the vendor planning stack runs.  Silent
+# while the stack is idle.
+/pnc/estimate_pose_vel              geometry_msgs/msg/Twist            -

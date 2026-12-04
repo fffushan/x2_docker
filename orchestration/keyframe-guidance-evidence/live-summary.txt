@@ -1,0 +1,6 @@
+STOP_REASON=guided_endpoint_standing
+RELEASED=1
+ELAPSED_S=21
+D5_WINDOW_SEEN=yes
+SIM_PID=89 CTRL_PID=262 XVFB_PID=79 KEYS_PID=705
+D5_OWNERSHIP_PROOF=post-run evidence CSV active_policy_identity column (during-run detection is not used)

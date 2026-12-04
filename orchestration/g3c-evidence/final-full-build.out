@@ -1,0 +1,122 @@
+Consolidate compiler generated dependencies of target x2_record_run
+Consolidate compiler generated dependencies of target x2_diffusion_planner_worker
+Consolidate compiler generated dependencies of target x2_policy_manager_tests
+[  2%] Built target x2_diffusion_planner_worker
+[  4%] Built target x2_policy_manager_tests
+[  4%] Building CXX object CMakeFiles/x2_record_run.dir/src/record_controller_run.cc.o
+Consolidate compiler generated dependencies of target x2_safety_time_tests
+Consolidate compiler generated dependencies of target x2_rl_deploy_controller
+[  5%] Built target x2_safety_time_tests
+Consolidate compiler generated dependencies of target x2_hardware_logic_tests
+[ 12%] Built target x2_hardware_logic_tests
+[ 13%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/main.cc.o
+Consolidate compiler generated dependencies of target x2_command_path_tests
+[ 18%] Built target x2_command_path_tests
+Consolidate compiler generated dependencies of target x2_runner_tests
+Consolidate compiler generated dependencies of target x2_diffusion_runner_tests
+[ 24%] Built target x2_runner_tests
+[ 27%] Built target x2_diffusion_runner_tests
+Consolidate compiler generated dependencies of target x2_inference_trace_tests
+[ 28%] Built target x2_inference_trace_tests
+Consolidate compiler generated dependencies of target x2_loader_contract_tests
+Consolidate compiler generated dependencies of target x2_parity_harness
+[ 35%] Built target x2_loader_contract_tests
+[ 42%] Built target x2_parity_harness
+Consolidate compiler generated dependencies of target x2_vae_core_tests
+Consolidate compiler generated dependencies of target x2_vae_runtime_tests
+[ 45%] Built target x2_vae_core_tests
+[ 48%] Built target x2_vae_runtime_tests
+Consolidate compiler generated dependencies of target x2_vae_loader_gate
+Consolidate compiler generated dependencies of target x2_vae_packaged_preflight
+[ 54%] Built target x2_vae_loader_gate
+[ 61%] Built target x2_vae_packaged_preflight
+Consolidate compiler generated dependencies of target x2_ort_provider_config_tests
+Consolidate compiler generated dependencies of target x2_ort_session_options_tests
+[ 62%] Built target x2_ort_provider_config_tests
+[ 63%] Built target x2_ort_session_options_tests
+Consolidate compiler generated dependencies of target x2_diffusion_numerics_tests
+Consolidate compiler generated dependencies of target x2_diffusion_numeric_harness
+[ 64%] Built target x2_diffusion_numerics_tests
+[ 66%] Built target x2_diffusion_numeric_harness
+Consolidate compiler generated dependencies of target x2_diffusion_planner_fixture
+Consolidate compiler generated dependencies of target x2_diffusion_runtime_tests
+[ 68%] Built target x2_diffusion_planner_fixture
+[ 69%] Built target x2_diffusion_runtime_tests
+Consolidate compiler generated dependencies of target x2_diffusion_sim_provider_tests
+Consolidate compiler generated dependencies of target x2_diffusion_bundle_tests
+[ 70%] Built target x2_diffusion_sim_provider_tests
+[ 74%] Built target x2_diffusion_bundle_tests
+Consolidate compiler generated dependencies of target x2_diffusion_preload_measurement
+[ 78%] Built target x2_diffusion_preload_measurement
+[ 78%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/controller_cli.cc.o
+Consolidate compiler generated dependencies of target x2_diffusion_integration_tests
+[ 87%] Built target x2_diffusion_integration_tests
+[ 87%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/json_util.cc.o
+[ 88%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/runtime_policy_logic.cc.o
+[ 88%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/hardware_config.cc.o
+[ 89%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/policy_catalog.cc.o
+/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_catalog.cc: In lambda function:
+/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/policy_catalog.cc:423:66: warning: unused parameter ‘key’ [-Wunused-parameter]
+  423 |     auto resolve_file = [&](const YAML::Node &entry, const char *key, const std::string &where, std::string *out) {
+      |                                                      ~~~~~~~~~~~~^~~
+[ 89%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/policy_loader.cc.o
+[ 89%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/ort_value_guard.cc.o
+[ 90%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/policy_adapter.cc.o
+[ 90%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/observation_plan.cc.o
+[ 90%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/velocity_adapter.cc.o
+[ 91%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/tracking_adapter.cc.o
+[ 91%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/vendor_tracking_adapter.cc.o
+[ 92%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/inference_trace.cc.o
+[ 92%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/safety_supervisor.cc.o
+[ 92%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/joint_command_pipeline.cc.o
+[ 93%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/evidence_log.cc.o
+[ 93%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/hardware_runtime.cc.o
+[ 93%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/x2_kinematics.cc.o
+[ 94%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/native_profile.cc.o
+[ 94%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/anchor_contract.cc.o
+[ 95%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/vae_tracking_adapter.cc.o
+[ 95%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_numerics.cc.o
+In file included from /opt/ros/humble/include/rclcpp/rclcpp/logging.hpp:24,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/client.hpp:40,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:24,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/any_executable.hpp:20,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/memory_strategy.hpp:25,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/memory_strategies.hpp:18,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executor_options.hpp:20,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executor.hpp:37,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executors/multi_threaded_executor.hpp:25,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executors.hpp:21,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/rclcpp.hpp:155,
+                 from /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/include/x2_rl_deploy_controller/hardware_runtime.h:9,
+                 from /work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc:1:
+/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc: In member function ‘void HardwareRuntime::ConstructRuntime()’:
+/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc:504:37: warning: format ‘%s’ expects argument of type ‘char*’, but argument 6 has type ‘std::__cxx11::basic_string<char>’ [-Wformat=]
+  504 |     RCLCPP_INFO(this->get_logger(), "[recovery] auto-armed: handover at frame %.0f%s%s blend %.2f s",
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  505 |                 recovery_end_frame_,
+  506 |                 recovery_early_frame_ != recovery_end_frame_ ? " (early " + std::to_string(recovery_early_frame_) + ")" : "",
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                              |
+      |                                                              std::__cxx11::basic_string<char>
+/work/worktrees/x2_docker/runner-seam-20261009T160517+0800/x2_controller/x2_rl_deploy_controller/src/hardware_runtime.cc:504:84: note: format string is defined here
+  504 |     RCLCPP_INFO(this->get_logger(), "[recovery] auto-armed: handover at frame %.0f%s%s blend %.2f s",
+      |                                                                                   ~^
+      |                                                                                    |
+      |                                                                                    char*
+[ 95%] Linking CXX executable x2_record_run
+[ 95%] Built target x2_record_run
+[ 95%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/ort_session_options.cc.o
+[ 96%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_bundle.cc.o
+[ 96%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_sim_provider.cc.o
+[ 96%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_runtime.cc.o
+[ 97%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_controller_lane.cc.o
+[ 97%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/command_composition.cc.o
+[ 97%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/canonical_command_trace.cc.o
+[ 98%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/source_runners.cc.o
+[ 98%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/vae_runner.cc.o
+[ 99%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_runner.cc.o
+[ 99%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/diffusion_lane_backend.cc.o
+[ 99%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/sim_harness_release_listener.cc.o
+[100%] Building CXX object CMakeFiles/x2_rl_deploy_controller.dir/src/ort_policy_engine.cc.o
+[100%] Linking CXX executable x2_rl_deploy_controller
+[100%] Built target x2_rl_deploy_controller

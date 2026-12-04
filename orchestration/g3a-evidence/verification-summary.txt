@@ -1,0 +1,6 @@
+ort-session-options: ORT session-options factory tests: all passed
+ort-provider-config: ORT provider config tests: all passed
+diffusion-numerics: PASS diffusion_numerics_tests failures=0 skipped=7
+diffusion-runtime: diffusion runtime tests: all passed
+diffusion-integration: diffusion integration tests: all passed (0 failures)
+preload-measurement: SUMMARY,encoder_session_create,17.9485/18.28/18.4989,118376/118376/118376,155224/155224/155228,36848/36848/36852;SUMMARY,decoder_session_create,6.82773/6.84129/10.5898,155224/155224/155228,163480/163484/171676,8256/8256/16452;SUMMARY,planner_start,222.184/225.019/225.295,163612/163616/171808,242528/242532/250724,78916/78916/78916;

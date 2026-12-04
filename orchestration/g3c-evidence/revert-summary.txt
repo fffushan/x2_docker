@@ -1,0 +1,21 @@
+G3c falsification summary (2026-10-10 +08)
+
+revert-production-backend-null
+  Temporary change: MakeDiffusionRunnerBackend returned nullptr.
+  Command: x2_diffusion_integration_tests <real bundle> <worker> <oracle fixture>
+  Result: exit 1; 6 counted failures in the final line.
+  Raw output: revert-production-backend-null.out
+
+revert-produce-blocking-bounded
+  Temporary change: DiffusionRunner::Produce retained the runner mutex in a busy wait after
+  posting a request. The test main was narrowed temporarily to the bounded guard, so the
+  earlier lifecycle cases did not enter the intentionally reverted path first.
+  Command: x2_diffusion_runner_tests
+  Result: exit 1; one counted failure: Produce exceeded the 100 ms bound (bounded guard timed out).
+  The test did not time out. Raw output: revert-produce-blocking-bounded.out
+
+revert-produce-blocking-unbounded-insufficient
+  An initial attempt used the reverted Produce with the full test main. The earlier lifecycle
+  case exercised the reverted path before the bounded guard. The command reached the external
+  60-second tool limit with zero failure lines and no output. It is not counted as
+  falsification evidence. Raw output: revert-produce-blocking-unbounded-insufficient.out

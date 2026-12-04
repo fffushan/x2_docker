@@ -1,0 +1,6 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:771: runner == baseline
+FAIL x2_controller/x2_rl_deploy_controller/tests/runner_tests.cc:772: direct == runner
+runner tests: 2 failure(s)
+hold cadence: PASS control_steps=25 manager_ticks=2
+tracking acknowledgement: PASS reference_step=1.0
+blocking warm: PASS warm_ms=0 owner_fresh=12 successor_runs=1

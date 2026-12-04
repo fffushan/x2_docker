@@ -1,0 +1,53 @@
+Level 1 validation of the planar root-state EKF
+  input: 51477 IMU samples, 112 UWB samples, 103.061 s
+
+1. Preflight (stationary segment)
+   horizontal acceleration after gravity removal: mean [-0.00004, -0.00001] m/s^2, std [0.00723, 0.00664], RMS 0.00981 m/s^2
+   |mean specific force| 9.8081 m/s^2 vs g = 9.8066
+   chest vs pelvis IMU: tilt p50 19.841 deg, p95 42.315 deg, max 67.290 deg
+   chest vs pelvis horizontal acceleration difference RMS 1.05378 m/s^2
+
+2. Raw UWB finite difference, for comparison
+   102 intervals: speed p50 0.1219, p95 0.6600, max 1.9027 m/s
+   sample-to-sample speed jump: p50 0.1956, max 1.6377 m/s
+
+3. Process-noise scan, lever arm ignored (mean NIS should be near 2)
+   sigma_acc  mean NIS  gate rej  escapes rest |v| p95  speed max  psi rad
+       0.020     20.39        11        4       0.0575      2.170   0.3530
+       0.050    19.048        11        3       0.0575      2.132   0.5521
+       0.100    13.047         7        3       0.0574      2.136   0.4944
+       0.200    13.227         8        3       0.0572      2.208   0.4641
+       0.350    10.728         6        2       0.0577      2.212   0.5842
+       0.600     8.003         3        1       0.0588      2.247   0.7294
+       1.000     5.481         3        1       0.0736      2.305   0.7413
+
+4. Lever-arm scan at sigma_acc 0.2 m/s^2
+   case                               rest |v| p95  speed max     NIS  esc  resid RMS  psi rad
+   none (sensor treated as the root)        0.0572      2.208  13.227    3     0.4566   0.4641
+   torso_link only, chest attitude          0.0570      2.223  13.780    2     0.4445   0.5855
+   torso_link only                          0.0570      2.223  13.780    2     0.4445   0.5855
+   chest top edge                           0.0617      2.164  15.838    2     0.4824   0.7086
+   chest meshes low                         0.0616      2.155  15.420    3     0.4925   0.7275
+   chest meshes high                        0.0617      2.168  16.071    2     0.4812   0.7296
+   chest, no lateral                        0.0603      2.159  15.641    2     0.4728   0.6791
+   effect of removing the chest-height lever arm (torso_link only):
+     root position changes by RMS 0.1239 m, max 0.6055 m
+     root velocity changes by RMS 0.0268 m/s, max 0.1492 m/s
+     steady-state position difference 0.1201 m
+
+5. Primary case: chest top edge, sigma_acc 0.2, lever arm [-0.16, 0.08, 0.45]
+   UWB updates accepted 102, stale 0, late 10, gate rejections 7, escapes 2
+   NIS: mean 15.838, median 3.347
+   filter position against the UWB samples: RMS 0.4824 m, max 2.4918 m
+
+6. Boundedness at rest (the robot is standing)
+   estimated root speed: mean 0.0392, p95 0.0617, max 0.0678 m/s
+   over the whole capture: p50 0.040, p95 0.805, max 2.164 m/s
+
+7. 50 Hz output smoothness
+   5148 resampled samples: step p50 0.000239 m/s, max 0.720088 m/s
+   the raw UWB finite difference jumps 0.1956 m/s at each 1 Hz update
+
+8. Estimated constants
+   frame offset psi +0.7086 rad (+40.60 deg), sigma 0.0415 rad, below 0.05 rad after 23.42294144630432 s
+   accelerometer bias [+0.00717, +0.00175] m/s^2, sigma [0.00197, 0.00126]

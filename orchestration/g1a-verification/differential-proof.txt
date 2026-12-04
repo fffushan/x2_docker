@@ -1,0 +1,11 @@
+=== parent differential proof: old inline loop vs extracted composer ===
+command: g++ -std=c++17 -O1 -Wall -Wextra -I x2_controller/x2_rl_deploy_controller/include \
+           orchestration/g1a-verification/old_inline_vs_extracted.cc \
+           x2_controller/x2_rl_deploy_controller/src/command_composition.cc -o /tmp/diff_ev && /tmp/diff_ev
+
+delivered source:
+differential old-inline vs extracted: 3000 cases, 0 mismatches
+exit status: 0
+
+The three sensitivity runs are recorded in VERIFICATION.md: each reverted rule
+produced thousands of mismatches, so this test is not vacuously true.

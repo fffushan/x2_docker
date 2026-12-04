@@ -1,0 +1,4 @@
+Revert 1: removed RequireAvailableProvider() and the typed TensorRT append branch from src/ort_session_options.cc. Rebuilt and ran ort_session_options_tests. Exit 1; 2 FAIL lines. Restored source and final test passed.
+Revert 2: removed the unknown-name validation block from src/hardware_config.cc. Rebuilt and ran ort_provider_config_tests. Exit 1; 2 FAIL lines. Restored source and final test passed.
+Revert 3: removed the preloaded_ = true startup marker from src/diffusion_controller_lane.cc. Rebuilt and ran diffusion_integration_tests with the real closure. Exit 1; 15 FAIL lines. Restored source and final integration test passed.
+Exploratory revert 4: changed the shared factory graph optimization level to ORT_DISABLE_ALL. The standing-model byte-output test exited 0 with 0 failure lines. The test did not falsify this semantic-only optimization change on this model; the source was restored. This was not used as acceptance evidence for the provider or preload fixes.

@@ -1,0 +1,25 @@
+{
+ "label": "overlay",
+ "mass_total": 1.7898939999999999,
+ "bodies": {
+  "right_shoulder_pitch_link": 0.88554,
+  "right_shoulder_roll_link": 0.69696,
+  "right_shoulder_yaw_link": 0.70466,
+  "right_elbow_link": 0.68793,
+  "right_wrist_yaw_link": 0.37279,
+  "right_wrist_pitch_link": 0.27918,
+  "right_wrist_roll_link": 0.08,
+  "racket_clamp": 0.09,
+  "tennis_racket": 0.28,
+  "ball": 0.056
+ },
+ "inertia": {
+  "right_shoulder_pitch_joint": 0.230748,
+  "right_shoulder_roll_joint": 0.228359,
+  "right_shoulder_yaw_joint": 0.082037,
+  "right_elbow_joint": 0.058021,
+  "right_wrist_yaw_joint": 0.039055,
+  "right_wrist_pitch_joint": 0.038776,
+  "right_wrist_roll_joint": 0.004366
+ }
+}

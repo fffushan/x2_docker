@@ -1,0 +1,20 @@
+=== parent verification of G1b-0, the millisecond safety time types (2026-10-09 +08) ===
+command: cd x2_controller/x2_rl_deploy_controller && g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
+           -I include tests/safety_time_tests.cc src/safety_supervisor.cc -o BIN && BIN
+
+delivered  : compile_ok, 0 warnings, assertions=15 failures=0
+
+type discipline, must not compile:
+  bare integer -> MonotonicTimeMs   rejected (rc=1)
+  divide a MonotonicTimeMs          rejected (rc=1)
+  ToMilliseconds(100000 us) == 100  accepted, rc=0
+
+falsifiability, conversion reverted in three ways:
+  /1000 -> /1000000 (seconds)       4 of 15 assertions failed
+  /1000 -> /1       (1000x down)    6 of 15 assertions failed
+  /1000 -> *1000    (1000x up)      6 of 15 assertions failed
+  restored                          assertions=15 failures=0, header byte-identical
+
+stop-lines: seam files untouched; the four seconds-passing sites are still present and
+unchanged (gate G5); the eight correct sites are unchanged; safety thresholds and the
+latch are unchanged (the diff is additive only).

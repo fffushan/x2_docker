@@ -1,0 +1,2 @@
+time=12.345 step=6172 mode=hold ready=1 stiffness=100.0,100.0 damping=10.0,10.0 pelvis_z=0.780 model=0x772f2ed9c740 models=1 len=2.4729,2.5513 force=0.00,0.00 pelvis=2.490,0.154,0.780 rezeros=0
+time=123.598 step=123600 mode=release ready=1 stiffness=0.0,0.0 damping=0.0,0.0 pelvis_z=0.125 model=0x772f2ed9c740 models=1 len=2.4729,2.5513 force=0.00,0.00 pelvis=2.490,0.154,0.125 rezeros=1

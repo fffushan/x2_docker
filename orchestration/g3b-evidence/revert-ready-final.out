@@ -1,0 +1,6 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:385: !runner.IsReady()
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:402: candidate.status == ProduceStatus::kCandidate
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:403: runner.Acknowledge(candidate.candidate.tag, true, &error)
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:404: WaitUntil([&] { return backend_ptr->history_rows == 1; })
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:405: backend_ptr->absent_rows == 7
+diffusion runner tests: 5 failure(s)

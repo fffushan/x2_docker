@@ -1,0 +1,5 @@
+1c8ec0d0e885a1ac3a42d46672b361bf6583c502d117b94533a8ad5a7e3798cd  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_rl_deploy_controller
+8432b62a74f4f9ab0b5049a2fa06b41b9e5a5847b282f5d5bda037da554c51d1  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/bin/launch.sh
+edb7a932966c9f0d0541a217f98e2921d82f73b11227e6d1aab1f712537b61b0  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/install/lib/x2_rl_deploy_controller/x2_diffusion_planner_worker
+1a65eeaca4a3c19b6eb770aa85c875aaf76c89143de2931253f763918bb1cf67  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/config/hardware/x2_standing.yaml
+2499539d545084a445af2ddc6f8ff44d4aecdc1fc420de322e64ebf245c55da9  /home/agi/xyfff/x2_policy_deploy/releases/x2-policy-d5-hardware-observe-20261012-1543/config/hardware/x2_standing_root_state.yaml

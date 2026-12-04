@@ -1,0 +1,23 @@
+G2b revert proof: same-owner VAE restart refusal
+
+Accepted source path:
+  src/runtime_policy_logic.cc:55-58
+  tests/vae_runtime_tests.cc:441-443
+
+Revert applied:
+  Changed RefuseSameOwnerVaeRestart(...) to `return false;`.
+  Rebuilt from this worktree in the private container prefix /tmp/g2b-revert-build.
+
+Command:
+  /tmp/g2b-revert-build/x2_rl_deploy_controller/x2_vae_runtime_tests
+
+Result:
+  exit 1, 1 counted failure:
+  FAIL tests/vae_runtime_tests.cc:441: RefuseSameOwnerVaeRestart(true, VaeEngagement::ENGAGE_VAE_RESTART)
+
+The accepted source was restored byte-for-byte. The accepted test then passed.
+No timeout or hang occurred. The failure count is 1.
+
+Scope:
+  This proof tests the fail-closed predicate. The full ROS HardwareRuntime path was not
+  instantiated offline. No simulator, DDS, controller launch, or hardware run was used.

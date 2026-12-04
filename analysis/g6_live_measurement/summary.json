@@ -1,0 +1,176 @@
+[
+  {
+    "attitude_deg": {
+      "end": 94.62,
+      "first_tilt_above_20deg_s": 19.848,
+      "first_tilt_above_30deg_s": 24.628,
+      "first_tilt_above_60deg_s": 33.888,
+      "max": 94.62,
+      "median": 12.54,
+      "start": 1.18
+    },
+    "config": "/work/x2_docker/x2_controller/x2_rl_deploy_controller/config/hardware/x2_sim_diffusion_gpu.yaml",
+    "diffusion": {
+      "accepted_command_interval_ms": 20.0093,
+      "accepted_command_rate_hz": 49.98,
+      "accepted_commands": 1717,
+      "evidence_row_interval_ms": {
+        "max": 22.572,
+        "mean": 21.116,
+        "median": 21.922,
+        "mode_20ms": 580,
+        "mode_22ms": 685,
+        "p99": 22.07
+      },
+      "evidence_row_rate_hz": 47.36,
+      "evidence_rows": 1628,
+      "manager_tick_ms": {
+        "max": 7.006,
+        "median": 1.658,
+        "p99": 3.461
+      },
+      "ownership_seconds": 34.356,
+      "ownership_start_t_mono": 13.160959,
+      "sampled_action_age_ms": {
+        "max": 20.729,
+        "median": 10.171,
+        "p99": 20.6
+      }
+    },
+    "generation_counts": {
+      "4": 1628
+    },
+    "latch": {
+      "detail": "tilt_exceeded: pelvis tilt 95.0 deg (limit 60.0) sustained 500 ms (limit 500 ms)",
+      "t_mono": 1791689181.488
+    },
+    "policy": "vgk8-baseline",
+    "recorded_columns": {
+      "action_source_present": true,
+      "gains_present": true,
+      "observation_live_channels": 79
+    },
+    "release": {
+      "harness_release_t_mono": 1791689143.313,
+      "seconds_after_rl_active": -0.003
+    },
+    "run": "20261011T032533Z",
+    "stop_reason": "tilt_exceeded"
+  },
+  {
+    "attitude_deg": {
+      "end": 14.28,
+      "first_tilt_above_20deg_s": 26.568,
+      "first_tilt_above_30deg_s": null,
+      "first_tilt_above_60deg_s": null,
+      "max": 20.61,
+      "median": 10.85,
+      "start": 1.54
+    },
+    "config": "/work/x2_docker/x2_controller/x2_rl_deploy_controller/config/hardware/x2_sim_diffusion_gpu.yaml",
+    "diffusion": {
+      "accepted_command_interval_ms": 20.003,
+      "accepted_command_rate_hz": 49.99,
+      "accepted_commands": 2036,
+      "evidence_row_interval_ms": {
+        "max": 22.34,
+        "mean": 21.091,
+        "median": 21.908,
+        "mode_20ms": 720,
+        "mode_22ms": 797,
+        "p99": 22.079
+      },
+      "evidence_row_rate_hz": 47.41,
+      "evidence_rows": 1932,
+      "manager_tick_ms": {
+        "max": 3.876,
+        "median": 1.674,
+        "p99": 2.968
+      },
+      "ownership_seconds": 40.726,
+      "ownership_start_t_mono": 11.495094,
+      "sampled_action_age_ms": {
+        "max": 20.628,
+        "median": 9.34,
+        "p99": 20.472
+      }
+    },
+    "generation_counts": {
+      "4": 1932
+    },
+    "latch": {
+      "detail": "operator_stop: keyboard '0'",
+      "t_mono": 1791689469.352
+    },
+    "policy": "vgk8-dropout20",
+    "recorded_columns": {
+      "action_source_present": true,
+      "gains_present": true,
+      "observation_live_channels": 79
+    },
+    "release": {
+      "harness_release_t_mono": 1791689426.057,
+      "seconds_after_rl_active": -0.003
+    },
+    "run": "20261011T033017Z",
+    "stop_reason": "operator_stop"
+  },
+  {
+    "attitude_deg": {
+      "end": 7.35,
+      "first_tilt_above_20deg_s": null,
+      "first_tilt_above_30deg_s": null,
+      "first_tilt_above_60deg_s": null,
+      "max": 10.63,
+      "median": 7.18,
+      "start": 6.88
+    },
+    "config": "/work/x2_docker/x2_controller/x2_rl_deploy_controller/config/hardware/x2_sim_diffusion_gpu.yaml",
+    "diffusion": {
+      "accepted_command_interval_ms": 20.4543,
+      "accepted_command_rate_hz": 48.89,
+      "accepted_commands": 2579,
+      "evidence_row_interval_ms": {
+        "max": 22.503,
+        "mean": 21.109,
+        "median": 21.926,
+        "mode_20ms": 929,
+        "mode_22ms": 1107,
+        "p99": 22.069
+      },
+      "evidence_row_rate_hz": 47.37,
+      "evidence_rows": 2500,
+      "manager_tick_ms": {
+        "max": 4.43,
+        "median": 1.685,
+        "p99": 2.975
+      },
+      "ownership_seconds": 52.752,
+      "ownership_start_t_mono": 31.263774,
+      "sampled_action_age_ms": {
+        "max": 1166.422,
+        "median": 10.219,
+        "p99": 638.438
+      }
+    },
+    "generation_counts": {
+      "4": 2500
+    },
+    "latch": {
+      "detail": "sensor_stale: head silent for 502 ms (limit 500 ms)",
+      "t_mono": 1791689589.101
+    },
+    "policy": "vgk8-dropout50",
+    "recorded_columns": {
+      "action_source_present": true,
+      "gains_present": true,
+      "observation_live_channels": 79
+    },
+    "release": {
+      "harness_release_t_mono": 1791689521.33,
+      "seconds_after_rl_active": -0.003
+    },
+    "run": "20261011T033145Z",
+    "stop_reason": "sensor_stale"
+  }
+]

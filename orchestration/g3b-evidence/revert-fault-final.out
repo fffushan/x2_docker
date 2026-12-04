@@ -1,0 +1,4 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:510: WaitUntil([&] { std::string why; return runner.IsFaulted(&why); })
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:514: runner.Produce(ObservationFor(1, 2), 2).status == ProduceStatus::kFault
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:517: backend_ptr->activation_calls == 0
+diffusion runner tests: 3 failure(s)

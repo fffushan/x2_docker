@@ -1,0 +1,23 @@
+
+Files:             bag_0.db3
+Bag size:          104.9 MiB
+Storage id:        sqlite3
+Duration:          66.957979226s
+Start:             Oct 12 2026 16:09:36.862869437 (1791792576.862869437)
+End:               Oct 12 2026 16:10:43.820848663 (1791792643.820848663)
+Messages:          198917
+Topic information: Topic: /x2_capture/system_state | Type: std_msgs/msg/String | Count: 64 | Serialization Format: cdr
+                   Topic: /aima/hal/imu/torso/state | Type: sensor_msgs/msg/Imu | Count: 33329 | Serialization Format: cdr
+                   Topic: /aima/hal/pmu/state | Type: aimdk_msgs/msg/PmuState | Count: 66 | Serialization Format: cdr
+                   Topic: /x2_root_state/odometry | Type: nav_msgs/msg/Odometry | Count: 3334 | Serialization Format: cdr
+                   Topic: /aima/mc/locomotion/velocity | Type: aimdk_msgs/msg/McLocomotionVelocity | Count: 0 | Serialization Format: cdr
+                   Topic: /x2_capture/event | Type: std_msgs/msg/String | Count: 1 | Serialization Format: cdr
+                   Topic: /uwb_fusion/pose | Type: nav_msgs/msg/Odometry | Count: 7940 | Serialization Format: cdr
+                   Topic: /aima/hal/joint/waist/state | Type: aimdk_msgs/msg/JointStateArray | Count: 32906 | Serialization Format: cdr
+                   Topic: /aima/hal/sensor/uwb/pose | Type: nav_msgs/msg/Odometry | Count: 73 | Serialization Format: cdr
+                   Topic: /aima/hal/joint/leg/state | Type: aimdk_msgs/msg/JointStateArray | Count: 32921 | Serialization Format: cdr
+                   Topic: /x2_root_state/diagnostics | Type: std_msgs/msg/String | Count: 67 | Serialization Format: cdr
+                   Topic: /aima/hal/imu/chest/state | Type: sensor_msgs/msg/Imu | Count: 33331 | Serialization Format: cdr
+                   Topic: /aima/hal/joint/arm/state | Type: aimdk_msgs/msg/JointStateArray | Count: 32915 | Serialization Format: cdr
+                   Topic: /aima/hal/joint/head/state | Type: aimdk_msgs/msg/JointStateArray | Count: 21970 | Serialization Format: cdr
+

@@ -1,0 +1,3 @@
+[  0%] Building CXX object CMakeFiles/x2_diffusion_integration_tests.dir/tests/diffusion_integration_tests.cc.o
+[  0%] Linking CXX executable x2_diffusion_integration_tests
+[100%] Built target x2_diffusion_integration_tests

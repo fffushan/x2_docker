@@ -1,0 +1,595 @@
+#!/usr/bin/env python3
+#
+# flow_viz — draw a window from one record as robot poses, from the repository root.
+#
+# Terms, as the X2 D5 workstream uses them (docs/glossary.md):
+#   row     one token: 135 state channels + 32 latent channels (167 values)
+#   window  the 41 rows of one denoised trajectory: 8 past, the current row at index 8, 32 future
+#   tick    one controller cycle, 50 Hz
+#   record  the window binary one controller process wrote: d5-window-<pid>-<us>.bin
+#   entry   one per-cycle block inside a record: that cycle's window, its decoder input and output,
+#           and the row it executed. A record holds the first `cycle_trace_records` entries.
+#
+# Why a wrapper: rendering needs five things, and four are recoverable from the run itself.
+#
+#   * record  : newest `d5-window-<pid>-<wallclock_us>.bin` under the controller's logs, or --record
+#   * entry   : --entry N or --tick T, resolved and printed before the render, because the record
+#               line names the file and is therefore the same for every entry in it
+#   * bundle  : `selected_policy_name` in the manifest of that same run, resolved under config/rl_model
+#   * python  : the first interpreter that can import numpy, scipy, pillow and mujoco
+#   * out dir : logs/flow_viz/<record stem>/<entry_auto|entry_NN|tick_NN>, so nothing lands in the
+#               source tree and two runs never overwrite each other
+# Then it opens the most informative figure of that directory (the contact sheet, else the executed
+# row's card, else the animation, else the first row card) in the desktop viewer, so a run ends with
+# the picture rather than with a path. --no-show stops that.
+#
+# The bundle matters: stats.json holds the normalisation the visualiser inverts. A wrong bundle
+# gives plausible-looking but wrong poses, so the wrapper always prints the manifest it used.
+#
+# Usage (from anywhere; paths are resolved from this file):
+#   analysis/tools/flow_viz                              # newest record, first entry with a window
+#   analysis/tools/flow_viz --list-records               # which records exist; writes nothing
+#   analysis/tools/flow_viz --list-entries               # which entries the record holds
+#   analysis/tools/flow_viz --entry 3 --rows 8:25        # one entry, rows 8..25
+#   analysis/tools/flow_viz --entry 3 --sheet --gif      # add the contact sheet and the animation
+#   analysis/tools/flow_viz --record /path/x.bin --bundle-dir config/rl_model/vgk36-baseline
+#   analysis/tools/flow_viz --dry-run                    # print the resolved command and stop
+#   analysis/tools/flow_viz --clean-log                  # delete the controller's logs, then exit
+#   analysis/tools/flow_viz --clean-res                  # delete this tool's figures, then exit
+#
+# Exit status: the visualiser's own status (2 on any refusal or setup error).
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+CONTROLLER = REPO / "x2_controller" / "x2_rl_deploy_controller"
+VIZ = CONTROLLER / "tools" / "diffusion_d5" / "visualize_x2_state.py"
+RUNS = CONTROLLER / "logs" / "hardware_runs"
+BUNDLES = CONTROLLER / "config" / "rl_model"
+OUT_ROOT = REPO / "logs" / "flow_viz"
+LOCAL = timezone(timedelta(hours=8))
+
+PYTHON_CANDIDATES = (
+    os.environ.get("X2_FLOW_VIZ_PYTHON"),
+    "/home/agiuser/projects/mjlab/.venv/bin/python",
+    sys.executable,
+    shutil.which("python3"),
+)
+
+
+class SetupError(Exception):
+    """A precondition is missing; the message says which one and what to do."""
+
+
+def local_stamp(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime, LOCAL).strftime("%Y-%m-%d %H:%M:%S (+08)")
+
+
+def human_bytes(size: float) -> str:
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1024.0 or unit == "GB":
+            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
+        size /= 1024.0
+    return f"{size:.1f} GB"
+
+
+def human_size(path: Path) -> str:
+    return human_bytes(float(path.stat().st_size))
+
+
+def folder_totals(root: Path) -> tuple[int, int, int]:
+    """(files, directories, bytes) of everything inside `root`, not counting `root` itself."""
+    files = dirs = total = 0
+    for child in root.iterdir():
+        if child.is_dir() and not child.is_symlink():
+            dirs += 1
+            for sub in child.rglob("*"):
+                if sub.is_file() and not sub.is_symlink():
+                    files += 1
+                    total += sub.stat().st_size
+        else:
+            files += 1
+            total += child.stat().st_size if child.is_file() else 0
+    return files, dirs, total
+
+
+def newest_age_seconds(root: Path) -> float | None:
+    """Age of the newest file inside `root`, or None when it holds no file."""
+    newest = None
+    for child in root.rglob("*"):
+        if child.is_file():
+            stamp = child.stat().st_mtime
+            if newest is None or stamp > newest:
+                newest = stamp
+    return None if newest is None else time.time() - newest
+
+
+def clean_folder(root: Path, label: str, dry_run: bool) -> None:
+    """Delete everything inside `root`. The directory itself stays, so the next run can write."""
+    if not root.is_dir():
+        emit(f"clean    : {label}: {root} does not exist, nothing to delete")
+        return
+    files, dirs, total = folder_totals(root)
+    if files == 0 and dirs == 0:
+        emit(f"clean    : {label}: {root} is already empty")
+        return
+    verb = "would delete" if dry_run else "deleting"
+    emit(f"clean    : {label}: {root} -> {verb} {files} files, {dirs} directories, "
+         f"{human_bytes(total)}")
+    if dry_run:
+        return
+    for child in root.iterdir():
+        if child.is_dir() and not child.is_symlink():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+    emit(f"clean    : {label}: done, {human_bytes(total)} freed")
+
+
+def emit(line: str) -> None:
+    """Print one header line immediately, so it cannot appear after the child's output."""
+    print(line, flush=True)
+
+
+def find_record(explicit: str | None, pid: int | None) -> Path:
+    """Resolve --record: a path, a record stem, or nothing for the newest record."""
+    if not RUNS.is_dir():
+        raise SetupError(f"no record directory: {RUNS}")
+    if explicit and explicit not in ("newest", "latest"):
+        candidate = Path(explicit).expanduser()
+        if candidate.is_file():
+            return candidate
+        for guess in (Path.cwd() / candidate, RUNS / candidate,
+                      RUNS / f"{candidate.name}.bin", RUNS / f"{candidate.stem}.bin"):
+            if guess.is_file():
+                return guess
+        if explicit.isdigit():
+            raise SetupError(
+                f"--record is a record, not an entry: {explicit} is an index.\n"
+                "  Use --entry to pick a cycle inside the record, or --record PATH for the binary."
+            )
+        raise SetupError(
+            f"--record is not a file: {candidate}\n"
+            f"  Pass the d5-window-<pid>-<us>.bin path, its stem, or `newest`. Records live in {RUNS}."
+        )
+
+    pattern = f"d5-window-{pid}-*.bin" if pid is not None else "d5-window-*.bin"
+    records = sorted(RUNS.glob(pattern), key=lambda path: path.stat().st_mtime, reverse=True)
+    if not records:
+        raise SetupError(
+            f"no {pattern} under {RUNS}\n"
+            "  The window record is written only when the controller runs with the debug switch on\n"
+            "  (X2_DEBUG=1, or debug: true in the config). Run one D5 engagement first."
+        )
+    return records[0]
+
+
+def bundle_has_stats(path: Path) -> bool:
+    return (path / "descriptor.json").is_file() and (path / "stats.json").is_file()
+
+
+def detect_bundle(trace: Path) -> tuple[Path, str]:
+    """Resolve the bundle from the manifest written by the run that produced this trace."""
+    seen: list[Path] = []
+    for directory in (trace.parent, RUNS):
+        for manifest in directory.glob("manifest_*.json"):
+            if manifest.is_file() and manifest not in seen:
+                seen.append(manifest)
+    if not seen:
+        raise SetupError(
+            f"no manifest_*.json next to {trace} or in {RUNS}\n"
+            "  Pass --bundle-dir explicitly (the directory holding descriptor.json and stats.json)."
+        )
+
+    trace_mtime = trace.stat().st_mtime
+    seen.sort(key=lambda p: abs(p.stat().st_mtime - trace_mtime))
+    notes: list[str] = []
+    for manifest in seen:
+        try:
+            record = json.loads(manifest.read_text())
+        except (OSError, ValueError) as exc:
+            notes.append(f"{manifest.name}: unreadable ({exc})")
+            continue
+        name = record.get("selected_policy_name") or ""
+        if not name:
+            notes.append(f"{manifest.name}: no selected_policy_name")
+            continue
+        bundle = BUNDLES / name
+        if not bundle_has_stats(bundle):
+            notes.append(f"{manifest.name}: names {name!r}, but {bundle} has no descriptor.json+stats.json")
+            continue
+        family = record.get("selected_policy_family") or "unknown"
+        detail = f"{manifest.name} selected_policy_name={name} family={family}"
+        if manifest.stat().st_mtime < trace_mtime - 3600:
+            detail += " [manifest is older than the trace by >1 h]"
+        if family not in ("flow_tracking", "diffusion_tracking"):
+            detail += f" [WARNING: family {family} does not own a D5 window]"
+        return bundle, detail
+
+    available = sorted(p.name for p in BUNDLES.iterdir() if p.is_dir() and bundle_has_stats(p)) if BUNDLES.is_dir() else []
+    raise SetupError(
+        "could not resolve the bundle from the run manifest:\n  "
+        + "\n  ".join(notes)
+        + "\n  Pass --bundle-dir explicitly. Bundles that carry a descriptor and stats:\n  "
+        + "\n  ".join(available)
+    )
+
+
+def pick_python(backend: str, explicit: str | None) -> str:
+    if explicit:
+        return explicit
+    probe = "import numpy, scipy, PIL" + (", mujoco" if backend == "mujoco" else "")
+    failures: list[str] = []
+    tried: set[str] = set()
+    for candidate in PYTHON_CANDIDATES:
+        if not candidate or candidate in tried or not Path(candidate).exists():
+            continue
+        tried.add(candidate)
+        try:
+            done = subprocess.run([candidate, "-c", probe], capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError) as exc:
+            failures.append(f"{candidate}: {exc}")
+            continue
+        if done.returncode == 0:
+            return candidate
+        last = done.stderr.decode(errors="replace").strip().splitlines()
+        failures.append(f"{candidate}: {(last[-1] if last else 'import failed')}")
+    raise SetupError(
+        "no interpreter could import the visualiser's modules (" + probe + "):\n  "
+        + "\n  ".join(failures)
+        + "\n  Set X2_FLOW_VIZ_PYTHON to one that can, or pass --python."
+    )
+
+
+def row_index(path: Path) -> int:
+    """Numeric prefix of a `row_NN_*.png` card, for a stable "first figure" order."""
+    try:
+        return int(path.name.split("_")[1])
+    except (IndexError, ValueError):
+        return 1 << 30
+
+
+def first_figure(out: Path, not_before: float = 0.0) -> Path | None:
+    """The one figure to open, most informative first, from the files this run wrote.
+
+    Order: the contact sheet, then the executed row (it carries the action panel and changes most
+    between two nearby cycles), then the animation, then the lowest-numbered row card.  The anchor
+    card (`row_08_current.png`) comes last on purpose: it is the row-8 frame origin, so it looks
+    almost the same in every record of one engagement.
+
+    Only files written by this run count. A reused output directory can still hold a sheet from an
+    earlier run, and opening that would show a figure this run did not produce.
+    """
+
+    def fresh(path: Path) -> bool:
+        return path.is_file() and path.stat().st_mtime >= not_before
+
+    def fresh_sorted(pattern: str) -> list[Path]:
+        return [path for path in sorted(out.glob(pattern), key=row_index) if fresh(path)]
+
+    sheet = out / "sheet.png"
+    if fresh(sheet):
+        return sheet
+    executed = fresh_sorted("row_*_executed.png")
+    if executed:
+        return executed[0]
+    animation = out / "window.gif"
+    if fresh(animation):
+        return animation
+    cards = fresh_sorted("row_*.png")
+    return cards[0] if cards else None
+
+
+def show_figure(figure: Path) -> None:
+    """Open one figure in the desktop viewer without blocking the terminal."""
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        emit(f"show     : {figure}  (no display; open it manually)")
+        return
+    opener = next((tool for tool in ("xdg-open", "eog", "feh") if shutil.which(tool)), None)
+    if opener is None:
+        emit(f"show     : {figure}  (no viewer found; open it manually)")
+        return
+    try:
+        subprocess.Popen(
+            [opener, str(figure)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except OSError as exc:
+        emit(f"show     : {figure}  (could not open: {exc})")
+        return
+    emit(f"show     : {figure}  (opened with {opener})")
+
+
+def parse_selector(forwarded: list[str]) -> tuple[int | None, int | None]:
+    """(entry index, tick) from the forwarded visualiser flags; either may be None."""
+    entry = tick = None
+    index = 0
+    while index < len(forwarded):
+        item = forwarded[index]
+        for flag in ("--entry", "--tick"):
+            value = None
+            if item == flag and index + 1 < len(forwarded):
+                value = forwarded[index + 1]
+            elif item.startswith(flag + "="):
+                value = item.split("=", 1)[1]
+            if value is None:
+                continue
+            try:
+                number = int(value)
+            except ValueError:
+                number = None
+            if flag == "--entry":
+                entry = number
+            else:
+                tick = number
+        index += 1
+    return entry, tick
+
+
+def selector_name(forwarded: list[str]) -> str:
+    """Name the output subdirectory after the selected entry, so runs do not overwrite."""
+    entry, tick = parse_selector(forwarded)
+    if tick is not None:
+        return f"tick_{tick:02d}"
+    if entry is not None:
+        return f"entry_{entry:02d}"
+    return "entry_auto"
+
+
+def record_summary(trace: Path) -> str:
+    """`pid 93515, 10 entries` read from the record itself."""
+    match = re.match(r"d5-window-(\d+)-(\d+)$", trace.stem)   # d5-window-<pid>-<wallclock_us>
+    pid = f"pid {match.group(1)}, " if match else ""
+    try:
+        reader = load_reader()
+        with trace.open("rb") as handle:
+            header = reader.read_header(handle)
+            count = sum(1 for _ in reader.iter_records(handle, header["record_bytes"]))
+        return f"{pid}{count} entries"
+    except Exception:  # a summary line must never block the run
+        return pid.rstrip(", ")
+
+
+def describe_entry(trace: Path, forwarded: list[str]) -> str:
+    """Which entry the run will render, resolved the way the visualiser resolves it."""
+    entry_index, tick = parse_selector(forwarded)
+    try:
+        reader = load_reader()
+        with trace.open("rb") as handle:
+            header = reader.read_header(handle)
+            entries = [reader.parse_record(chunk, header)
+                       for _, chunk in reader.iter_records(handle, header["record_bytes"])]
+    except Exception as exc:  # the visualiser will report the real error
+        return f"(unreadable: {exc})"
+    if not entries:
+        return "none (the record holds no complete entry)"
+    count = len(entries)
+    if tick is not None:
+        matching = [index for index, item in enumerate(entries) if item["control_tick"] == tick]
+        if not matching:
+            ticks = ", ".join(str(item["control_tick"]) for item in entries)
+            return f"tick {tick} not in this record (ticks: {ticks})"
+        chosen = matching[0]
+    elif entry_index is not None:
+        if not 0 <= entry_index < count:
+            return f"index {entry_index} is outside 0..{count - 1}"
+        chosen = entry_index
+    else:
+        windowed = [index for index, item in enumerate(entries)
+                    if max((abs(value) for value in item["window"]), default=0.0) > 1e-9]
+        if not windowed:
+            return "none (every entry has an empty window)"
+        chosen = windowed[0]
+    item = entries[chosen]
+    has_window = "yes" if max((abs(value) for value in item["window"]), default=0.0) > 1e-9 else "no"
+    status = reader.status_name(item["step_status"])
+    return (f"{chosen} of 0..{count - 1}  (tick {item['control_tick']}, {status}, "
+            f"executes plan row {item['chosen_row']} = window row {item['selected_window_row']}, "
+            f"window {has_window})")
+
+
+def load_reader():
+    """Import the controller's trace reader; it is standard library only, like this wrapper."""
+    import importlib.util
+
+    path = CONTROLLER / "tools" / "diffusion_d5" / "read_window_trace.py"
+    module = sys.modules.get("read_window_trace")
+    if module is not None:
+        return module
+    spec = importlib.util.spec_from_file_location("read_window_trace", path)
+    if spec is None or spec.loader is None:
+        raise SetupError(f"could not load the trace reader at {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["read_window_trace"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def examples_block() -> str:
+    """The `examples:` section of `-h`; the columns are aligned to the longest command."""
+    rows = [
+        ("analysis/tools/flow_viz", "newest record, first entry with a window, all rows"),
+        ("analysis/tools/flow_viz --list-records", "which records exist; writes nothing"),
+        ("analysis/tools/flow_viz --list-entries", "which entries the record holds"),
+        ("analysis/tools/flow_viz --entry 3 --rows 8:25", "one entry, rows 8..25"),
+        ("analysis/tools/flow_viz --entry 3 --sheet --gif", "one entry, plus the sheet and the GIF"),
+        ("analysis/tools/flow_viz --floor --pin-weak", "add a ground plane and pin the weak joints"),
+        ("analysis/tools/flow_viz --dry-run", "print the resolved command and stop"),
+        ("analysis/tools/flow_viz --record FILE", "another record, same default bundle rules"),
+        ("analysis/tools/flow_viz --clean-log", "delete the controller logs, then exit"),
+        ("analysis/tools/flow_viz --clean-res", "delete this tool's figures, then exit"),
+    ]
+    width = max(len(command) for command, _ in rows) + 2
+    body = "\n".join(f"  {command.ljust(width)}{note}" for command, note in rows)
+    return "examples (from the repository root):\n" + body + "\n"
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="flow_viz",
+        description="Render one entry of one D5 record as robot poses (wrapper around "
+                    "tools/diffusion_d5/visualize_x2_state.py).",
+        epilog=(
+            examples_block()
+            + "\nTerms: a row is one token (135 state + 32 latent), a window is 41 rows of one\n"
+            + "denoised trajectory, a tick is one controller cycle (50 Hz), a record is the window\n"
+            + "binary one controller process wrote, and an entry is one cycle's block inside it.\n"
+            + "\nThe most informative generated figure (contact sheet, else the executed row's card)\n"
+            + "opens in the desktop viewer afterwards; --no-show suppresses that.\n"
+            + "\nVisualiser options, forwarded unchanged:\n"
+            "  --entry N | --tick T    pick the entry (default: the first entry that has a window)\n"
+            "  --limit N               entries printed by --list-entries (default 20, 0 = all)\n"
+            "  --rows 8:25 | 0,8,40    which of the 41 window rows to draw\n"
+            "  --sheet  --gif          also write the contact sheet and the animated GIF\n"
+            "  --floor                 draw a ground plane at -rebase_z (an assumption, not a measurement)\n"
+            "  --pin-weak              also pin three sub-2-mm-lever joints to the default pose\n"
+            "  --backend mpl           no GL: 2-D skeleton fallback\n"
+            "  --no-action-column      omit the decoded-action cross-check panel\n"
+            "  --width N --height N --azimuth DEG --elevation DEG   camera\n"
+            "  --model PATH            X2 MJCF, if not the mjlab asset_zoo default\n"
+            "Full list: python3 x2_controller/x2_rl_deploy_controller/tools/diffusion_d5/"
+            "visualize_x2_state.py --help"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        add_help=True,
+    )
+    parser.add_argument("--record", "--trace", dest="record", metavar="PATH",
+                        help="the window binary of one controller process: a path, a stem, or `newest` "
+                             "(default: newest); --trace is the old name")
+    parser.add_argument("--pid", type=int, help="restrict record discovery to one controller pid")
+    parser.add_argument("--bundle-dir", help="bundle with descriptor.json and stats.json (default: from the run manifest)")
+    parser.add_argument("--out", help=f"output directory (default: {OUT_ROOT}/<record stem>/<entry>)")
+    parser.add_argument("--python", help="interpreter with numpy, scipy, pillow and mujoco")
+    parser.add_argument("--list-records", action="store_true", dest="list_records",
+                        help="list the records in the controller's logs and exit; writes nothing")
+    parser.add_argument("--list-entries", "--list", action="store_true", dest="list_entries",
+                        help="list the entries inside the resolved record; add --entry N or --tick T "
+                             "for one entry's fields")
+    parser.add_argument("--clean-log", action="store_true", dest="clean_log",
+                        help=f"delete everything in the controller's log directory ({RUNS.name}/) "
+                             "and exit: records, JSON traces, CSVs, debug logs")
+    parser.add_argument("--clean-res", action="store_true", dest="clean_res",
+                        help=f"delete everything under {OUT_ROOT.name}/ written by this tool and exit")
+    parser.add_argument("--dry-run", action="store_true", help="print the resolved command and stop")
+    parser.add_argument("--no-show", action="store_true",
+                        help="do not open the generated figure in the desktop viewer")
+    args, forwarded = parser.parse_known_args(argv)
+
+    if not VIZ.is_file():
+        raise SetupError(f"visualiser missing: {VIZ}")
+
+    if args.clean_log or args.clean_res:
+        # Nothing is rendered or listed on a cleaning run: cleaning the log directory would delete
+        # the record the run was about to read.
+        if args.clean_log:
+            age = newest_age_seconds(RUNS)
+            if age is not None and age < 120 and not args.dry_run:
+                emit(f"clean    : WARNING the newest file in the log directory is {age:.0f} s old; "
+                     "a controller may be writing. Deleting its open files does not stop it.")
+            clean_folder(RUNS, "controller logs", args.dry_run)
+        if args.clean_res:
+            clean_folder(OUT_ROOT, "visualiser output", args.dry_run)
+        emit("clean    : (dry run, nothing deleted)" if args.dry_run else "clean    : finished")
+        return 0
+
+    if args.list_records:
+        # Listing needs no bundle and no MuJoCo, so it must not be blocked by either.
+        python = pick_python("mpl", args.python)
+        command = [python, str(VIZ), "--list-records"]
+        if args.record:
+            command += ["--record", str(Path(args.record).expanduser())]
+        emit(f"python   : {python}")
+        return run(command, os.environ.copy(), args.dry_run)
+
+    record = find_record(args.record, args.pid)
+    emit(f"record   : {record.name}  ({human_size(record)}, {local_stamp(record)}, {record_summary(record)})")
+
+    if args.list_entries:
+        python = pick_python("mpl", args.python)
+        command = [python, str(VIZ), "--list-entries", "--record", str(record)] + forwarded
+        entry_index, tick = parse_selector(forwarded)
+        if entry_index is not None or tick is not None:
+            # One entry's detail reports which window row the decoder was fed, which needs the
+            # bundle's latent statistics.  A plain listing still needs no bundle.
+            try:
+                bundle, _ = detect_bundle(record)
+                command += ["--bundle-dir", str(bundle)]
+            except SetupError:
+                pass
+        emit(f"python   : {python}")
+        return run(command, os.environ.copy(), args.dry_run)
+
+    backend = "mujoco"
+    for index, item in enumerate(forwarded):
+        if item == "--backend" and index + 1 < len(forwarded):
+            backend = forwarded[index + 1]
+        elif item.startswith("--backend="):
+            backend = item.split("=", 1)[1]
+
+    emit(f"entry    : {describe_entry(record, forwarded)}")
+
+    bundle, detail = detect_bundle(record)
+    emit(f"bundle   : {bundle.relative_to(CONTROLLER)}  ({detail})")
+
+    out = Path(args.out).expanduser() if args.out else OUT_ROOT / record.stem / selector_name(forwarded)
+    python = pick_python(backend, args.python)
+    emit(f"python   : {python}")
+    emit(f"out      : {out}")
+
+    command = [python, str(VIZ), "--record", str(record), "--bundle-dir", str(bundle),
+               "--out", str(out)] + forwarded
+    env = os.environ.copy()
+    if backend == "mujoco":
+        env.setdefault("MUJOCO_GL", "egl")
+    started = time.time()
+    status = run(command, env, args.dry_run)
+    if status == 0 and not args.dry_run and not args.no_show:
+        figure = first_figure(out, not_before=started - 1.0)
+        if figure is not None:
+            show_figure(figure)
+            if figure.name != "sheet.png":
+                emit("tip      : add --sheet to draw the whole window of this entry in one image")
+    return status
+
+
+def run(command: list[str], env: dict[str, str], dry_run: bool) -> int:
+    printable = " ".join(command)
+    if dry_run:
+        emit("command  : " + printable)
+        return 0
+    try:
+        return subprocess.run(command, env=env, cwd=str(REPO)).returncode
+    except OSError as exc:
+        raise SetupError(f"could not start {command[0]}: {exc}") from exc
+
+
+if __name__ == "__main__":
+    if hasattr(signal, "SIGPIPE"):
+        # Die quietly on a closed pipe (`flow_viz --list-records | head`), like any other CLI.
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except SetupError as exc:
+        print(f"flow_viz: {exc}", file=sys.stderr)
+        sys.exit(2)
+    except BrokenPipeError:
+        # `flow_viz --list-records | head` closes the pipe; that is not a failure. Point stdout at
+        # /dev/null so the interpreter's own exit flush cannot raise a second time.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(0)
+    except KeyboardInterrupt:
+        sys.exit(130)

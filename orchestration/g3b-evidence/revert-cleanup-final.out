@@ -1,0 +1,6 @@
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:415: runner.Retire(&error)
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:416: runner.worker_closed()
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:417: !runner.worker_alive()
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:444: runner.Retire(&error)
+FAIL x2_controller/x2_rl_deploy_controller/tests/diffusion_runner_tests.cc:516: runner.Retire(&error)
+diffusion runner tests: 5 failure(s)
